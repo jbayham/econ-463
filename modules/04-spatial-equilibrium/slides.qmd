@@ -795,36 +795,7 @@ Before filling row 17, predict which way River’s wage, rent and utility indexe
 :::
 
 
-## Run one worksheet row in R {#migration-in-r .r-example}
-
-`r xfun::embed_file("R/river-harbor-migration-starter.R", text = "Download the migration starter script")`
-
-1. Open the script in RStudio. Select `exp((10 - 2.5) / 100)` and click **Run**. The Console prints the board’s population ratio.
-2. Run the input block. Type `log_productivity` in the Console. Its value, `0.04`, matches C9.
-3. Complete `one_trial(q, trial)` from your Excel row. Run the whole function definition, then try both calls.
-
-```r
-first  <- one_trial(q_start, 0)
-second <- one_trial(first$next_q, 1)
-```
-
-
-## Replace Excel’s fill-down with a loop {.r-example}
-
-```r
-q <- q_start
-history <- data.frame()
-for (k in 0:30) {
-  row <- one_trial(q, k)
-  history <- rbind(history, row)
-  if (abs(row$gap) < 0.001) break
-  q <- row$next_q
-}
-tail(history, 1)
-```
-
-`gap` is $100\ln(V_R/V_H)$. At the first trial inside the tolerance, compare River’s headcount with the original 500 and with your board result.
-
+## Move to R
 
 ## The same conditions with a third region
 
