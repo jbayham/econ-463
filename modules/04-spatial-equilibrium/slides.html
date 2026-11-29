@@ -1225,14 +1225,16 @@ Jude Bayham
 </div>
 
 </section>
-<section id="two-homes-one-job" class="slide level2">
-<h2>Two homes, one job</h2>
-<p>A worker rents a home in River. An otherwise identical home closer to work would cut monthly commuting costs from 160 to 60 currency units (CU). The worker would keep the same job and wage.</p>
+<section id="module-3-recap" class="slide level2">
+<h2>From regional data to location choices</h2>
+<p>In Module 3, we defined the region and compared Cần Thơ’s transportation and storage sector with Vietnam’s.</p>
+<ul>
+<li><strong>Sector shares</strong> measured the fraction of city jobs or output in the sector.</li>
+<li><strong>Location quotients</strong> compared each city share with its national counterpart.</li>
+<li><strong>Shift-share</strong> split the sector’s growth into national growth, industry mix, and a regional shift.</li>
+</ul>
 <div class="prompt">
-<p>How much extra monthly rent could the worker pay for the closer home and still have the same amount left to spend?</p>
-</div>
-<div class="fragment">
-<p><strong>100 CU per month.</strong> The saving on the commute raises the worker’s <em>bid rent</em> for the closer home by the same amount.</p>
+<p>In River and Harbor, workers weigh wages, rent, and amenities. Firms weigh productivity against wages and rent. At what wages and rents would a worker be equally well off in either region and a firm break even in either one?</p>
 </div>
 
 </section>
@@ -1505,6 +1507,16 @@ r_i &amp;= tpQ/T     &amp;\quad\Longrightarrow\quad r_iT &amp;= tpQ &amp;&amp; \
 <section id="spatial-equilibrium-in-both-regions" class="slide level2 center concept" data-background-color="#eaf2f3">
 <h2>Spatial equilibrium in both regions</h2>
 <p>How do prices and migration respond when River changes?</p>
+
+</section>
+<section id="what-change-in-vietnam-should-we-model" class="slide level2">
+<h2>What change in Vietnam should we model?</h2>
+<p>We’ll use a computable general equilibrium (CGE) model to study how a shock or policy changes prices, production, and incomes across industries.</p>
+<ul>
+<li><strong>Rebuilding after Typhoon Yagi.</strong> If a grant paid for housing repairs in Hải Phòng, what would happen to builders’ wages and the cost of repairs?</li>
+<li><strong>Expanding Lạch Huyện port.</strong> If the new terminals lowered shipping costs, which producers would gain better access to customers?</li>
+</ul>
+<p><strong>Your choice:</strong> Pick either case or suggest another. Where would the change take place, and whose outcome would you want to study?</p>
 
 </section>
 <section id="what-has-to-hold-simultaneously" class="slide level2">
@@ -1907,9 +1919,28 @@ Keep <span class="math inline">\(s\)</span> (households’ land budget share) an
 <p><code>rbind()</code> stacks the coefficients for workers and firms as two rows. <code>solve()</code> finds the rent and wage gaps even when the intersection falls between trial rents.</p>
 
 </section>
+<section id="productivity-recap" class="slide level2">
+<h2>What do the two curves tell us?</h2>
+<p>Start with 500 workers in River and 500 in Harbor. The two places have equal land areas, amenities and productivity.</p>
+<ol type="1">
+<li>Put River’s rent gap <span class="math inline">\(x\)</span> on the horizontal axis and wage gap <span class="math inline">\(y\)</span> on the vertical axis. What does <span class="math inline">\((0,0)\)</span> mean?</li>
+<li>Sketch the worker line using the land budget share <span class="math inline">\(s=0.25\)</span>. At any given rent, where would workers prefer River?</li>
+<li>Add the firm line using the land cost share <span class="math inline">\(t=0.20\)</span>. What does its intersection with the worker line tell us?</li>
+</ol>
+
+</section>
+<section id="supplier-board" class="slide level2">
+<h2>Trace the supplier gain on the board</h2>
+<p>River’s processors gain better suppliers. Productivity rises <strong>four log points</strong>, while amenities stay equal.</p>
+<ol type="1">
+<li>At the old rent, how much more can firms pay? Move the appropriate line.</li>
+<li>Before anyone moves, equal populations and equal land areas imply <span class="math inline">\(x=y\)</span>. Mark the point on the new firm line. Would a worker move there?</li>
+<li>Mark the new intersection. What else do we need to count the movers?</li>
+</ol>
+
+</section>
 <section id="migration" class="slide level2 center concept" data-background-color="#eaf2f3">
 <h2>Migration</h2>
-<p>Monday, November 30</p>
 <p>How many workers move to River after its firms become more productive?</p>
 
 </section>
@@ -1942,6 +1973,53 @@ Keep <span class="math inline">\(s\)</span> (households’ land budget share) an
 <div class="fragment">
 <p><span class="math display">\[N_R=1000\,\frac{1.078}{1+1.078}\approx519,\qquad N_H\approx481.\]</span> River gains about <strong>19 workers</strong> from Harbor, or 3.8% of Harbor’s initial 500. This compares two equilibria. The speed of migration is an additional question.</p>
 </div>
+
+</section>
+<section id="excel-trial" class="slide level2">
+<h2>What prices support a trial population?</h2>
+<p>Open <strong>By hand</strong>. Column B proposes <span class="math inline">\(q=N_R/N_H\)</span>. Let <span class="math inline">\(W=w_R/w_H\)</span> and <span class="math inline">\(R=r_R/r_H\)</span> denote the wage and rent ratios.</p>
+<ul>
+<li><strong>Land clearing</strong> with equal areas gives <span class="math inline">\(R=qW\)</span>.</li>
+<li><strong>Firm break-even</strong> gives <span class="math inline">\(W^{1-t}R^t=e^{b/100}\)</span>. Substitute <span class="math inline">\(R=qW\)</span> to get <span class="math inline">\(Wq^t=e^{b/100}\)</span>.</li>
+</ul>
+<p>So for each trial, Excel can calculate both prices:</p>
+<p><span class="math display">\[W=e^{b/100}q^{-t},\qquad R=qW.\]</span></p>
+<p>Columns E and F display <span class="math inline">\(100W\)</span> and <span class="math inline">\(100R\)</span>. Set C9 to 0.04 (<span class="math inline">\(b=4\)</span> on the graph). What should the indexes show at <span class="math inline">\(q=1\)</span>?</p>
+
+</section>
+<section id="use-one-excel-row-to-generate-the-next" class="slide level2">
+<h2>Use one Excel row to generate the next</h2>
+<p><strong>G16.</strong> Compare River utility with Harbor utility at the trial prices. With <span class="math inline">\(a=0\)</span>, the utility ratio is <span class="math inline">\(W/R^{0.25}\)</span>. Show it as an index with Harbor at 100.</p>
+<p><strong>H16.</strong> Multiply the current population ratio by the utility ratio. Enter that new <span class="math inline">\(q\)</span> in <strong>B17</strong> and calculate the row again.</p>
+<div class="prompt">
+<p>Before filling row 17, predict which way River’s wage, rent and utility indexes will move. Which workbook number will tell us when to stop?</p>
+</div>
+
+</section>
+<section id="migration-in-r" class="slide level2 r-example">
+<h2>Run one worksheet row in R</h2>
+<p><a href="data:text/plain;base64,IyBSaXZlciBhbmQgSGFyYm9yOiByZWJ1aWxkIHRoZSBFeGNlbCBtaWdyYXRpb24gY2FsY3VsYXRpb24gaW4gYmFzZSBSLgojIE9wZW4gaW4gUlN0dWRpby4gU2VsZWN0IGEgbGluZSBvciBibG9jayBhbmQgY2xpY2sgUnVuLgojIEluIGJhc2UgUiwgcGFzdGUgdGhlIHNhbWUgYmxvY2sgaW50byB0aGUgQ29uc29sZS4gUnVuIGZyb20gdGhlIHRvcC4KCiMgMS4gVXNlIFIgYXMgYSBjYWxjdWxhdG9yLiBXaGF0IHBvcHVsYXRpb24gcmF0aW8gZGlkIHRoZSBib2FyZCBnaXZlPwooMTAgLSAyLjUpIC8gMTAwCmV4cCgoMTAgLSAyLjUpIC8gMTAwKQoKIyAyLiBUaGVzZSBpbnB1dHMgbWF0Y2ggQzY6QzEwIGluIHRoZSBleGNlbCBmaWxlLiBUeXBlIGxvZ19wcm9kdWN0aXZpdHkgdG8gaW5zcGVjdCBDOSdzIHZhbHVlLgpzIDwtIDAuMjUgICAgICAgICAjIEhvdXNlaG9sZCBsYW5kIGJ1ZGdldCBzaGFyZQp0IDwtIDAuMjAgICAgICAgICAjIEZpcm0gbGFuZCBjb3N0IHNoYXJlCmxvZ19hbWVuaXR5IDwtIDAgICAgICAgICMgQzg6IGxuKEFfUiAvIEFfSCkKbG9nX3Byb2R1Y3Rpdml0eSA8LSAwLjA0ICMgQzk6IGxuKEJfUiAvIEJfSCkKdG90YWxfd29ya2VycyA8LSAxMDAwCnFfc3RhcnQgPC0gMSAgICAgICMgQjE2OiA1MDAgd29ya2VycyBpbiBlYWNoIHJlZ2lvbgoKIyAzLiBUdXJuIG9uZSBFeGNlbCByb3cgaW50byBhIGZ1bmN0aW9uLiBSdW4gdGhlIGVudGlyZSBkZWZpbml0aW9uIHRvZ2V0aGVyLgpvbmVfdHJpYWwgPC0gZnVuY3Rpb24ocSwgdHJpYWwpIHsKICByaXZlciA8LSB0b3RhbF93b3JrZXJzICogcSAvICgxICsgcSkgICAgICAgICAgIyBDOiBSaXZlciB3b3JrZXJzCiAgaGFyYm9yIDwtIHRvdGFsX3dvcmtlcnMgLSByaXZlciAgICAgICAgICAgICAgICMgRDogSGFyYm9yIHdvcmtlcnMKICB3YWdlIDwtIDEwMCAqIGV4cChsb2dfcHJvZHVjdGl2aXR5KSAqIHFeKC10KSAgICAgICAgICAgIyBFOiB3YWdlIGluZGV4LCBIYXJib3IgPSAxMDAKICAjIEY6IERlZmluZSByZW50IHVzaW5nIHRoZSBleHBvbmVudCAxIC0gdC4KICAjIEc6IERlZmluZSB1dGlsaXR5IGZyb20gdGhlIGFtZW5pdHkgcmF0aW8gYW5kIHRoZSB3YWdlIGFuZCByZW50IHJhdGlvcy4KICAjIEg6IERlZmluZSBuZXh0X3EgdXNpbmcgcSBhbmQgdGhlIHV0aWxpdHkgcmF0aW8uCiAgIyBEZWZpbmUgZ2FwIGFzIDEwMCB0aW1lcyB0aGUgbmF0dXJhbCBsb2cgb2YgdGhlIHV0aWxpdHkgcmF0aW8gKGxvZygpIGluIFIpLgogICMgQWRkIHJlbnQsIHV0aWxpdHksIG5leHRfcSBhbmQgZ2FwIHRvIHRoZSB0YWJsZSBiZWxvdyBhcyB5b3UgZGVmaW5lIHRoZW0uCiAgZGF0YS5mcmFtZSh0cmlhbCwgcSwgcml2ZXIsIGhhcmJvciwgd2FnZSkKfQpmaXJzdCA8LSBvbmVfdHJpYWwocV9zdGFydCwgMCkKcHJpbnQoZmlyc3QpCgpvbmVfdHJpYWwocT0xLHRyaWFsID0gMikKCiMgNC4gT25jZSB0aGUgb3RoZXIgY29sdW1ucyBhcmUgaW4gdGhlIHRhYmxlLCB1c2UgZmlyc3QkbmV4dF9xIGluIHRyaWFsIDEuCiMgQ29tcGFyZSBib3RoIHJvd3Mgd2l0aCB0aGUgd29ya3NoZWV0IGJlZm9yZSB3cml0aW5nIHRoZSBsb29wLgoKIyA1LiBCdWlsZCB0aGUgbG9vcCBpbiBjbGFzcy4gU3RhcnQgYWdhaW4gYXQgcV9zdGFydCBhbmQgc2F2ZSBlYWNoIHJvdy4KIyBBdCBlYWNoIHRyaWFsOiBjb21wdXRlIHRoZSByb3csIGFwcGVuZCBpdCwgY2hlY2sgYWJzKGdhcCkgPCAwLjAwMSwKIyB0aGVuIHBhc3MgbmV4dF9xIHRvIHRoZSBuZXh0IHRyaWFsLiBUaGUgd29ya3NoZWV0IGFsbG93cyB0cmlhbHMgMCB0byAzMC4KIyBDb252ZXJ0IHRoZSBsYXN0IHJlbnQgYW5kIHdhZ2UgaW5kZXhlcyB0byBncmFwaCBjb29yZGluYXRlcyB3aXRoIDEwMCpsb2coaW5kZXgvMTAwKS4KIyBIb3cgbWFueSBtb3JlIHdvcmtlcnMgbGl2ZSBpbiBSaXZlciB0aGFuIHRoZSBvcmlnaW5hbCA1MDA/CgojIElmIHRpbWUgcGVybWl0cywgcmVzZXQgdG8gcGFya3Mgb25seTogbG9nX2FtZW5pdHkgPC0gMC4wMiBhbmQgbG9nX3Byb2R1Y3Rpdml0eSA8LSAwLiBSZXBlYXQgZnJvbSB0cmlhbCAwLgo=" download="river-harbor-migration-starter.R">Download the migration starter script</a></p>
+<ol type="1">
+<li>Open the script in RStudio. Select <code>exp((10 - 2.5) / 100)</code> and click <strong>Run</strong>. The Console prints the board’s population ratio.</li>
+<li>Run the input block. Type <code>log_productivity</code> in the Console. Its value, <code>0.04</code>, matches C9.</li>
+<li>Complete <code>one_trial(q, trial)</code> from your Excel row. Run the whole function definition, then try both calls.</li>
+</ol>
+<div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a>first  <span class="ot">&lt;-</span> <span class="fu">one_trial</span>(q_start, <span class="dv">0</span>)</span>
+<span id="cb12-2"><a href="#cb12-2"></a>second <span class="ot">&lt;-</span> <span class="fu">one_trial</span>(first<span class="sc">$</span>next_q, <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+
+</section>
+<section id="replace-excels-fill-down-with-a-loop" class="slide level2 r-example">
+<h2>Replace Excel’s fill-down with a loop</h2>
+<div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1"></a>q <span class="ot">&lt;-</span> q_start</span>
+<span id="cb13-2"><a href="#cb13-2"></a>history <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
+<span id="cb13-3"><a href="#cb13-3"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">30</span>) {</span>
+<span id="cb13-4"><a href="#cb13-4"></a>  row <span class="ot">&lt;-</span> <span class="fu">one_trial</span>(q, k)</span>
+<span id="cb13-5"><a href="#cb13-5"></a>  history <span class="ot">&lt;-</span> <span class="fu">rbind</span>(history, row)</span>
+<span id="cb13-6"><a href="#cb13-6"></a>  <span class="cf">if</span> (<span class="fu">abs</span>(row<span class="sc">$</span>gap) <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="cf">break</span></span>
+<span id="cb13-7"><a href="#cb13-7"></a>  q <span class="ot">&lt;-</span> row<span class="sc">$</span>next_q</span>
+<span id="cb13-8"><a href="#cb13-8"></a>}</span>
+<span id="cb13-9"><a href="#cb13-9"></a><span class="fu">tail</span>(history, <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>gap</code> is <span class="math inline">\(100\ln(V_R/V_H)\)</span>. At the first trial inside the tolerance, compare River’s headcount with the original 500 and with your board result.</p>
 
 </section>
 <section id="the-same-conditions-with-a-third-region" class="slide level2">

@@ -7,12 +7,14 @@ Why can River and Harbor pay different wages when workers can move between them?
 - [Lecture slides](slides.html)
 - [Rosen–Roback reader (web)](reader.html) · [Download the reader (PDF)](reader.pdf)
 - [River and Harbor numerical exercise (R script)](R/river-harbor.R)
+- [River and Harbor by hand (Excel walkthrough)](river-harbor-by-hand.xlsx) — Work through two population updates, then compare the migration result with the wage–rent diagram.
+- [Migration in R (starter script)](R/river-harbor-migration-starter.R) — Recreate one worksheet row and use it to iterate to equilibrium in base R.
 
 ## Class meetings
 
 **Friday, November 27 — Wages and rents.** A short bid-rent example asks how much more a worker would pay to live closer to the same job. The River–Harbor example then allows wages to differ. The worker indifference curve and the firm zero-profit curve together explain how better supplier access or better access to parks changes equilibrium. The optional R exercise compares the wages workers require with the wages firms can pay. Reader pp. 2–17 cover the derivations, diagrams, and R example.
 
-**Monday, November 30 — Migration.** At the new equilibrium prices, how many workers move? Combining household and firm demand for land with a fixed total population gives the new headcount in each region. [Migration slides](slides.html#/migration) · [Reader, migration and market clearing](reader.html#migration-and-market-clearing)
+**Monday, November 30 — From the diagram to a migration count.** Recap worker and firm location choices, then draw what changes when River’s suppliers become more productive. Use land-market clearing and the fixed workforce to count movers on the board. Build two trials in Excel, then use a short introduction to R to write the same population update and repeat it until workers are indifferent. Bring the Excel worksheet and the migration R starter above. [Opening recap](slides.html#/productivity-recap) · [Migration calculation](slides.html#/migration) · [Reader, migration and market clearing](reader.html#migration-and-market-clearing)
 
 ## Readings
 

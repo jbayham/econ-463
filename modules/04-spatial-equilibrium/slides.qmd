@@ -46,16 +46,18 @@ knitr::read_chunk("R/river-harbor.R")
 source("R/wage-rent-diagram.R")
 ```
 
-## Two homes, one job
 
-A worker rents a home in River. An otherwise identical home closer to work would cut monthly commuting costs from 160 to 60 currency units (CU). The worker would keep the same job and wage.
+
+## From regional data to location choices {#module-3-recap}
+
+In Module 3, we defined the region and compared Cần Thơ’s transportation and storage sector with Vietnam’s.
+
+- **Sector shares** measured the fraction of city jobs or output in the sector.
+- **Location quotients** compared each city share with its national counterpart.
+- **Shift-share** split the sector’s growth into national growth, industry mix, and a regional shift.
 
 ::: {.prompt}
-How much extra monthly rent could the worker pay for the closer home and still have the same amount left to spend?
-:::
-
-::: {.fragment}
-**100 CU per month.** The saving on the commute raises the worker’s *bid rent* for the closer home by the same amount.
+In River and Harbor, workers weigh wages, rent, and amenities. Firms weigh productivity against wages and rent. At what wages and rents would a worker be equally well off in either region and a firm break even in either one?
 :::
 
 
@@ -357,6 +359,16 @@ At an 8-point rent premium, the wage gap must be **−2**. More expensive land l
 ## Spatial equilibrium in both regions {.center .concept data-background-color="#eaf2f3"}
 
 How do prices and migration respond when River changes?
+
+
+## What change in Vietnam should we model?
+
+We’ll use a computable general equilibrium (CGE) model to study how a shock or policy changes prices, production, and incomes across industries.
+
+- **Rebuilding after Typhoon Yagi.** If a grant paid for housing repairs in Hải Phòng, what would happen to builders’ wages and the cost of repairs?
+- **Expanding Lạch Huyện port.** If the new terminals lowered shipping costs, which producers would gain better access to customers?
+
+**Your choice:** Pick either case or suggest another. Where would the change take place, and whose outcome would you want to study?
 
 
 ## What has to hold simultaneously?
@@ -694,9 +706,25 @@ $$-sx+y=-a,\qquad tx+(1-t)y=b.$$
 `rbind()` stacks the coefficients for workers and firms as two rows. `solve()` finds the rent and wage gaps even when the intersection falls between trial rents.
 
 
-## Migration {.center .concept data-background-color="#eaf2f3"}
+## What do the two curves tell us? {#productivity-recap}
 
-Monday, November 30
+Start with 500 workers in River and 500 in Harbor. The two places have equal land areas, amenities and productivity.
+
+1. Put River’s rent gap $x$ on the horizontal axis and wage gap $y$ on the vertical axis. What does $(0,0)$ mean?
+2. Sketch the worker line using the land budget share $s=0.25$. At any given rent, where would workers prefer River?
+3. Add the firm line using the land cost share $t=0.20$. What does its intersection with the worker line tell us?
+
+
+## Trace the supplier gain on the board {#supplier-board}
+
+River’s processors gain better suppliers. Productivity rises **four log points**, while amenities stay equal.
+
+1. At the old rent, how much more can firms pay? Move the appropriate line.
+2. Before anyone moves, equal populations and equal land areas imply $x=y$. Mark the point on the new firm line. Would a worker move there?
+3. Mark the new intersection. What else do we need to count the movers?
+
+
+## Migration {.center .concept data-background-color="#eaf2f3"}
 
 How many workers move to River after its firms become more productive?
 
@@ -740,6 +768,62 @@ Does that imply 7.8% of Harbor’s original workers move? Use the fixed total to
 $$N_R=1000\,\frac{1.078}{1+1.078}\approx519,\qquad N_H\approx481.$$
 River gains about **19 workers** from Harbor, or 3.8% of Harbor’s initial 500. This compares two equilibria. The speed of migration is an additional question.
 :::
+
+
+## What prices support a trial population? {#excel-trial}
+
+Open **By hand**. Column B proposes $q=N_R/N_H$. Let $W=w_R/w_H$ and $R=r_R/r_H$ denote the wage and rent ratios.
+
+- **Land clearing** with equal areas gives $R=qW$.
+- **Firm break-even** gives $W^{1-t}R^t=e^{b/100}$. Substitute $R=qW$ to get $Wq^t=e^{b/100}$.
+
+So for each trial, Excel can calculate both prices:
+
+$$W=e^{b/100}q^{-t},\qquad R=qW.$$
+
+Columns E and F display $100W$ and $100R$. Set C9 to 0.04 ($b=4$ on the graph). What should the indexes show at $q=1$?
+
+
+## Use one Excel row to generate the next
+
+**G16.** Compare River utility with Harbor utility at the trial prices. With $a=0$, the utility ratio is $W/R^{0.25}$. Show it as an index with Harbor at 100.
+
+**H16.** Multiply the current population ratio by the utility ratio. Enter that new $q$ in **B17** and calculate the row again.
+
+::: {.prompt}
+Before filling row 17, predict which way River’s wage, rent and utility indexes will move. Which workbook number will tell us when to stop?
+:::
+
+
+## Run one worksheet row in R {#migration-in-r .r-example}
+
+`r xfun::embed_file("R/river-harbor-migration-starter.R", text = "Download the migration starter script")`
+
+1. Open the script in RStudio. Select `exp((10 - 2.5) / 100)` and click **Run**. The Console prints the board’s population ratio.
+2. Run the input block. Type `log_productivity` in the Console. Its value, `0.04`, matches C9.
+3. Complete `one_trial(q, trial)` from your Excel row. Run the whole function definition, then try both calls.
+
+```r
+first  <- one_trial(q_start, 0)
+second <- one_trial(first$next_q, 1)
+```
+
+
+## Replace Excel’s fill-down with a loop {.r-example}
+
+```r
+q <- q_start
+history <- data.frame()
+for (k in 0:30) {
+  row <- one_trial(q, k)
+  history <- rbind(history, row)
+  if (abs(row$gap) < 0.001) break
+  q <- row$next_q
+}
+tail(history, 1)
+```
+
+`gap` is $100\ln(V_R/V_H)$. At the first trial inside the tolerance, compare River’s headcount with the original 500 and with your board result.
 
 
 ## The same conditions with a third region
