@@ -1,23 +1,181 @@
 ---
 title: "Problem Set 2"
 subtitle: "Spatial Equilibrium and Amenities"
+geometry: margin=0.85in
+header-includes: |
+  \usepackage{enumitem}
+  \usepackage{tikz}
+  \setlist[enumerate,1]{topsep=3pt,itemsep=6pt,parsep=0pt}
+  \setlist[enumerate,2]{topsep=2pt,itemsep=0pt,parsep=0pt}
 ---
 
-<!-- Replace the sample prompts and adjust the minimum writing space as needed,
-     for example with \answerspace[2in]. Use {{< pagebreak >}} to start a new page. -->
+## Problem 1. Multiple choice
 
-## Problem 1
+For questions 1–10, choose one answer per question.
 
-*Add the first problem prompt here.*
+1. The same job pays 1,350 currency units (CU) a month in Northfield and 1,200
+   in Southfield. Monthly rent for an identical apartment is 600 CU in Northfield
+   and 400 in Southfield. Workers rent one apartment where they work and can move freely.
+   Amenities and other prices are equal. Where would workers move, and how
+   would their arrival affect rents while new housing takes time to build?
+
+   A.  Toward Northfield, pushing its rents up.
+   B.  Toward Southfield, pushing its rents up.
+   C.  Toward Southfield, pushing its rents down.
+   D.  Workers are indifferent because Northfield's higher wage covers its higher rent.
+
+2. At the current rent in Easton, firms can break even paying 18 CU per hour.
+   Workers need 20 CU per hour to be as well off there as in Weston. Easton
+   firms currently pay 20. At these wages and rents, who has an incentive to
+   change their decision?
+
+   A.  Workers prefer Easton, and Easton firms want to expand.
+   B.  Workers prefer Weston, and Easton firms break even.
+   C.  Workers are indifferent, and Easton firms want to expand.
+   D.  Workers are indifferent, and Easton firms lose money on production.
+
+3. Linh earns 1,200 CU a month. At equal rents, the largest pay cut she would
+   accept for Pine Hill's cleaner air is 80 CU a month. An identical apartment
+   actually costs 50 CU more per month there. All else equal, what monthly wage
+   in Pine Hill would leave her just as well off as she is now?
+
+   A.  1,170 CU
+   B.  1,120 CU
+   C.  1,230 CU
+   D.  1,250 CU
+
+4. Two occupied towns have identical amenities, production technology, and
+   access to the same traded-good market. One has twice as much usable land.
+   Which outcome satisfies worker indifference, firm break-even, and land-market
+   clearing in the Roback model?
+
+   A.  Equal populations and half the rent per unit in the larger town.
+   B.  Twice the population and twice the rent per unit in the larger town.
+   C.  Twice the population in the larger town, with equal wages and rents per unit.
+   D.  Equal populations and twice the wage in the larger town.
+
+5. A town has higher land rent than its neighbor and pays the same wage.
+   Workers can move and firms in both towns break even. Which explanation
+   could sustain this pattern in the Roback model?
+
+   A.  Workers prefer the town's amenities, and firms are equally productive.
+   B.  Workers prefer the town's amenities, and its firms are more productive.
+   C.  Workers value the towns equally at the same prices, and the town's firms are more productive.
+   D.  The towns differ only in their land areas.
+
+{{< pagebreak >}}
+
+<!-- Instructor review: Check questions 6–10 against Module 5 as taught, including
+     practice fitting and interpreting the Hanoi road-access regressions. -->
+
+6. Two identical apartments are 2 km and 5 km from the same workplace.
+   Monthly commuting costs, including all trips, fall from 30 to 10 CU per km
+   of home-to-work distance. How does the monthly rent premium a worker would
+   pay for the nearer apartment change?
+
+   A.  It falls from 90 CU to 30 CU.
+   B.  It falls from 150 CU to 50 CU.
+   C.  It rises from 30 CU to 90 CU.
+   D.  It stays at 90 CU because the distances are unchanged.
+
+7. Two neighborhoods gain equally convenient rail service. They start with
+   similar housing markets and experience the same increase in housing demand.
+   One can readily add apartments. The other has a binding cap on the number
+   of homes. Compared with the capped neighborhood, what would you expect in
+   the neighborhood that can build?
+
+   A.  A larger rent increase and more new homes.
+   B.  A larger rent increase and fewer new homes.
+   C.  A smaller rent increase and fewer new homes.
+   D.  A smaller rent increase and more new homes.
+
+For **8–10**, use the accompanying `hanoi-road-alley.csv` or your output from
+the Hanoi exercise. The file contains 4,890 private-house listings. `Price` is
+the total asking price in millions of VND, `Area` is in m², and `main_road`
+equals 1 on a main road and 0 inside an alley. The extract comes from
+[Manh Nguyen's 2025 Vietnamese real estate listings (CC BY 4.0)](https://doi.org/10.5281/zenodo.17115745).
+
+8. Using all 4,890 listings, regress `log(Price)` on `main_road` alone.
+   Then add `log(Area)` and fit the model again. Convert each road coefficient
+   $b$ to a main-road premium using $100(e^b-1)$. How does the estimated
+   asking-price premium change when you compare homes of the same listed area?
+
+   A.  From 76.2% to 27.6%
+   B.  From 31.8% to 114.2%
+   C.  From 114.2% to 31.8%
+   D.  From 114.2% to 41.9%
+
+9. Keep the 3,957 listings with a nonblank `neighborhood` code. Each code
+   identifies a ward–district pair with both road and alley listings. Refit
+   the second model with `factor(neighborhood)` added. If the fitted asking
+   price for an alley house is 10 billion VND, how much **more** does this
+   model predict for a same-area house on a main road in the same neighborhood?
+
+   A.  3.18 billion VND
+   B.  3.66 billion VND
+   C.  14.42 billion VND
+   D.  4.42 billion VND
+
+10. A homeowner asks whether the estimate in question 9 tells her how much
+    more her house would sell for if the city widened her alley. Which answer
+    best describes what the Hanoi data can establish?
+
+    A.  The estimated premium gives the expected increase in her sale price
+        because the model holds area and neighborhood fixed.
+    B.  The premium compares asking prices. Even within a neighborhood, road
+        and alley houses may differ in building quality or suitability for shops.
+    C.  The change between the two premiums in question 8 measures what buyers
+        would pay to widen her alley.
+    D.  The neighborhood model measures how the asking price of the same house
+        changed when it gained main-road access.
+
+{{< pagebreak >}}
+
+## Problem 2. Power cuts in two pottery towns
+
+Clayton and Ashford make the same pottery and sell it at a common price.
+Workers live where they work and can move freely. Competitive firms hire labor
+and rent land. Each town has a fixed area of land shared by firms and
+households. Initially the towns have identical productivity and amenities, and
+both have residents and operating firms. Both towns stay occupied and continue
+producing throughout the exercise.
+
+The graph shows Clayton relative to Ashford. To the right of the vertical axis,
+land rents are higher in Clayton. Above the horizontal axis, wages are higher
+in Clayton. The curves show conditions before the power cuts. You may mark this
+graph and attach the page to your answers, or sketch the two curves on your
+answer sheet.
 
 ```{=latex}
-\answerspace
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=0.82cm,font=\small]
+  \draw[->,gray] (-5.6,0) -- (5.3,0) node[above left,text=black] {Land-rent gap};
+  \draw[->,gray] (0,-3.7) -- (0,3.8) node[above,text=black] {Wage gap};
+  \draw[thick,dashed] (-5,-3) -- (3,1.8)
+    node[right,align=left] {Workers\\(equal utility)};
+  \draw[thick,dashed] (-5,3) -- (3,-1.8)
+    node[right,align=left] {Firms\\(zero profit)};
+\end{tikzpicture}
+\end{center}
 ```
 
-## Problem 2
+**(a)** Mark the initial equilibrium $E_0$. How do wages and land rents compare
+across the two towns at that point? Explain why workers would be willing to
+live in either town and firms would be willing to produce in either town.
 
-*Add the second problem prompt here.*
+**(b)** Clayton's industrial power line begins to fail without warning. When
+a kiln loses power halfway through firing, the batch is ruined. Clayton's
+firms now produce less saleable pottery from the same labor and land.
+Households have a separate, reliable power line. Ashford is unaffected.
+At the old rent, how does losing a batch affect the wage a Clayton firm can
+afford? Draw the curve that shifts and mark the new equilibrium $E_1$.
+Use its position to say which town now pays higher wages and which has higher
+land rents.
 
-```{=latex}
-\answerspace
-```
+**(c)** Now suppose the outages also reach Clayton's homes. Residents dislike
+the interruptions, and the damage to pottery production stays the same as in
+part (b). At the rent from $E_1$, what wage change would make workers willing
+to stay? Draw the curve that shifts and mark one possible $E_2$. A council
+member says, “This will push Clayton's wage even further below Ashford's.”
+Use your graph to evaluate the claim. How do the wage and rent gaps change
+from $E_1$ to $E_2$? Can you tell which town pays the higher final wage?
