@@ -393,7 +393,7 @@ rent_wage_plot()
 ```
 :::
 ::: {.column width="38%"}
-Initially $\frac{A_R}{A_H}=\frac{B_R}{B_H}=0$.
+Initially $\frac{A_R}{A_H}=\frac{B_R}{B_H}=1$, so $a=b=0$.
 
 **Workers** need a higher wage to offset higher rent.\
 $y=0.25x$
@@ -706,118 +706,23 @@ $$-sx+y=-a,\qquad tx+(1-t)y=b.$$
 `rbind()` stacks the coefficients for workers and firms as two rows. `solve()` finds the rent and wage gaps even when the intersection falls between trial rents.
 
 
-## What do the two curves tell us? {#productivity-recap}
+## Migration on the board {#migration .center .concept data-background-color="#eaf2f3"}
 
-Start with 500 workers in River and 500 in Harbor. The two places have equal land areas, amenities and productivity.
+River and Harbor start with 500 workers each and equal land areas. Better suppliers raise River’s log productivity by $0.04$. Amenities stay equal.
 
-1. Put River’s rent gap $x$ on the horizontal axis and wage gap $y$ on the vertical axis. What does $(0,0)$ mean?
-2. Sketch the worker line using the land budget share $s=0.25$. At any given rent, where would workers prefer River?
-3. Add the firm line using the land cost share $t=0.20$. What does its intersection with the worker line tell us?
+**How many workers move to River?** Use market clearing on the board, then check the answer in Excel.
 
-
-## Trace the supplier gain on the board {#supplier-board}
-
-River’s processors gain better suppliers. Productivity rises **four log points**, while amenities stay equal.
-
-1. At the old rent, how much more can firms pay? Move the appropriate line.
-2. Before anyone moves, equal populations and equal land areas imply $x=y$. Mark the point on the new firm line. Would a worker move there?
-3. Mark the new intersection. What else do we need to count the movers?
-
-
-## Migration {.center .concept data-background-color="#eaf2f3"}
-
-How many workers move to River after its firms become more productive?
-
-
-## How many workers move?
-
-The diagram determines the **relative prices** compatible with firm and worker choices. To count migrants, specify each region’s land endowment $S_i$ and fix total workers at $\bar N$.
-
-Let $N_i$ be residents and $L_i$ total local employment. Market clearing requires
-
-$$L_i=N_i,\qquad N_R+N_H=\bar N,\qquad N_i h_i^*+T_i=S_i,$$
-
-where $T_i$ is the land rented by all local firms. Each unit of land has the same rental price in either local use.
-
-
-## Land demand and the population ratio
-
-Households rent $s w_i/r_i$ units of land each. Firms’ land bill is $t/(1-t)$ times payroll. Add the two uses and divide by the local rent:
-
-$$S_i=N_i\frac{s w_i}{r_i}+\frac{t}{1-t}\frac{w_i N_i}{r_i}
-=\left(s+\frac{t}{1-t}\right)\frac{w_i N_i}{r_i}.$$
-
-::: {.fragment}
-Compare River and Harbor. The coefficient in parentheses is common to both regions and cancels:
-
-$$\frac{N_R}{N_H}=\frac{S_R}{S_H}\frac{r_R/r_H}{w_R/w_H}.$$
-:::
-
-
-## Counting migrants in the productivity example
-
-Give the two regions equal land areas and **1,000 workers in total**. Initially each has 500. After River’s productivity gain, $x=10$ and $y=2.5$.
-
-$$\frac{N_R}{N_H}=\exp[(x-y)/100]=e^{0.075}\approx 1.078.$$
-
-::: {.prompt}
-Does that imply 7.8% of Harbor’s original workers move? Use the fixed total to calculate River’s new headcount.
-:::
-
-::: {.fragment}
-$$N_R=1000\,\frac{1.078}{1+1.078}\approx519,\qquad N_H\approx481.$$
-River gains about **19 workers** from Harbor, or 3.8% of Harbor’s initial 500. This compares two equilibria. The speed of migration is an additional question.
-:::
-
-
-## What prices support a trial population? {#excel-trial}
-
-Open **By hand**. Column B proposes $q=N_R/N_H$. Let $W=w_R/w_H$ and $R=r_R/r_H$ denote the wage and rent ratios.
-
-- **Land clearing** with equal areas gives $R=qW$.
-- **Firm break-even** gives $W^{1-t}R^t=e^{b/100}$. Substitute $R=qW$ to get $Wq^t=e^{b/100}$.
-
-So for each trial, Excel can calculate both prices:
-
-$$W=e^{b/100}q^{-t},\qquad R=qW.$$
-
-Columns E and F display $100W$ and $100R$. Set C9 to 0.04 ($b=4$ on the graph). What should the indexes show at $q=1$?
-
-
-## Use one Excel row to generate the next
-
-**G16.** Compare River utility with Harbor utility at the trial prices. With $a=0$, the utility ratio is $W/R^{0.25}$. Show it as an index with Harbor at 100.
-
-**H16.** Multiply the current population ratio by the utility ratio. Enter that new $q$ in **B17** and calculate the row again.
-
-::: {.prompt}
-Before filling row 17, predict which way River’s wage, rent and utility indexes will move. Which workbook number will tell us when to stop?
-:::
-
-
-## Move to R
-
-## The same conditions with a third region
-
-Add a third occupied region. A mobile worker could now pick the best of three bundles. In equilibrium all three offer the same attainable utility, $\bar U$.
-
-$$V_i=\bar U,\qquad \pi_i=0 \quad\text{in each active, occupied region }i.$$
-
-Clear each region’s land and labor markets and sum its residents to the total population. The calculation grows, but the location decision is familiar.
-
-::: {.fragment}
-If workers differ in skills, ties to family, or moving costs, two people can make different choices at the same posted wage and rent. The identical-worker equality then needs revisiting.
-:::
+[Worked derivation in the reader](reader.html#migration-and-market-clearing) · [Excel worksheet](river-harbor-by-hand.xlsx)
 
 
 ## Defend a regional prediction
 
 1. **Worker location.** Why can River’s workers earn less and still choose to live there?
 2. **Firm location.** What pays for a regional premium on both labor and land?
-3. **Migration.** Two regions have equal amenities and technology but different land areas. Where does the model predict more residents? What happens to their wage and rent gaps?
+3. **Relative prices.** Two regions have equal amenities and technology but different land areas. Can the larger region sustain a wage or rent premium on that evidence alone?
 
 ::: {.fragment}
-With identical amenities and technology, $a=b=0$ implies $x=y=0$. Then $N_R/N_H=S_R/S_H$. The larger region accommodates more people at the same equilibrium prices.
+With identical amenities and technology, the curves intersect at $x=y=0$. At those prices each resident and each job uses the same land area in either region, so doubling the available land supports twice the workforce.
 :::
 
 
@@ -832,12 +737,12 @@ With identical amenities and technology, $a=b=0$ implies $x=y=0$. Then $N_R/N_H=
 
 ## Optional practice: a change in Harbor
 
-Harbor’s productivity rises **2 log points**. Amenities and land areas remain equal. Use River-minus-Harbor log gaps, $s=0.25$, $t=0.20$, and 1,000 workers initially divided equally.
+Harbor’s productivity rises **2 log points**. Amenities and land areas remain equal. Use River-minus-Harbor log gaps, $s=0.25$, $t=0.20$, and equal initial populations.
 
 1. Label both axes and curves. Which curve shifts in River-relative coordinates?
-2. Solve for the wage and rent gaps. Predict net migration.
-3. Calculate the number of workers in Harbor. Explain why the higher-cost inputs there are consistent with zero profit.
+2. Solve for the wage and rent gaps. Which region has the higher prices?
+3. Explain how firms in that region cover their higher input costs.
 
 ::: {.fragment}
-$b=-2$, so $x=-5$ and $y=-1.25$. Harbor gains about **9 workers**. Its wage and land-rent premia add $0.8(1.25)+0.2(5)=2$ log points to unit cost.
+$b=-2$, so $x=-5$ and $y=-1.25$. Harbor has the higher wage and rent. Its wage and land-rent premia add $0.8(1.25)+0.2(5)=2$ log points to unit cost.
 :::

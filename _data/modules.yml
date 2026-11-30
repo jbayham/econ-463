@@ -78,7 +78,7 @@
 
 - title: "Module 4: Spatial Equilibrium and Migration"
   dirname: modules/04-spatial-equilibrium
-  desc: "November 27 develops bid rent and the Rosen–Roback wage–rent diagram. November 30 traces River’s productivity gain on the board, calculates migration, then builds the same population update in Excel and R."
+  desc: "November 27 develops bid rent and the Rosen–Roback wage–rent diagram. November 30 uses market clearing on the board to calculate migration after River’s productivity gain, then reproduces that result in Excel."
   readings:
     Required reading:
       - source: brueckner
@@ -96,6 +96,8 @@
       url: reader.html
     - title: "Rosen–Roback model reader (PDF)"
       url: reader.pdf
+    - title: "Board derivation and Excel formulas (reader section)"
+      url: reader.html#migration-and-market-clearing
     - title: "River and Harbor numerical exercise (R script)"
       url: R/river-harbor.R
     - title: "River and Harbor by hand (Excel walkthrough)"

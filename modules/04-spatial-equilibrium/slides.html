@@ -1568,7 +1568,7 @@ r_i &amp;= tpQ/T     &amp;\quad\Longrightarrow\quad r_iT &amp;= tpQ &amp;&amp; \
 </div>
 </div>
 </div><div class="column" style="width:38%;">
-<p>Initially <span class="math inline">\(\frac{A_R}{A_H}=\frac{B_R}{B_H}=0\)</span>.</p>
+<p>Initially <span class="math inline">\(\frac{A_R}{A_H}=\frac{B_R}{B_H}=1\)</span>, so <span class="math inline">\(a=b=0\)</span>.</p>
 <p><strong>Workers</strong> need a higher wage to offset higher rent.<br>
 <span class="math inline">\(y=0.25x\)</span></p>
 <p><strong>Firms</strong> must pay a lower wage to break even at higher rent.<br>
@@ -1919,94 +1919,11 @@ Keep <span class="math inline">\(s\)</span> (households’ land budget share) an
 <p><code>rbind()</code> stacks the coefficients for workers and firms as two rows. <code>solve()</code> finds the rent and wage gaps even when the intersection falls between trial rents.</p>
 
 </section>
-<section id="productivity-recap" class="slide level2">
-<h2>What do the two curves tell us?</h2>
-<p>Start with 500 workers in River and 500 in Harbor. The two places have equal land areas, amenities and productivity.</p>
-<ol type="1">
-<li>Put River’s rent gap <span class="math inline">\(x\)</span> on the horizontal axis and wage gap <span class="math inline">\(y\)</span> on the vertical axis. What does <span class="math inline">\((0,0)\)</span> mean?</li>
-<li>Sketch the worker line using the land budget share <span class="math inline">\(s=0.25\)</span>. At any given rent, where would workers prefer River?</li>
-<li>Add the firm line using the land cost share <span class="math inline">\(t=0.20\)</span>. What does its intersection with the worker line tell us?</li>
-</ol>
-
-</section>
-<section id="supplier-board" class="slide level2">
-<h2>Trace the supplier gain on the board</h2>
-<p>River’s processors gain better suppliers. Productivity rises <strong>four log points</strong>, while amenities stay equal.</p>
-<ol type="1">
-<li>At the old rent, how much more can firms pay? Move the appropriate line.</li>
-<li>Before anyone moves, equal populations and equal land areas imply <span class="math inline">\(x=y\)</span>. Mark the point on the new firm line. Would a worker move there?</li>
-<li>Mark the new intersection. What else do we need to count the movers?</li>
-</ol>
-
-</section>
 <section id="migration" class="slide level2 center concept" data-background-color="#eaf2f3">
-<h2>Migration</h2>
-<p>How many workers move to River after its firms become more productive?</p>
-
-</section>
-<section id="how-many-workers-move" class="slide level2">
-<h2>How many workers move?</h2>
-<p>The diagram determines the <strong>relative prices</strong> compatible with firm and worker choices. To count migrants, specify each region’s land endowment <span class="math inline">\(S_i\)</span> and fix total workers at <span class="math inline">\(\bar N\)</span>.</p>
-<p>Let <span class="math inline">\(N_i\)</span> be residents and <span class="math inline">\(L_i\)</span> total local employment. Market clearing requires</p>
-<p><span class="math display">\[L_i=N_i,\qquad N_R+N_H=\bar N,\qquad N_i h_i^*+T_i=S_i,\]</span></p>
-<p>where <span class="math inline">\(T_i\)</span> is the land rented by all local firms. Each unit of land has the same rental price in either local use.</p>
-
-</section>
-<section id="land-demand-and-the-population-ratio" class="slide level2">
-<h2>Land demand and the population ratio</h2>
-<p>Households rent <span class="math inline">\(s w_i/r_i\)</span> units of land each. Firms’ land bill is <span class="math inline">\(t/(1-t)\)</span> times payroll. Add the two uses and divide by the local rent:</p>
-<p><span class="math display">\[S_i=N_i\frac{s w_i}{r_i}+\frac{t}{1-t}\frac{w_i N_i}{r_i}
-=\left(s+\frac{t}{1-t}\right)\frac{w_i N_i}{r_i}.\]</span></p>
-<div class="fragment">
-<p>Compare River and Harbor. The coefficient in parentheses is common to both regions and cancels:</p>
-<p><span class="math display">\[\frac{N_R}{N_H}=\frac{S_R}{S_H}\frac{r_R/r_H}{w_R/w_H}.\]</span></p>
-</div>
-
-</section>
-<section id="counting-migrants-in-the-productivity-example" class="slide level2">
-<h2>Counting migrants in the productivity example</h2>
-<p>Give the two regions equal land areas and <strong>1,000 workers in total</strong>. Initially each has 500. After River’s productivity gain, <span class="math inline">\(x=10\)</span> and <span class="math inline">\(y=2.5\)</span>.</p>
-<p><span class="math display">\[\frac{N_R}{N_H}=\exp[(x-y)/100]=e^{0.075}\approx 1.078.\]</span></p>
-<div class="prompt">
-<p>Does that imply 7.8% of Harbor’s original workers move? Use the fixed total to calculate River’s new headcount.</p>
-</div>
-<div class="fragment">
-<p><span class="math display">\[N_R=1000\,\frac{1.078}{1+1.078}\approx519,\qquad N_H\approx481.\]</span> River gains about <strong>19 workers</strong> from Harbor, or 3.8% of Harbor’s initial 500. This compares two equilibria. The speed of migration is an additional question.</p>
-</div>
-
-</section>
-<section id="excel-trial" class="slide level2">
-<h2>What prices support a trial population?</h2>
-<p>Open <strong>By hand</strong>. Column B proposes <span class="math inline">\(q=N_R/N_H\)</span>. Let <span class="math inline">\(W=w_R/w_H\)</span> and <span class="math inline">\(R=r_R/r_H\)</span> denote the wage and rent ratios.</p>
-<ul>
-<li><strong>Land clearing</strong> with equal areas gives <span class="math inline">\(R=qW\)</span>.</li>
-<li><strong>Firm break-even</strong> gives <span class="math inline">\(W^{1-t}R^t=e^{b/100}\)</span>. Substitute <span class="math inline">\(R=qW\)</span> to get <span class="math inline">\(Wq^t=e^{b/100}\)</span>.</li>
-</ul>
-<p>So for each trial, Excel can calculate both prices:</p>
-<p><span class="math display">\[W=e^{b/100}q^{-t},\qquad R=qW.\]</span></p>
-<p>Columns E and F display <span class="math inline">\(100W\)</span> and <span class="math inline">\(100R\)</span>. Set C9 to 0.04 (<span class="math inline">\(b=4\)</span> on the graph). What should the indexes show at <span class="math inline">\(q=1\)</span>?</p>
-
-</section>
-<section id="use-one-excel-row-to-generate-the-next" class="slide level2">
-<h2>Use one Excel row to generate the next</h2>
-<p><strong>G16.</strong> Compare River utility with Harbor utility at the trial prices. With <span class="math inline">\(a=0\)</span>, the utility ratio is <span class="math inline">\(W/R^{0.25}\)</span>. Show it as an index with Harbor at 100.</p>
-<p><strong>H16.</strong> Multiply the current population ratio by the utility ratio. Enter that new <span class="math inline">\(q\)</span> in <strong>B17</strong> and calculate the row again.</p>
-<div class="prompt">
-<p>Before filling row 17, predict which way River’s wage, rent and utility indexes will move. Which workbook number will tell us when to stop?</p>
-</div>
-
-</section>
-<section id="move-to-r" class="slide level2">
-<h2>Move to R</h2>
-</section>
-<section id="the-same-conditions-with-a-third-region" class="slide level2">
-<h2>The same conditions with a third region</h2>
-<p>Add a third occupied region. A mobile worker could now pick the best of three bundles. In equilibrium all three offer the same attainable utility, <span class="math inline">\(\bar U\)</span>.</p>
-<p><span class="math display">\[V_i=\bar U,\qquad \pi_i=0 \quad\text{in each active, occupied region }i.\]</span></p>
-<p>Clear each region’s land and labor markets and sum its residents to the total population. The calculation grows, but the location decision is familiar.</p>
-<div class="fragment">
-<p>If workers differ in skills, ties to family, or moving costs, two people can make different choices at the same posted wage and rent. The identical-worker equality then needs revisiting.</p>
-</div>
+<h2>Migration on the board</h2>
+<p>River and Harbor start with 500 workers each and equal land areas. Better suppliers raise River’s log productivity by <span class="math inline">\(0.04\)</span>. Amenities stay equal.</p>
+<p><strong>How many workers move to River?</strong> Use market clearing on the board, then check the answer in Excel.</p>
+<p><a href="reader.html#migration-and-market-clearing">Worked derivation in the reader</a> · <a href="river-harbor-by-hand.xlsx">Excel worksheet</a></p>
 
 </section>
 <section id="defend-a-regional-prediction" class="slide level2">
@@ -2014,10 +1931,10 @@ Keep <span class="math inline">\(s\)</span> (households’ land budget share) an
 <ol type="1">
 <li><strong>Worker location.</strong> Why can River’s workers earn less and still choose to live there?</li>
 <li><strong>Firm location.</strong> What pays for a regional premium on both labor and land?</li>
-<li><strong>Migration.</strong> Two regions have equal amenities and technology but different land areas. Where does the model predict more residents? What happens to their wage and rent gaps?</li>
+<li><strong>Relative prices.</strong> Two regions have equal amenities and technology but different land areas. Can the larger region sustain a wage or rent premium on that evidence alone?</li>
 </ol>
 <div class="fragment">
-<p>With identical amenities and technology, <span class="math inline">\(a=b=0\)</span> implies <span class="math inline">\(x=y=0\)</span>. Then <span class="math inline">\(N_R/N_H=S_R/S_H\)</span>. The larger region accommodates more people at the same equilibrium prices.</p>
+<p>With identical amenities and technology, the curves intersect at <span class="math inline">\(x=y=0\)</span>. At those prices each resident and each job uses the same land area in either region, so doubling the available land supports twice the workforce.</p>
 </div>
 
 </section>
@@ -2030,14 +1947,14 @@ Keep <span class="math inline">\(s\)</span> (households’ land budget share) an
 </section>
 <section id="optional-practice-a-change-in-harbor" class="slide level2">
 <h2>Optional practice: a change in Harbor</h2>
-<p>Harbor’s productivity rises <strong>2 log points</strong>. Amenities and land areas remain equal. Use River-minus-Harbor log gaps, <span class="math inline">\(s=0.25\)</span>, <span class="math inline">\(t=0.20\)</span>, and 1,000 workers initially divided equally.</p>
+<p>Harbor’s productivity rises <strong>2 log points</strong>. Amenities and land areas remain equal. Use River-minus-Harbor log gaps, <span class="math inline">\(s=0.25\)</span>, <span class="math inline">\(t=0.20\)</span>, and equal initial populations.</p>
 <ol type="1">
 <li>Label both axes and curves. Which curve shifts in River-relative coordinates?</li>
-<li>Solve for the wage and rent gaps. Predict net migration.</li>
-<li>Calculate the number of workers in Harbor. Explain why the higher-cost inputs there are consistent with zero profit.</li>
+<li>Solve for the wage and rent gaps. Which region has the higher prices?</li>
+<li>Explain how firms in that region cover their higher input costs.</li>
 </ol>
 <div class="fragment">
-<p><span class="math inline">\(b=-2\)</span>, so <span class="math inline">\(x=-5\)</span> and <span class="math inline">\(y=-1.25\)</span>. Harbor gains about <strong>9 workers</strong>. Its wage and land-rent premia add <span class="math inline">\(0.8(1.25)+0.2(5)=2\)</span> log points to unit cost.</p>
+<p><span class="math inline">\(b=-2\)</span>, so <span class="math inline">\(x=-5\)</span> and <span class="math inline">\(y=-1.25\)</span>. Harbor has the higher wage and rent. Its wage and land-rent premia add <span class="math inline">\(0.8(1.25)+0.2(5)=2\)</span> log points to unit cost.</p>
 </div>
 
 <div class="footer footer-default">

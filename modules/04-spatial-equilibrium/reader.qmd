@@ -510,7 +510,12 @@ The first two lines determine relative prices. The quantity conditions allocate 
 
 ## Land demand per resident
 
-The household demand is $h_i^*=s w_i/r_i$. All local firms face the same prices, so summing their optimal input ratios gives regional business land $T_i=[t/(1-t)]w_i L_i/r_i$. Substituting both demands into the land constraint gives
+Each household spends the share $s$ of its wage on land, so $r_i h_i^*=s w_i$. Firms pay the shares $t$ and $1-t$ of revenue to land and labor. Dividing their aggregate land bill by their aggregate payroll cancels revenue:
+$$
+\frac{r_i T_i}{w_i L_i}=\frac{t}{1-t}
+\quad\Longrightarrow\quad T_i=\frac{t}{1-t}\frac{w_i}{r_i}L_i .
+$$
+There are $N_i$ households and $L_i=N_i$ local jobs. Substituting both land demands into the land constraint gives
 $$
 \begin{aligned}
 S_i&=N_i s\,\frac{w_i}{r_i}
@@ -538,7 +543,9 @@ $$
 N_H=\frac{\bar N}{1+q},\qquad
 N_R=\frac{q\bar N}{1+q}.
 $$
-Equal land areas, identical initial fundamentals and $\bar N=1{,}000$ give $q=1$ and 500 residents in each region. After the River productivity gain, $x=10$ and $y=2.5$. The new ratio and population levels are
+Equal land areas, identical initial fundamentals and $\bar N=1{,}000$ give $q=1$ and 500 residents in each region. Better access to suppliers then raises River's productivity to $B_R/B_H=e^{0.04}$, about 4.08% above Harbor's. The worksheet input is $\ln(B_R/B_H)=0.04$ (cell C9). The price diagram uses $b=100\ln(B_R/B_H)=4$ log points. Amenities stay equal (C8 is zero).
+
+With $s=0.25$ and $t=0.20$, worker indifference gives $y=0.25x$ and firm break-even gives $0.80y+0.20x=4$. Substitution gives $0.40x=4$, so $x=10$ and $y=2.5$. At those prices, the land available in each region and the fixed workforce imply
 $$
 \begin{aligned}
 q&=\exp[(10-2.5)/100]=e^{0.075}\simeq1.07788,\\
@@ -555,6 +562,97 @@ The 7.79% premium compares River’s **new** population with Harbor’s **new** 
 | Harbor productivity rises 2, so $b=-2$ | $-5$ | $-1.25$ | 0.9632 | 490.6 | $-9.4$ |
 
 In the parks case River attracts residents even as its relative wage falls. A larger population is consistent with a lower nominal wage when households value a local amenity. In the Harbor productivity case the signs reverse because the coordinate system always takes River relative to Harbor. Harbor gains about nine workers.
+
+{{< pagebreak >}}
+
+## From a trial population to wages, rents, and utility {#worksheet-prices}
+
+The board calculation starts from equal utility and break-even, solves for prices, and uses land clearing to count workers. The worksheet starts from a proposed population ratio $q$. It finds the prices that clear markets at that split, then asks whether a worker would choose to stay. **By hand** opens at the symmetric baseline. For the supplier experiment, change C9 from 0 to 0.04. The other inputs are $s=0.25$ (C6), $t=0.20$ (C7), $\ln(A_R/A_H)=0$ (C8), and $\bar N=1{,}000$ (C10). [River and Harbor worksheet](https://jbayham.github.io/econ-463/modules/04-spatial-equilibrium/river-harbor-by-hand.xlsx)
+
+**Population (columns B–D).** Column B proposes $q=N_R/N_H$. Columns C and D allocate the fixed workforce as $N_R=\bar N q/(1+q)$ and $N_H=\bar N/(1+q)$. The first trial keeps the original 500 workers in each place while allowing prices to respond to the new productivity.
+
+**Wage and rent (columns E and F).** Write $W=w_R/w_H$ and $R=r_R/r_H$. With equal land areas, dividing the two land-clearing equations gave $q=R/W$, so $R=qW$. Firms in both regions break even at a common output price. Dividing their local break-even conditions cancels the common share terms and gives $W^{1-t}R^t=B_R/B_H$. Substituting the rent that clears the land market yields
+$$
+\begin{aligned}
+W^{1-t}(qW)^t &= e^{b/100},\\
+q^t W &= e^{b/100},\\
+W &= e^{b/100}q^{-t}, \qquad R=qW=e^{b/100}q^{1-t}.
+\end{aligned}
+$$
+The two prices move in opposite directions as the trial shifts workers to River. More workers share the same land, so firms have less land per worker and can pay a smaller wage premium. Households and firms bid up River's rent. The sheet displays $100W$ and $100R$, with Harbor indexed to 100 in each row.
+
+**Utility (column G).** At the household optimum, $c_i^*=(1-s)w_i$ and $h_i^*=s w_i/r_i$. Substituting these demands in utility gives $V_i=(1-s)^{1-s}s^s A_i w_i/r_i^s$. The common factor cancels between regions. In ratios and then in the diagram's log points,
+$$
+v=\frac{V_R}{V_H}=e^{a/100}\frac{W}{R^s},\qquad
+g=100\ln v=a+y-sx .
+$$
+Column G displays $100v$. A value above 100 means the wage and amenity gain in River outweighs its land cost. At exactly 100, workers are indifferent. On the diagram $g=y-(sx-a)$ is the vertical distance of the trial wage above the wage workers require at that rent. A negative gap favors Harbor.
+
+**Connection to the labor market diagram.** Substituting $R=qW$ into equal utility gives $1=e^{a/100}W^{1-s}/q^s$. With equal amenities the wage ratio workers require is $W=q^{s/(1-s)}=q^{1/3}$. It rises with River's share of workers because a larger population bids up rent. Firms can pay $W=e^{0.04}q^{-0.20}$. Equating the two gives $(1/3+0.20)\ln q=0.04$, or $\ln q=0.075$. The labor market crossing thus gives the same population split as the wage–rent diagram and land clearing.
+
+{{< pagebreak >}}
+
+## From one worksheet row to the next {#worksheet-trials}
+
+**The population update (column H).** If $v_k>1$ at trial $k$, the next trial should put more workers in River. The worksheet chooses the numerical rule $q_{k+1}=q_k v_k$. If $v_k<1$, the same rule moves the trial toward Harbor. If $v_k=1$, the next ratio equals the current one. Worker mobility supplies this equilibrium condition. The size of each trial step is a choice in the calculation. Each row tests another allocation under the same productivity shock.
+
+These are the four entries for row 16 of **By hand**. Cells C8 and C9 already contain natural-log differences, so exponentiating once recovers the amenity and productivity ratios. Columns E, F, and G display indexes. Column H carries a population ratio.
+
+| Cell | Economic quantity | Excel formula |
+|:---|:---|:---|
+| E16 | $100W_0$ | `=100*EXP($C$9)*B16^(-$C$7)` |
+| F16 | $100R_0$ | `=100*EXP($C$9)*B16^(1-$C$7)` |
+| G16 | $100v_0$ | `=100*EXP($C$8)*(E16/100)/(F16/100)^$C$6` |
+| H16 | $q_1=q_0v_0$ | `=B16*G16/100` |
+
+**Trial 0 (row 16).** B16 holds $q_0=1$, so the new wage and rent ratios both equal $e^{0.04}$. This gives $(x_0,y_0)=(4,4)$ on the new firm line. At a rent gap of 4, workers require a wage gap of only $0.25(4)=1$. River offers 3 log points more. Thus $v_0=e^{0.03}$, G16 is 103.045, and H16 sends $q_1=1.030455$ to B17.
+
+**Trial 1 (row 17).** That ratio gives $N_R=507.50$ and $N_H=492.50$. With $q_1=e^{0.03}$, the two price equations give $\ln W_1=0.04-0.20(0.03)=0.034$ and $\ln R_1=0.04+0.80(0.03)=0.064$. At $(x_1,y_1)=(6.4,3.4)$ the advantage has fallen to $g_1=3.4-0.25(6.4)=1.8$ log points. Then H17 gives $q_2=e^{0.03}e^{0.018}=1.049171$.
+
+| Trial | $q$ | River workers | Wage index | Rent index | Utility index | Next $q$ |
+|:--|--:|--:|--:|--:|--:|--:|
+| 0 | 1.000000 | 500.00 | 104.081 | 104.081 | 103.045 | 1.030455 |
+| 1 | 1.030455 | 507.50 | 103.458 | 106.609 | 101.816 | 1.049171 |
+| Equilibrium | 1.077884 | 518.74 | 102.532 | 110.517 | 100.000 | 1.077884 |
+
+On **Worked trials**, trial 0 begins in row 10. The sheet carries the unrounded values from one row to the next. On **Wage and rent**, each trial lies on the new firm curve. Only at the intersection does its utility index reach 100.
+
+{{< pagebreak >}}
+
+## Why the population updates converge {#worksheet-convergence}
+
+Substituting the two trial prices into relative utility shows exactly how much the advantage shrinks. Recall $D=t+s(1-t)$. Taking logs gives
+$$
+\begin{aligned}
+\ln v_k
+ &= a/100+\ln W_k-s\ln R_k\\
+ &= a/100+(b/100-t\ln q_k)-s[b/100+(1-t)\ln q_k]\\
+ &= [a+(1-s)b]/100-D\ln q_k .
+\end{aligned}
+$$
+At equal utility, $\ln v=0$. In the supplier case $D=0.40$, so $\ln q^*=[0+(1-0.25)4]/[100(0.40)]=0.075$. This reproduces the board solution $q^*=e^{0.075}$ directly from the worksheet equations.
+
+Taking logs of the update gives $\ln q_{k+1}=\ln q_k+\ln v_k$. Across consecutive trials the productivity and amenity gaps stay fixed, so
+$$
+\ln v_{k+1}-\ln v_k=-D(\ln q_{k+1}-\ln q_k)=-D\ln v_k .
+$$
+Multiplying by 100 gives $g_{k+1}=(1-D)g_k$. Because $1-D=(1-s)(1-t)$ lies between 0 and 1, each step preserves the sign of the utility gap and reduces its size. Here $g_k=3(0.60)^k$. The first three gaps are 3.00, 1.80 and 1.08 log points. **Worked trials** flags the first row with $|100\ln(\mathrm{G}/100)|<0.001$, using that row's utility index in column G. Trial 15 gives 0.001411 and trial 16 gives 0.000846, so trial 16 first meets the tolerance. The calculation estimates the new equilibrium headcount. A prediction of movers per month would require a separate assumption about how quickly workers relocate.
+
+
+```{r}
+#| label: fig-migration-trials
+#| fig-height: 4.4
+#| fig-cap: "The trial prices satisfy firm break-even. Each dotted segment measures the remaining log utility advantage at that trial rent. The segments shrink to zero at the intersection."
+#| fig-alt: "Trial 0 at (4, 4) is three wage points above the worker line. Trial 1 at (6.4, 3.4) is 1.8 points above it. Both lie on the new firm line leading to equilibrium at (10, 2.5)."
+rent_wage_plot(b = 4)
+trial_rent <- c(4, 6.4)
+trial_wage <- (4 - 0.20 * trial_rent) / 0.80
+segments(trial_rent, 0.25 * trial_rent, trial_rent, trial_wage,
+         lty = 3, lwd = 2, col = "#63488B")
+points(trial_rent, trial_wage, pch = 21, bg = "white", col = "#63488B", lwd = 2)
+text(trial_rent, trial_wage, labels = c("Trial 0", "Trial 1"), pos = 3,
+     offset = 0.55, col = "#63488B")
+```
 
 {{< pagebreak >}}
 
