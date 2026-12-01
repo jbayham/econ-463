@@ -56,7 +56,6 @@ execute:
 ```{r}
 #| include: false
 source("R/wage-rent-diagram.R")
-knitr::read_chunk("R/river-harbor.R")
 knitr::opts_chunk$set(
   dev = if (knitr::is_latex_output()) "cairo_pdf" else "svg",
   fig.width = 8.5, fig.height = 5, fig.align = "center", fig.pos = "H",
@@ -449,51 +448,6 @@ rent_wage_plot(a = 2)
 
 {{< pagebreak >}}
 
-# A numerical example in R
-
-## Comparing the two wages at a candidate rent
-
-The River–Harbor script implements the same two equations in base R. Its inputs are assumed values. The calculation solves a calibrated model. Estimating the shares or amenity effects from observations would require data and an empirical design. The expression `<-` assigns a value to a name. The initial assignments reproduce the productivity example.
-
-```{r model-inputs, echo=TRUE}
-```
-
-For a candidate rent gap of eight, the household requires a wage premium of two, while the firm can afford three. The expression `c(...)` combines the two named results in a vector.
-
-```{r one-rent, echo=TRUE}
-```
-
-A vector of rents evaluates several points on each curve at once. Each row of `data.frame(...)` shows the two wage gaps at a common rent. Equality in the third row identifies the intersection. On either side, the sign of the difference reverses.
-
-```{r several-rents, echo=TRUE}
-```
-
-{{< pagebreak >}}
-
-## Adding parks to the productivity advantage
-
-The next calculation keeps the productivity advantage $b=4$ and raises the amenity advantage to $a=2$. The household wage requirement falls at every rent. The unchanged firm curve crosses the new worker curve at $(14,1.5)$. The equilibrium formulas give $x=(4+0.8\times2)/0.4=14$ and $y=0.25(14)-2=1.5$.
-
-```{r park-access, echo=TRUE}
-```
-
-A grid reveals the economic comparison even when the exact intersection falls between grid points. For any inputs, the two equations can also be solved directly. Writing $-sx+y=-a$ and $tx+(1-t)y=b$ in rows gives
-$$
-\begin{pmatrix}-s&1\\ t&1-t\end{pmatrix}
-\begin{pmatrix}x\\y\end{pmatrix}
-=\begin{pmatrix}-a\\b\end{pmatrix}.
-$$
-The first column multiplies rent and the second multiplies wages. The determinant is $-s(1-t)-t=-D\ne0$, so the solution is unique. In R, `rbind(...)` stacks the coefficient rows and `solve(...)` finds the two unknowns. [Base R documentation for `solve`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/solve.html)
-
-```{r exact-intersection, echo=TRUE}
-```
-
-::: {.content-visible when-format="html"}
-`r if (knitr::is_html_output()) xfun::embed_file("R/river-harbor.R", text = "Download the complete River–Harbor R script")`
-:::
-
-{{< pagebreak >}}
-
 # Migration and market clearing
 
 Worker indifference identifies price combinations at which a worker has no incentive to move. It leaves open how many workers each region can accommodate at those prices. A quantity calculation requires each region’s land endowment $S_i$ and the total number of workers $\bar N$. With one unit of labor per resident, no cross-region commuting and full employment, local employment $L_i$ equals resident workers $N_i$. The full set of conditions for both regions to be active is
@@ -676,6 +630,98 @@ w_i=\mu_i r_i .
 $$
 Substitution into household indirect utility then determines the common $\bar V$. With a fixed national population, migration equalizes workers’ utility across occupied locations. The national utility level itself can change when one region improves.
 
+{{< pagebreak >}}
+
+# Calculating migration in R {#calculating-migration-in-r}
+
+How many of Harbor's 500 workers move when better suppliers raise River's productivity? The completed class script starts with the same guess as the spreadsheet, 500 workers in each region. It calculates wages, rents, and utility at that split. If workers prefer River, the next guess puts more of them there. In Excel each guess occupies a row. In R a function calculates the row and a loop supplies the population ratio for the next one.
+
+::: {.content-visible when-format="html"}
+`r if (knitr::is_html_output()) xfun::embed_file("R/river-harbor-migration.R", text = "Download the completed River–Harbor migration script")`
+:::
+
+::: {.content-visible when-format="pdf"}
+[Completed class script](R/river-harbor-migration.R) · `R/river-harbor-migration.R`
+:::
+
+## What one call to `one_trial()` calculates
+
+The opening lines recover the board result. The rent and wage gaps of 10 and 2.5 imply $\ln(N_R/N_H)=(10-2.5)/100=0.075$. In R, `exp(0.075)` gives the population ratio, 1.077884. This is a benchmark for checking the answer. The search itself starts at `q_start <- 1`. The arrow assigns a value to a name. The inputs match Excel cells C6–C10, with `s <- 0.25`, `t <- 0.20`, equal amenities, `log_productivity <- 0.04`, and 1,000 workers.
+
+The function takes two arguments. `q` is the proposed River-to-Harbor population ratio, and `trial` labels the row. The main calculations inside the function are
+
+```r
+river <- total_workers * q / (1 + q)
+harbor <- total_workers - river
+wage <- 100 * exp(log_productivity) * q^(-t)
+rent <- q * wage
+utility <- exp(log_amenity) * (wage / 100) / ((rent / 100)^s)
+next_q <- q * utility
+```
+
+The first two lines split the workforce. The next two find prices at which firms break even and the land market clears for that split. Both prices use Harbor = 100. Equal land areas imply $r_R/r_H=q(w_R/w_H)$, so multiplying the wage **index** by `q` gives the rent **index**. The utility line divides each price by 100 to recover its ratio. **R stores `utility` as $V_R/V_H$, while Excel column G shows $100 V_R/V_H$.** Thus `utility = 1.030455` in R and 103.0455 in Excel describe the same advantage. Multiplying `q` by that ratio gives the next guess.
+
+`return(data.frame(...))` packages the results into one row with named columns. `first <- one_trial(q_start, 1)` saves that row and `print(first)` displays it. The script's next call, `one_trial(q=1, trial=2)`, changes only the label, so it still yields 500 workers per region. Passing the updated ratio as the argument advances the calculation by one trial.
+
+```r
+one_trial(q = first$next_q, trial = 2)
+```
+
+The `$` selects the column named `next_q` from `first`. Passing its value, 1.030455, gives 507.50 workers in River, 492.50 in Harbor, and a smaller utility ratio of 1.018163.
+
+{{< pagebreak >}}
+
+## How the two loops decide when to stop
+
+Each `while` loop repeats a calculation while its test is true. The two blocks labeled *Class 1* and *Class 2* call the same `one_trial()` function. They differ in what they measure after each call.
+
+**Class 1 checks the change in the population ratio.** It resets `q_start` to 1 and `trial` to 0. The initial `q_gap=1` gets the loop started. These four lines calculate a row and prepare the next guess.
+
+```r
+tab <- one_trial(q = q_start, trial = trial)
+trial <- trial + 1
+q_start <- tab$next_q
+q_gap <- tab$next_q - tab$q
+```
+
+Here `tab$q` still holds the guess that produced this row. Assigning `tab$next_q` to `q_start` changes the input for the *next* pass. On the first pass, `q_gap` is $1.030455-1=0.030455$. The condition `abs(q_gap) > 0.00001` keeps the loop running while the step exceeds that tolerance in either direction. The `if` block saves the first row as `tab_out`. On later passes `rbind(tab_out, tab)` stacks the new row beneath the existing rows.
+
+**Class 2 checks worker indifference directly.** Its loop calculates a row with the current guess, measures how far the utility ratio is from one, and passes the updated guess forward.
+
+```r
+tab <- one_trial(q = q_guess, trial = trial_count)
+utility_gap <- abs(tab$utility - 1)
+q_guess <- tab$next_q
+```
+
+The loop stops when `utility_gap` is at most `0.0000001`. The two stopping rules are connected by the update equation
+$$
+q_{\mathrm{next}}-q=q(v-1),\qquad v=V_R/V_H .
+$$
+At any positive population ratio, equal utility makes the population update zero. The tolerances use different units. The spreadsheet's *Worked trials* tab uses a third convention, $|100\ln v|<0.001$ in log points.
+
+| Stopping rule | Starting $q$ | Rows saved | Final River workers |
+|:----|----:|----:|----:|
+| Class 1, population step | 1.000000 | 17 (trials 0–16) | 518.7359 |
+| Class 2, utility difference | 1.077870 | 9 (trials 1–9) | 518.7412 |
+
+The line `q_guess <- q_start` explains the second starting value. Class 1 has already updated `q_start` to its last proposed ratio. Class 2 restarts the *counter* at 1 and continues the *calculation* from there. Its first pass assigns a fresh row to `tab_out`, replacing the earlier history. To see Class 1's rows, inspect `tab_out` immediately after that loop. To compare both methods from the original 500/500 split, set `q_guess <- 1` when starting Class 2.
+
+{{< pagebreak >}}
+
+## Reading the final table and plot
+
+After the full run, `tab_out` holds the Class 2 trials. The first two expressions below display its first and last rows. The third uses the last River headcount to calculate the number of movers.
+
+```r
+head(tab_out, 1)
+tail(tab_out, 1)
+tail(tab_out$river, 1) - total_workers / 2
+```
+
+The last row puts **518.74 workers in River and 481.26 in Harbor**. Subtracting River's initial 500 gives **18.74 net movers to River**, about 19 workers. The final `q` of 1.077884 compares the two regions *after* the move. It is the same ratio as the board benchmark.
+
+
 ## More regions and different workers
 
 With three or more active, occupied regions, each satisfies $V_i=\bar V$ and $K_i=1$ and clears its land and labor markets. The population restriction becomes $\sum_i N_i=\bar N$. A common reference location supplies all relative wage and rent comparisons. With heterogeneous preferences, identical posted wages and rents can lead different workers to choose different locations. A worker with strong family ties to Harbor can remain there even when another worker gains by moving to River. In that extension an indifferent *marginal* mover marks the boundary between those who move and those who stay. [Morten, PDF pp. 9–16 and 21–25](https://steg.cepr.org/sites/default/files/2022-08/Lecture%2011%20-%20Melanie%20Morten%20-%20Slides.pdf#page=9)
@@ -698,4 +744,4 @@ For example, if $x=8$ and $y=0$, a household amenity advantage of $0.25(8)-0=2$ 
 
 **Origins and extensions.** Sherwin Rosen (1979), “Wage-Based Indexes of Urban Quality of Life,” in P. Mieszkowski and M. Straszheim (eds.), *Current Issues in Urban Economics*, pp. 74–104. Roback discusses how including land in production changes the wage-based argument. Melanie Morten (2021), *Introduction to the Spatial Equilibrium Model*, STEG lecture, develops a two-location model with heterogeneous location preferences and then introduces market clearing. [Roback’s comparison, p. 1262](https://matthewturner.org/ec1410/readings/Roback_JPE_1982.pdf#page=7) · [Morten’s lecture](https://steg.cepr.org/sites/default/files/2022-08/Lecture%2011%20-%20Melanie%20Morten%20-%20Slides.pdf)
 
-**Companion calculation.** The River–Harbor script uses only base R. It reproduces the candidate-rent comparison, the park-access change, and the exact matrix solution. The web edition of this reader includes a downloadable copy in the numerical example. [Base R linear system solver](https://stat.ethz.ch/R-manual/R-devel/library/base/html/solve.html)
+**Companion calculation.** The completed class script uses base R to calculate trial populations and `ggplot2` to plot them. The web edition includes the script with the [migration walkthrough](#calculating-migration-in-r).

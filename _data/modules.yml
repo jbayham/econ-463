@@ -96,14 +96,12 @@
       url: reader.html
     - title: "Rosen–Roback model reader (PDF)"
       url: reader.pdf
-    - title: "Board derivation and Excel formulas (reader section)"
-      url: reader.html#migration-and-market-clearing
-    - title: "River and Harbor numerical exercise (R script)"
-      url: R/river-harbor.R
     - title: "River and Harbor by hand (Excel walkthrough)"
       url: river-harbor-by-hand.xlsx
     - title: "Migration in R (starter script)"
       url: R/river-harbor-migration-starter.R
+    - title: "Migration in R (complete)"
+      url: R/river-harbor-migration.R
 
 - title: "Module 5: Housing, Land Use, and Hedonics"
   dirname: modules/05-hedonics
