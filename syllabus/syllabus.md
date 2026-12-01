@@ -15,10 +15,10 @@ format:
 | Item              | Details                                                                  |
 | ----------------- | ------------------------------------------------------------------------ |
 | Course            | ECON 463: Regional Economics                                             |
-| Term and location | November 23-December 18, 2026; Foreign Trade University, Hanoi, Vietnam. |
+| Classes and venue | November 23-December 18, 2026 at Foreign Trade University, Hanoi, Vietnam. |
 | Instructor        | Jude Bayham                                                              |
 | Email             | [jbayham@colostate.edu](mailto:jbayham@colostate.edu)                    |
-| Exams             | Monday, December 7, and Friday, December 18                              |
+| Exams             | Monday, December 7, and Thursday, December 24 (tentative)                |
 
 ### Sections and Meeting Times
 
@@ -98,12 +98,12 @@ The course has four problem sets and two exams. Problem sets assess the ability 
 | PS 3: Input-output analysis             | Accounts, coefficients, model solution, a demand shock, and sensitivity.                    | 7.5     |
 | PS 4: CGE and model comparison          | Baseline replication, one shock, one sensitivity comparison, and a bounded policy question. | 7.5     |
 | Exam 1                                | Modules 1-5                                                                                 | 35      |
-| Final exam                            | Modules 6-8                                                                                 | 35      |
+| Final exam                            | Modules 1-8 (cumulative)                                                                     | 35      |
 | **Total**                             |                                                                                             | **100** |
 
 ### Exams
 
-You will have the full class period for exams. Exam 1 is scheduled for **Monday, December 7** and covers regional foundations, measurement, spatial equilibrium, and hedonics. The **final is Friday, December 18**, emphasizing IO, CGE, and policy interpretation.
+You will have the full class period for exams. Exam 1 is scheduled for **Monday, December 7** and covers regional foundations, measurement, spatial equilibrium, and hedonics. The cumulative final covers **Modules 1-8** and is tentatively scheduled for **Thursday, December 24**.
 
 ## Course Topics by Module
 
