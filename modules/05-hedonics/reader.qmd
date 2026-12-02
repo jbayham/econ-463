@@ -167,7 +167,7 @@ Scale each reference VSL by (Vietnam GDP per person / reference GDP per person)$
 
 ## R practice: asking prices for homes facing a park
 
-This example extends the school-boundary discussion on p. 3. It uses twelve invented listings and the base R script linked in the slides. The variable $q$ equals 1 for a home that faces a park. Asking price is in thousands of CU and floor area is in square meters. An empty ward code means the ward is unknown.
+This example extends the school-boundary discussion on p. 3. It uses twelve invented listings. The variable $q$ equals 1 for a home that faces a park. Asking price is in thousands of CU and floor area is in square meters. An empty ward code means the ward is unknown. [Housing examples in R](https://jbayham.github.io/econ-463/modules/05-hedonics/R/housing-gradients.R)
 
 ~~~r
 ads <- data.frame(

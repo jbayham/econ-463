@@ -59,18 +59,18 @@
   },
   "PS2.1": {
     "module": "04",
-    "reviewed": "55d487784014ec87",
+    "reviewed": "590fe7c1ea3f679f",
     "parts": {
       "1": {"skill": "Compare income after rent across towns, identify the incentive to move, and predict rent pressure in the destination.", "slides": ["02/From shipping goods to moving workers", "The value of living in each region", "Why would River’s rent discount shrink?"]},
       "2": {"skill": "Evaluate worker indifference and firm losses at an offered wage and a fixed rent.", "slides": ["The household indifference curve", "The firm zero-profit curve", "What if we start to the right of equilibrium?"]},
       "3": {"skill": "Use a worker's willingness to give up monthly earnings for cleaner air and the extra monthly rent to find the wage that makes two locations equally attractive.", "slides": ["The worker’s budget and preferences", "The household indifference curve", "Better park access shifts the household curve", "Defend a regional prediction"]},
       "4": {"skill": "Use equal relative prices and land-market clearing to infer population when land endowments differ.", "slides": ["What has to hold simultaneously?", "Defend a regional prediction"]},
       "5": {"skill": "Identify an amenity and productivity combination that supports higher rent at equal wages.", "slides": ["What has to hold simultaneously?", "What if an improvement benefits both sides?"]},
-      "6": {"skill": "Calculate the monthly rent premium from a distance difference at two commuting costs per kilometer.", "slides": ["05/The rent premium for a shorter commute", "05/What does an extra kilometer cost in rent?"]},
-      "7": {"skill": "Predict rent and construction responses to the same demand increase with elastic supply and a binding cap.", "slides": ["05/An express bus serves two neighborhoods"]},
-      "8": {"skill": "Fit the raw and log-area-adjusted Hanoi log asking-price models on the same listings and convert a road indicator coefficient to a percentage premium.", "gap": "Students can practice both fits and the exact percentage conversion in reader p. 6 and the linked housing R script. The slide example fits a level-on-level rent model.", "slides": ["05/Fitting a rent–distance gradient in R"]},
+      "6": {"skill": "Calculate the monthly rent premium from a distance difference at two commuting costs per kilometer.", "gap": "The slides connect commuting savings to rent. The worked calculation at two commuting costs is on reader p. 2.", "slides": ["05/What can each market tell us?"]},
+      "7": {"skill": "Predict rent and construction responses to the same demand increase with elastic supply and a binding cap.", "gap": "The slides mention the role of construction. The comparison between neighborhoods with room to build and a binding cap is on reader p. 2.", "slides": ["05/What can each market tell us?"]},
+      "8": {"skill": "Fit the raw and log-area-adjusted Hanoi log asking-price models on the same listings and convert a road indicator coefficient to a percentage premium.", "gap": "Students practice the two log-price regressions and the exact percentage conversion on reader p. 6 and in the housing R script. The slides give general guidance on varying controls.", "slides": ["05/What should we check when working with real data?"]},
       "9": {"skill": "Restrict the Hanoi sample to areas with both road positions, add neighborhood fixed effects, and value a road premium in VND at a specified alley asking price.", "gap": "The slides explain a group intercept and apply a percentage to a baseline price. Practice restricting the sample and fitting the neighborhood model in R is in reader p. 6 and the linked housing R script.", "slides": ["05/What does a boundary fixed effect hold constant?", "05/How large is the school premium near a boundary?"]},
-      "10": {"skill": "Distinguish a conditional road–alley asking-price premium from the causal sale-price effect of widening an alley.", "slides": ["05/Two listings in Fort Collins", "05/What does a boundary fixed effect hold constant?", "05/What does an extra kilometer cost in rent?", "05/How do cleaner air and water affect housing values?", "05/What limits the conclusions we can draw?"]}
+      "10": {"skill": "Distinguish a conditional road–alley asking-price premium from the causal sale-price effect of widening an alley.", "slides": ["05/Two listings in Fort Collins", "05/What does a boundary fixed effect hold constant?", "05/How do cleaner air and water affect housing values?", "05/What limits the conclusions we can draw?"]}
     }
   }
 }
