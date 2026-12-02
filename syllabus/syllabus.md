@@ -131,8 +131,8 @@ You will have the full class period for exams. Exam 1 is scheduled for **Monday,
 
 ### Module 5: Housing, Land Use, and Hedonics
 
-- Rent–distance gradients in R, housing supply, land-use constraints, and amenity capitalization.
-- Hedonic models of house prices and airport noise, with estimation and interpretation in R.
+- Commuting costs, housing supply, land-use constraints, and amenity capitalization.
+- Hedonic models of housing prices, including how to interpret the implicit price of quiet.
 - Sorting, omitted variables, specification comparisons, and limits to causal and welfare interpretation.
 
 ### Module 6: Input-Output Analysis and Regional Linkages

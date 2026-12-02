@@ -51,19 +51,6 @@ At the chosen apartment, this renter would pay 12 CU per month per dB for a marg
 2. At 6 km the intercept falls to $1{,}350$. At the same unit rent, the budget line shifts inward in parallel. Everyone would prefer the nearer address.
 3. For both locations to stay occupied, each must offer the same utility. Pivot the far budget line around its lower intercept until it touches the same curve. It is flatter, so rent per m² is lower. The tangency lies farther right, so the household rents more space. Total rent $pq$ could rise or fall.
 
-### A fitted gradient
-
-These five illustrative leases report total monthly rent in CU. Each row represents one apartment.
-
-~~~r
-rentals <- data.frame(km = 1:5, rent = c(880, 840, 845, 800, 785))
-fit <- lm(rent ~ km, data = rentals)
-plot(rent ~ km, data = rentals)
-abline(fit)
-~~~
-
-The fitted monthly rent is $\widehat R(x)=899-23x$, or 853 CU at 2 km and 807 CU at 4 km. The 46 CU difference could reflect both access and apartment size. To compare rents per m², we would also need each apartment’s floor area.
-
 ### Why land use changes the rent response
 
 An express bus gives neighborhoods A and B the same travel-time saving. At the old rent, more households want homes in each. Builders can add apartments in A. In B a binding cap fixes the number of homes. With similar starting markets and the same demand increase, rents rise more in B and construction increases more in A.
@@ -107,29 +94,9 @@ For the last column, $0.021 \times \$188{,}000=\$3{,}948$ in 1993 dollars. The s
 
 ## Aircraft noise and sale prices
 
-These eight **invented sales** let you fit two models to exactly the same homes. Price is in thousands of CU. Exposure is in decibels, and floor area is in square meters. Both sales at a given exposure have different floor areas.
+Kerianne Lawson used the opening of a Columbus airport runway in 2013 to compare sales over time along the flight paths with sales in less exposed areas. A similarly distant home north or south of the airport can offer similar access while experiencing less exposure than one east or west.
 
-~~~r
-sales <- data.frame(
-  db      = c( 55,  55,  60,  60,  65,  65,  70,  70),
-  m2      = c(130, 110, 120, 100, 110,  90, 100,  80),
-  price_k = c(300, 274, 286, 252, 260, 234, 246, 212)
-)
-raw      <- lm(price_k ~ db, data = sales)
-adjusted <- lm(price_k ~ db + m2, data = sales)
-coef(raw)
-coef(adjusted)
-~~~
-
-Let $n$ denote exposure in dB and $a$ floor area in square meters. Predicted price in thousands of CU is $503-3.92n$ in the raw model and $158-0.92n+1.50a$ in the adjusted model. Quieter homes in these data are larger on average. Adding floor area reduces the magnitude of the noise slope.
-
-Compare a 62 dB sale with a 65 dB sale at the same floor area. The exposure difference is $62-65=-3$ dB. The adjusted predicted price premium is $(-0.92)(-3)=2.76$ thousand CU, or 2,760 CU. The noise-only prediction is $(-3.92)(-3)=11.76$ thousand CU, or 11,760 CU. A further 2 dB reduction would correspond to 1,840 CU under the adjusted model. A neighborhood characteristic missing from both equations could still affect the coefficient.
-
-### Valuing a policy change
-
-Kerianne Lawson used the opening of a Columbus airport runway in 2013 to compare sales over time along the flight paths with sales in less exposed areas. A similarly distant home north or south of the airport can offer similar access while experiencing less exposure than one east or west. The study compares areas and periods. The classroom dB regressions above use a different exposure measure.
-
-For the illustrative price index on the slides, the exposed area goes from 100 to 102 and the comparison area from 100 to 108. Subtracting changes gives $(102-100)-(108-100)=-6$ index points. To interpret this as the effect of the opening, the two groups need comparable trends absent the opening, with stable sales composition and no other differential shock. Inspect pre-opening sales and check that routes did not shift noise into the comparison area. For a noise-abatement policy, changes in home values capture only part of welfare: rents, moving, exposure elsewhere and benefits to people outside the housing market can also matter.
+In an illustrative price index, the exposed area goes from 100 to 102 and the comparison area from 100 to 108. Subtracting changes gives $(102-100)-(108-100)=-6$ index points. To interpret this as the effect of the opening, the two groups need comparable trends absent the opening, with stable sales composition and no other differential shock. Inspect pre-opening sales and check that routes did not shift noise into the comparison area. For a noise-abatement policy, changes in home values capture only part of welfare: rents, moving, exposure elsewhere and benefits to people outside the housing market can also matter.
 
 **Reading.** Kerianne Lawson (2021), “Airport Noise and House Prices: Evidence from Columbus, Ohio,” ch. 5, especially pp. 68–74. [Course edition](https://researchrepository.wvu.edu/rri-web-book/32/)
 
@@ -162,40 +129,6 @@ Scale each reference VSL by (Vietnam GDP per person / reference GDP per person)$
 **Practice.** At the new bus depot, a shift pays \$60 more per year for an additional 2-in-100,000 annual risk. The ratio is $\$60/(2/100{,}000)=\$3$ million. For a study of the old depot’s neighborhood, look for a comparison area with similar prior rent trends and no change in either noise or bus access. The new depot site itself experiences a change in exposure.
 
 **Reading.** Arnaud Dupuy and Alfred Galichon (2022), “A Note on the Estimation of Job Amenities and Labor Productivity,” *Quantitative Economics* 13, 153–177, especially pp. 164–169. [Published paper](https://doi.org/10.3982/QE928)
-
-{{< pagebreak >}}
-
-## R practice: asking prices for homes facing a park
-
-This example extends the school-boundary discussion on p. 3. It uses twelve invented listings. The variable $q$ equals 1 for a home that faces a park. Asking price is in thousands of CU and floor area is in square meters. An empty ward code means the ward is unknown. [Housing examples in R](https://jbayham.github.io/econ-463/modules/05-hedonics/R/housing-gradients.R)
-
-~~~r
-ads <- data.frame(
-  ward = rep(c("East", "West", ""), c(5, 5, 2)),
-  park = c(0,0,1,1,1,0,0,0,1,1,0,1),
-  area = c(70,85,80,95,105,65,80,95,90,105,75,95),
-  ask  = c(150,172,198,224,250,118,142,170,184,209,155,215)
-)
-pooled <- lm(log(ask) ~ park, data = ads)
-size <- lm(log(ask) ~ park + log(area), data = ads)
-~~~
-
-In a model with log asking price on the left, a one-unit change in $q$ changes fitted log price by the coefficient $b$. Exponentiating gives a price ratio, $e^b$. Subtract one to obtain the proportional premium. On all 12 homes, the unadjusted coefficient is 0.34757, or a 41.6% premium. Adding log area gives 0.19653, or 21.7%. Park-facing homes tend to be larger in this example.
-
-~~~r
-known <- subset(ads, !is.na(ward) & ward != "")
-size_known <- lm(log(ask) ~ park + log(area), data = known)
-within_ward <- lm(log(ask) ~ park + log(area) + factor(ward),
-                  data = known)
-b <- coef(within_ward)[["park"]]
-100 * (exp(b) - 1)
-~~~
-
-Both East and West contain homes with and without park views. On the ten homes with known wards, the area-adjusted premium is 22.6%. On those same ten, adding a separate ward intercept gives $b=0.154066$ and a premium of 16.66%. This sequence distinguishes a change in the sample from a change in the fitted model.
-
-For a home without a park view with a fitted ask of 150,000 CU, the predicted **extra** amount is $150{,}000(e^{0.154066}-1)$, about 24,985 CU. The fitted **total** with a view is about 174,985 CU. Scaling up from a different baseline changes the money amount but leaves the percentage premium unchanged.
-
-**Interpretation.** These are seller asking prices. Two same-ward homes with the same listed floor area may still differ in renovations, condition or street frontage. To estimate the effect of adding a park on actual sale prices, look for completed sales before and after the change and a credible comparison area. Black (1999), pp. 579–580 and 585–587, motivates group-specific comparisons. Lawson (2021), pp. 68–74, illustrates a policy comparison over time.
 
 {{< pagebreak >}}
 

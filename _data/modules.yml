@@ -105,7 +105,7 @@
 
 - title: "Module 5: Housing, Land Use, and Hedonics"
   dirname: modules/05-hedonics
-  desc: "Use rents and commuting distance to study job access, housing supply, and land use. Estimate how airport noise shows up in house prices."
+  desc: "How do housing prices reflect job access, school quality, and aircraft noise? How do wages reflect job risk?"
   readings:
     Required reading:
       - source: brueckner
@@ -123,8 +123,6 @@
       url: slides.html
     - title: "Companion reader (PDF)"
       url: reader.pdf
-    - title: "Housing examples in R"
-      url: R/housing-gradients.R
 
 - title: "Module 6: Input-Output Analysis and Regional Linkages"
   dirname: modules/06-input-output
