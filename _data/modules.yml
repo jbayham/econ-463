@@ -118,6 +118,13 @@
     Optional reading:
       - source: hall-lawson-shia
         selection: "Chs. 7–8 (water quality, lake amenities, and industrial disamenities)."
+  materials:
+    - title: "Lecture slides"
+      url: slides.html
+    - title: "Companion reader (PDF)"
+      url: reader.pdf
+    - title: "Housing examples in R"
+      url: R/housing-gradients.R
 
 - title: "Module 6: Input-Output Analysis and Regional Linkages"
   dirname: modules/06-input-output

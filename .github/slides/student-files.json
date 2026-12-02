@@ -18,5 +18,9 @@
   "04-spatial-equilibrium": {
     "slides.html": "cdb01ae54710e9e63ceac45988f63ef8772778db78d50296ca2fca4866bdc82b",
     "slides.qmd": "0ce0f035e3d658d76e2bb70abc375ca485edf779d22a7462745460b594d12fa5"
+  },
+  "05-hedonics": {
+    "slides.html": "e19324178bb6a502681a43a09b1bc5351517fd2243bf88735efc6fc65199023b",
+    "slides.qmd": "1a8e90247e23a85faf32ea85fac711029b3dae5a26a7c0d0a271117926f9b2a3"
   }
 }
