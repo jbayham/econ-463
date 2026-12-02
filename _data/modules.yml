@@ -125,6 +125,8 @@
       url: reader.html
     - title: "Companion reader (PDF)"
       url: reader.pdf
+    - title: "Hanoi road–alley price premium in R (starter script)"
+      url: R/hanoi-road-alley-starter.R
 
 - title: "Module 6: Input-Output Analysis and Regional Linkages"
   dirname: modules/06-input-output
