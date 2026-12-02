@@ -125,6 +125,8 @@
       url: reader.html
     - title: "Companion reader (PDF)"
       url: reader.pdf
+    - title: "Hanoi road–alley price premium in R (exercise guide)"
+      url: r-primer.html
     - title: "Hanoi road–alley price premium in R (starter script)"
       url: R/hanoi-road-alley-starter.R
 

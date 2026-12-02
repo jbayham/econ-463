@@ -1,0 +1,67 @@
+---
+title: "What is a main-road address worth in Hanoi?"
+subtitle: "Module 5 · In-class R exercise · ECON 463"
+lang: en
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-title: "In this exercise"
+    toc-depth: 2
+    number-sections: false
+  pdf:
+    pdf-engine: xelatex
+    documentclass: article
+    fontsize: 10pt
+    papersize: a4
+    geometry: margin=19mm
+    toc: false
+    number-sections: false
+    colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{fancyhdr}
+        \setlength{\headheight}{15pt}
+        \fancypagestyle{guide}{\fancyhf{}
+          \fancyhead[L]{\small\sffamily ECON 463 · Regional Economics}
+          \fancyhead[R]{\small\sffamily Module 5 · R exercise}
+          \fancyfoot[C]{\small\sffamily\thepage}}
+        \pagestyle{guide}
+        \fancypagestyle{plain}[guide]{}
+        \makeatletter
+        \renewcommand{\maketitle}{\noindent{\LARGE\bfseries\sffamily\@title\par}\smallskip}
+        \makeatother
+        \raggedbottom
+---
+
+Imagine two private houses for sale in Hanoi. One opens onto a main road and the other sits inside an alley. If their asking prices differ, how much of the gap might reflect road access? A larger house or a more expensive neighborhood could also account for part of the difference.
+
+In this exercise, you’ll use real listings to estimate the **road–alley asking-price premium**. You’ll start with a citywide comparison, then compare homes of similar size and finally homes in the same neighborhood. By the end, you’ll be able to explain why they can differ. Open the [Hanoi starter script](https://jbayham.github.io/econ-463/modules/05-hedonics/R/hanoi-road-alley-starter.R) in RStudio and follow the sections below as we work together.
+
+## 1. Get to know the listings
+
+Read one advertisement as a buyer would. Identify the total asking price, the listed area in square meters, and whether the house faces a main road or an alley. Check which listings have a neighborhood code. An ad with an incomplete address can still help with the citywide comparison.
+
+## 2. Put prices in useful units
+
+Express the total asking price in billions of VND and the price per square meter in millions of VND. Pick one listing and explain what each number tells a buyer.
+
+## 3. Describe a typical house in each group
+
+Build a two-row table, one row for each road position. Compare the number of listings, the median area, and the median prices. Look for differences in the kinds of homes advertised that might help explain a gap in total asking prices.
+
+## 4. Look at homes of similar size
+
+Each point on the scatterplot represents one listing. Zoom in on a narrow range of floor areas and compare the asking prices of road and alley homes. Use the map to see where listings with recorded coordinates are located. The scatterplot also includes homes without coordinates.
+
+## 5. Estimate the citywide premium
+
+Use the same listings for two regressions. First estimate the percentage difference in asking prices between road and alley homes. Then hold listed area constant. These are the two comparisons you’ll interpret in **Problem Set 2, question 8**.
+
+## 6. Compare homes within neighborhoods
+
+Keep neighborhoods where both road positions appear. Repeat the area-adjusted comparison on this smaller sample, then account for each neighborhood’s own price level. This lets you see separately what changes when you select the sample and when you account for location. In **question 9**, you’ll translate the final premium into billions of VND for a home with a given alley asking price.
+
+## 7. Report what the estimates mean
+
+Put the four models side by side in an editable Word table. Use the sample sizes and column labels to explain one change in the estimated premium. What else would you need to know to advise a homeowner about how widening her alley would affect her eventual sale price?
