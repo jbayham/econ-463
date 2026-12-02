@@ -2,15 +2,15 @@
 
 How much would a household give up for quieter nights, or a worker for a safer job? This module develops hedonic valuation first through housing choices and then through wages. It builds on household indifference and location choice in Module 4.
 
-[Student slides](slides.html) · [Companion reader and worked examples](reader.pdf)
+[Student slides](slides.html) · [Companion reader (web)](reader.html) · [Companion reader (PDF)](reader.pdf)
 
 ## Progression of ideas
 
 1. **Valuing amenities.** Compare a stated willingness to pay with an observed market choice. Use Tim Komarek’s Fort Collins listings to distinguish the price of a whole home from the implicit price of a single attribute. Ask whose willingness to pay a marginal price reflects when buyers sort across homes.
-2. **Commuting and housing supply.** Price a shorter commute for two equal-size apartments. Use Brueckner’s budget lines to explain how rent per m² can make households equally well off at two distances when they choose floor space. Compare the response to better bus access when a neighborhood can add apartments and when a density cap binds.
-3. **School assignment and other neighborhood amenities.** Use Sandra Black’s two Melrose maps to choose comparable homes across elementary school attendance boundaries. Explain the role of a boundary fixed effect and interpret the price premiums in Table IV. Then compare how studies in the United States, China, Britain and Singapore use housing prices to value environmental quality, rail access and neighborhood safety.
-4. **Airport noise.** Use the Columbus runway opening to ask which comparison over time can support a policy claim and how gains differ for renters and owners.
-5. **Job risk and wages.** Compare jobs that differ in fatal injury risk, interpret a published hedonic wage coefficient and derive the value of a statistical life. Discuss what worker–firm sorting and information about risk imply for the interpretation.
+2. **Commuting and housing supply.** Start at the near address on Brueckner’s diagram. Ask who would rent farther away at the same price per m², then let the far rent adjust until both addresses offer the same utility. Read the premium for a fixed-size home from the gap between intercepts. Compare the response to better bus access when a neighborhood can add apartments and when a density cap binds.
+3. **School assignment.** Use Sandra Black’s two Melrose maps to choose comparable homes across elementary school attendance boundaries. Explain the role of a boundary fixed effect and interpret the price premiums in Table IV.
+4. **Other amenities in housing prices.** Compare evidence on air and river pollution and the Columbus runway expansion, then rail access in London and Singapore, and neighborhood safety in London and North Carolina.
+5. **Job risk and wages.** Compare jobs that differ in fatal injury risk, interpret a published hedonic wage coefficient and derive the value of a statistical life. Discuss sorting and information about risk, then follow the health-impact calculation and VSL transfers for cleaner air in Ho Chi Minh City.
 6. **Assumptions and limitations.** State when a price slope reveals marginal willingness to pay. Check measurement, comparability, model sensitivity and uncertainty before interpreting a coefficient or using it to value a policy.
 
 ## Readings and teaching materials
@@ -23,4 +23,4 @@ How much would a household give up for quieter nights, or a worker for a safer j
 
 ## Assessment connection
 
-Problem Set 2, questions 6–10, covers commute premiums, the housing supply response and the interpretation of hedonic estimates from Hanoi listings.
+Problem Set 2, questions 6–10, covers commute premiums, the housing supply response and hedonic estimates from Hanoi listings. The reader works through the commuting graph and a reproducible example using actual sales in Ames, Iowa, with a sample restriction, neighborhood fixed effects, and percentage and dollar premiums. Students fit the Hanoi models in the following R class.

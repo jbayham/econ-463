@@ -121,6 +121,8 @@
   materials:
     - title: "Lecture slides"
       url: slides.html
+    - title: "Companion reader (web)"
+      url: reader.html
     - title: "Companion reader (PDF)"
       url: reader.pdf
 

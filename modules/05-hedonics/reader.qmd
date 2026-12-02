@@ -1,134 +1,311 @@
 ---
 title: "Valuing amenities in housing and labor markets"
 subtitle: "Module 5 · Regional Economics · ECON 463"
+lang: en
 format:
+  html:
+    toc: true
+    toc-title: "In this reader"
+    include-in-header:
+      text: |
+        <style>
+          @media (max-width: 700px) {
+            #quarto-content main { min-width: 0; }
+            main table { display: block; max-width: 100%; overflow-x: auto; }
+            main math[display="block"] { display: block; max-width: 100%; overflow-x: auto; }
+            main .cell-output-display img { width: 100% !important; }
+          }
+        </style>
+    toc-depth: 2
+    embed-resources: true
+    html-math-method: mathml
+    number-sections: false
   pdf:
     pdf-engine: xelatex
     documentclass: article
     fontsize: 11pt
     papersize: a4
-    geometry: margin=23mm
+    geometry: margin=22mm
     toc: false
     number-sections: false
     colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{float,fancyhdr}
+        \setlength{\headheight}{15pt}
+        \fancypagestyle{reader}{\fancyhf{}
+          \fancyhead[L]{\small\sffamily ECON 463 · Regional Economics}
+          \fancyhead[R]{\small\sffamily Module 5 · Hedonics}
+          \fancyfoot[C]{\small\sffamily\thepage}}
+        \pagestyle{reader}
+        \fancypagestyle{plain}[reader]{}
+        \makeatletter
+        \renewcommand{\maketitle}{\noindent{\LARGE\bfseries\sffamily\@title\par}\smallskip}
+        \makeatother
+        \raggedbottom
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
 
-## What people give up for an amenity
+```{r}
+#| include: false
+source("R/commuting-budgets.R")
+knitr::opts_chunk$set(dev = if (knitr::is_latex_output()) "cairo_pdf" else "svg",
+                      fig.align = "center", fig.pos = "H")
+```
 
-A household’s **willingness to pay** for quieter nights is the most it could give up and still be as well off as before. It depends on the change, the alternatives and the household’s budget.
+## How can a market price reveal the value of an amenity?
 
-A **stated-preference** survey might ask whether a household would pay 20 currency units (CU) per month for a night-flight restriction. **Revealed preference** uses an actual choice, such as renting a more expensive apartment on a quieter street.
+In Module 4, a household could accept higher rent to live in a place it preferred. Now work backward. Suppose you see a household pay more for a home on a quiet street. What can you learn about the value of quiet? The same reasoning will take us from rents to the value of a shorter commute, from house sales to the value of a school assignment, and from wages to the value of a safer job.
 
-### A home is a bundle
+### What would you give up for quieter nights?
 
-Tim Komarek’s Fort Collins listings both have three bedrooms. The detached house (1 bath, 1,075 ft²) lists for \$305,000 and the townhouse (2½ baths, 1,294 ft²) for \$340,000. Dividing the \$35,000 asking-price gap by 219 ft² would attribute differences in bathrooms, building type and location to floor space.
+Your **willingness to pay** for a night-flight restriction is the most money you could give up for the change and still be as well off as before. A **stated-preference** survey might ask whether you would vote for the restriction if it cost your household 20 currency units (CU) per month. A truthful yes puts a lower bound on what the change is worth to you. **Revealed preference** starts with a choice you actually made. If two available apartments were identical except for noise and rent, choosing the quieter one at a premium would tell us you valued the quiet at least that much.
 
-A **hedonic price function** relates a home’s price to its structural and location characteristics. Its slope with respect to one characteristic, holding the others fixed, is that characteristic’s **marginal implicit price**. Bids for a home can **capitalize** the value of its expected future amenities into its sale price.
+### What do two listings actually tell us?
 
-### Why the marginal buyer matters
+![](assets/fort-collins-detached.jpg){width="46%" fig-alt="Detached, one-story Fort Collins house."} ![](assets/fort-collins-townhouse.jpg){width="46%" fig-alt="Two-story Fort Collins townhouse."}
 
-For the board example, measure aircraft noise $n$ in decibels and rent $R(n)$ in CU per month. The illustrative schedule is $R(n)=1{,}000-12(n-60)+0.4(n-60)^2$. Differentiating gives $R'(n)=-12+0.8(n-60)$. At 60 dB rent is 1,000 CU and the tangent slope is $-12$ CU per month per dB. For one dB less, the tangent predicts $(-12)(-1)=12$ CU more per month. The curve gives an exact rent increase of 12.4 CU.
+| Tim Komarek’s Fort Collins listings | Detached house | Townhouse |
+|:--|--:|--:|
+| Asking price | \$305,000 | \$340,000 |
+| Floor space | 1,075 ft² | 1,294 ft² |
+| Bedrooms / bathrooms | 3 / 1 | 3 / 2½ |
 
-The renter has monthly budget $y$, spends $c=y-R(n)$ on other goods, and chooses $n$ to maximize $U(y-R(n),n)$. More noise lowers utility ($U_n<0$), while the lower rent frees money for other spending ($U_c>0$). At a smooth interior optimum,
+**Try it.** Would dividing the \$35,000 price gap by the 219 extra square feet tell you what buyers will pay for one more square foot?
 
-$$
--U_c R'(n)+U_n=0 \quad\Longrightarrow\quad -R'(n)=-U_n/U_c.
-$$
-
-At the chosen apartment, this renter would pay 12 CU per month per dB for a marginal reduction in noise. The renter takes the market schedule as given. Other households may choose points with different slopes.
-
-**Reading.** Komarek, *Amenities and housing valuation*, slides 3–14. Brueckner, *Lectures on Urban Economics*, pp. 117–119.
-
-{{< pagebreak >}}
-
-## Commuting, rent and the supply of homes
-
-**Two 50 m² apartments.** You make 25 round trips per month to the same job at 0.50 CU per km traveled. Each km between home and work costs $t=2(25)(0.50)=25$ CU per month. Living 2 km away costs 50 CU in commuting, while living 6 km away costs 150 CU. You can pay $25(6-2)=100$ CU more rent at 2 km and afford the same other goods. If $t$ falls to 15, the premium falls to $15(6-2)=60$ CU.
-
-**What if you can choose floor space?** In Brueckner’s model, identical households can move freely, earn the same monthly income $y$ at the city center and face the same amenities. At distance $x$, they spend income after commuting on floor space $q$ (m²) and other goods $c$ (CU). If $p$ is monthly rent per m², the whole apartment costs $pq$. The budget is $c+pq=y-tx$.
-
-1. Draw $q$ horizontally and $c$ vertically. With $y=1{,}500$ and $t=25$, the 2 km budget line starts at $c=1{,}450$ with slope $-p_{\rm near}$. Draw an indifference curve tangent to this line at the household’s preferred bundle.
-2. At 6 km the intercept falls to $1{,}350$. At the same unit rent, the budget line shifts inward in parallel. Everyone would prefer the nearer address.
-3. For both locations to stay occupied, each must offer the same utility. Pivot the far budget line around its lower intercept until it touches the same curve. It is flatter, so rent per m² is lower. The tangency lies farther right, so the household rents more space. Total rent $pq$ could rise or fall.
-
-### Why land use changes the rent response
-
-An express bus gives neighborhoods A and B the same travel-time saving. At the old rent, more households want homes in each. Builders can add apartments in A. In B a binding cap fixes the number of homes. With similar starting markets and the same demand increase, rents rise more in B and construction increases more in A.
-
-**Practice.** Two comparable homes differ by 3 km. At a cost of 12 CU per kilometer per month, how high a premium would the commuter pay? Check your reasoning by changing the cost to 8 CU. The implied premiums are 36 and 24 CU.
-
-**Reading.** Brueckner, ch. 2, pp. 26–30, especially Figure 2.2 on p. 30 (PDF p. 41). See pp. 33–39 for buildings and density.
+Both listings price a whole bundle. Bathrooms, building type and location can also affect bids, and an asking price tells us what the seller requests. A **hedonic price function** uses many observations to relate price to the bundle of attributes. Its slope in one attribute, holding the others fixed, is that attribute’s **marginal implicit price**. Rent measures a payment per period. Buyers can also bid more today for a stream of future benefits. Economists call this **capitalization**. See Brueckner, *Lectures on Urban Economics*, pp. 116–119, and Komarek, *Amenities and housing valuation*, slides 3–14.
 
 {{< pagebreak >}}
 
-## School assignment and housing prices
+## What does one less decibel cost?
 
-Sandra Black studied 22,679 single-family sales from 1993–95 in 39 suburban Boston school districts. She linked each address to its assigned elementary school and used average fourth-grade reading and math scores to describe school quality. Houses that buy access to higher-scoring schools might also have shorter commutes or larger lots.
+Imagine a rental market with apartments that are alike except for aircraft noise. At equal rents, tenants would choose quieter apartments. When quiet apartments are scarce, competition for them bids up their rent. The deck illustrates this with three leases. At 50, 60 and 70 decibels (dB), monthly rents are 1,160, 1,000 and 920 CU. Starting at 60 dB, ten fewer decibels cost 160 CU more per month. Ten more decibels save only 80 CU. The price of quiet depends on where you start.
 
-**Choose the comparison on the map.** In Black’s Figure I (p. 581), the thick lines are elementary school attendance boundaries inside Melrose and the thin lines are streets. Compare homes on opposite sides of an *internal* line, close enough to share much of their neighborhood. They face different assignments but belong to the same school district. Figure II (p. 582) overlays census block groups instead of streets. The two kinds of boundaries need not coincide. Black also drops boundaries divided by large rivers, parks or other physical barriers that could separate housing markets.
+### Why might a renter choose 60 dB?
 
-**Estimate the relationship.** Black’s basic hedonic model relates log price to the school score and observed house, neighborhood and district characteristics. In the boundary specification, an intercept for each boundary absorbs features common to both sides. The identifying assumption is that other factors buyers value vary smoothly across the boundary. A boundary fixed effect cannot absorb an omitted amenity that changes abruptly at the same line.
+Let $n$ measure noise, $R(n)$ be monthly rent, and $c=y-R(n)$ be the money left from monthly income $y$ for other goods. For this renter, more money for other goods raises utility ($U_c>0$), and more noise lowers it ($U_n<0$). A slightly noisier apartment saves rent but sacrifices quiet. At a smooth interior choice these two effects balance.
 
-| Specification in Table IV | Price premium for 5% higher school scores |
+$$
+\frac{dU(y-R(n),n)}{dn}=-U_c R'(n)+U_n=0
+\quad\Rightarrow\quad
+\underbrace{-U_n/U_c}_{\text{renter's value of quiet}}
+=\underbrace{-R'(n)}_{\text{extra rent per dB of quiet}}.
+$$
+
+```{r}
+#| label: rent-at-noise
+#| fig-width: 7.0
+#| fig-height: 2.65
+#| out-width: "78%"
+#| fig-alt: "Rent falls from 1,160 CU at 50 dB through 1,000 at 60 dB to 920 at 70 dB. The curve is steeper at 50 dB. A dashed tangent touches at 60 dB."
+rent_at_noise <- function(n) 1000 - 12 * (n - 60) + 0.4 * (n - 60)^2
+noise <- seq(50, 70, length.out = 201)
+par(mar = c(3.1, 4.5, 0.6, 0.8), mgp = c(2.1, 0.65, 0), las = 1)
+plot(noise, rent_at_noise(noise), type = "l", lwd = 2.7, col = "#176b87",
+     ylim = c(880, 1170), xlab = "Aircraft noise (dB)",
+     ylab = "", bty = "l")
+mtext("Rent (CU/month)", side = 2, line = 3.4, las = 0)
+tangent_x <- c(51, 69)
+lines(tangent_x, 1000 - 12 * (tangent_x - 60), lty = 2, lwd = 2, col = "#944612")
+points(c(50, 60, 70), rent_at_noise(c(50, 60, 70)), pch = 16)
+legend("topright", c("Market rent", "Tangent at 60 dB"), col = c("#176b87", "#944612"),
+       lty = c(1, 2), lwd = 2, bty = "n")
+```
+
+**Read the graph.** The solid curve is the illustrative market rent schedule. The dashed line gives its slope at 60 dB. Imagine drawing another tangent at 50 dB. At which apartment would a little more quiet cost more per month?
+
+**Check your reasoning.** The schedule is $R(n)=1{,}000-12(n-60)+0.4(n-60)^2$, so $R'(n)=-12+0.8(n-60)$. Near 50 dB, another dB of quiet costs about **20 CU per month**. Near 60 dB it costs about **12 CU per month**. For a move from 60 to 59 dB the tangent predicts 12 CU more, and the curve gives 12.4 CU more. Each slope tells us about the renter who chooses *that* apartment. Following the market curve can take us from one renter’s choice to another’s.
+
+{{< pagebreak >}}
+
+## Why would anyone rent farther from work? {#commuting}
+
+### Start at the near location
+
+Suppose households work in the same city center, earn monthly income $y$, share the same preferences, and can move freely. The two locations offer the same amenities. The near address is $x_0$ kilometers from work. The far address is $x_1>x_0$ kilometers away. Let $t$ be the monthly cost of commuting one additional kilometer of home-to-work distance, counting all trips. A household at $x$ has **$y-tx$ left after commuting**.
+
+Put floor space $q$ (square meters) on the horizontal axis and spending on other goods $c$ on the vertical axis. At the near location, monthly rent per m² is $p_0$. Its budget line is
+
+$$c=(y-tx_0)-p_0q.$$
+
+The vertical intercept shows how much the household could spend on other goods if it rented no space. Each extra square meter leaves $p_0$ less to spend on other goods, so the line has slope $-p_0$. Point $A$ is the household’s favorite affordable bundle. The budget line touches its highest attainable indifference curve there. Every bundle on that curve gives the same utility, $\bar u$.
+
+```{r}
+#| label: near-commute
+#| fig-width: 5.25
+#| fig-height: 2.8
+#| out-width: "70%"
+#| fig-alt: "At the near address the budget line starts at y minus t times x zero and touches the indifference curve at A, where the household rents q zero square meters."
+draw_commuting_budget("near")
+```
+
+> **Pause before drawing the far location.** Suppose landlords at both addresses charged the same rent per square meter. Pick any apartment size you can afford at the far address. After paying rent and commuting, where would you have more money left? If every household faced that choice, who would rent at $x_1$?
+
+On your sketch, mark the intercept $y-tx_1$. Predict whether the far budget at the *same* rent would be steeper, flatter or parallel to the first. Then see whether it could reach $\bar u$.
+
+{{< pagebreak >}}
+
+### What rent allows both places to remain occupied?
+
+**Try the same rent at the far address.** The longer commute lowers the intercept from $y-tx_0$ to $y-tx_1$. The price of floor space is still $p_0$, so the dashed far budget is parallel to the near budget. At any given floor space, the far household has less left for other goods. Even its best choice falls short of $\bar u$. Everyone would prefer the near address at those prices.
+
+```{r}
+#| label: compare-commute
+#| fig-width: 9.6
+#| fig-height: 3.25
+#| out-width: "100%"
+#| fig-alt: "Left: at the same unit rent the far budget shifts down in parallel and cannot reach the original indifference curve. Right: lowering far rent rotates the line outward about its lower intercept until it touches the same curve at B, with more floor space than at A."
+par(mfrow = c(1, 2), oma = c(0, 0, 1.1, 0))
+draw_commuting_budget("same rent")
+mtext("Same rent per m²", side = 3, line = 0, font = 2)
+draw_commuting_budget("equilibrium")
+mtext("Lower rent per m² farther out", side = 3, line = 0, font = 2)
+```
+
+**Let rents adjust.** There are too few homes near work to house everyone there. Renters compete for the scarce near homes and far landlords face vacancies. For both places to attract tenants, the far location must offer cheaper space. Hold its intercept fixed and lower its rent per m². The far budget pivots outward until it touches the original indifference curve at $B$. At those rents a household can do equally well at either address. The market can allocate households to both places.
+
+The flatter slope means $p_1<p_0$. At $B$ the household takes more space than at $A$ and spends less on other goods. Its *total* rent is unit rent times space, $pq$. A lower unit rent alone cannot tell us whether its total rent is higher or lower.
+
+**Check your graph.** For two apartments of the same size, the gap between the budget intercepts is the extra monthly rent a household could pay to live closer while keeping the same consumption. That gap is $(y-tx_0)-(y-tx_1)=t(x_1-x_0)$. If commuting gets cheaper, the intercepts move closer together. To compare the premium before and after a fare cut, hold the distance difference fixed and read the gap at each cost per kilometer.
+
+**Bring housing supply back in.** An express bus gives two neighborhoods the same travel-time saving. Both start with similar markets and experience the same increase in housing demand. Where builders can add homes, more people can move in and the rent increase is smaller. Where a binding cap prevents construction, more of the gain from access shows up in rents. See Brueckner, chapter 2, pp. 26–30 (especially Figure 2.2), and pp. 33–39 on buildings and density.
+
+{{< pagebreak >}}
+
+## How much do buyers pay for a school assignment? {#school-assignment}
+
+In suburban Boston, buying a particular address gave a family access to a particular elementary school. Sandra Black linked 22,679 single-family sales in 39 districts from 1993–95 to the assigned school’s fourth-grade math and reading scores. A regression of house price on the school score is hedonic because school access is one attribute of the home. A problem arises if higher-scoring schools also serve neighborhoods with larger homes, better parks or shorter commutes. Which comparisons would help separate those features?
+
+![](assets/black-1999-melrose-streets.png){width="48%" fig-alt="Melrose elementary attendance boundaries drawn over a street map."} ![](assets/black-1999-melrose-census.png){width="48%" fig-alt="The same attendance areas drawn over census block groups, whose edges do not always coincide."}
+
+*Melrose, Massachusetts. Black’s Figure I overlays school attendance lines on streets (left). Figure II overlays them on census block groups (right).* [Black (1999), pp. 581–582](https://doi.org/10.1162/003355399556070)
+
+**Try it on the maps.** Trace a street across an internal attendance line. Two nearby homes on opposite sides share a school district and much of a neighborhood, but receive different assignments. Would you make the same comparison across a river? Black excluded boundaries separated by rivers, parks and other barriers that could divide housing markets.
+
+### What does a boundary fixed effect do?
+
+For house $i$ near boundary $b$, write the model as $\log P_i=\alpha_b+\beta\,\text{score}_i+X_i'\gamma+\varepsilon_i$. Here $P_i$ is the tax-adjusted sale price, and $X_i$ includes measured house characteristics. Each boundary has its own intercept $\alpha_b$. The estimate uses variation **across the two sides of the same line**, holding those characteristics fixed. It relies on other features buyers value changing smoothly across the line.
+
+| Black’s Table IV | Price premium for a 5% higher school score |
 |:--|--:|
-| Basic model | 4.9% |
+| Basic hedonic model | 4.9% |
 | Boundary fixed effects, within 0.35 mile | 2.3% |
 | Boundary fixed effects, within 0.20 mile | 1.8% |
 | Boundary fixed effects, within 0.15 mile | 2.1% |
 
-For the last column, $0.021 \times \$188{,}000=\$3{,}948$ in 1993 dollars. The same multiplication for the basic model gives \$9,212. As the specification and sample change, the estimated premium shrinks relative to the basic model. The estimates across the three distance bands do not fall in a steady progression.
-
-**Interpretation.** A family choosing an address obtains access to a school and its peers. House prices provide evidence about buyers’ bids for this package. To isolate a teacher’s contribution to a child’s achievement, one would need a different outcome and comparison.
-
-**Reading.** Sandra E. Black (1999), “Do Better Schools Matter? Parental Valuation of Elementary Education,” *Quarterly Journal of Economics* 114(2), 577–599. See Figures I–II, pp. 581–582, and Table IV, p. 591. [Published paper](https://doi.org/10.1162/003355399556070)
-
-### What else do housing prices reveal?
-
-**Environmental quality.** In U.S. counties, a 1% fall in suspended particles implied roughly 0.20–0.35% higher housing values. In Shanghai, apartment prices within 500 m of rivers targeted for cleanup rose 5.4% relative to the comparison group. [Chay & Greenstone (2005)](https://doi.org/10.1086/427462) · [Ge, Huang & Shi (2025)](https://doi.org/10.1016/j.jpubeco.2025.105374)
-
-**Rail access.** London prices rose faster where new stations brought rail closer. In Singapore, apartments within 500 m of an existing station gained 1.8% relative to those farther away as the network expanded. [Gibbons & Machin (2005)](https://doi.org/10.1016/j.jue.2004.10.002) · [Fesselmeyer & Liu (2018)](https://doi.org/10.1016/j.regsciurbeco.2018.04.010)
-
-**Neighborhood safety.** In London, buyers paid less where property damage was common. In North Carolina, home prices within 160 m of a registered sex offender fell about 4% after move-in relative to homes slightly farther away. [Gibbons (2004)](https://doi.org/10.1111/j.1468-0297.2004.00254.x) · [Linden & Rockoff (2008)](https://doi.org/10.1257/aer.98.3.1103)
+In the narrowest band, the premium is $0.021\times\$188{,}000=\$3{,}948$ at the mean price in 1993 dollars. The basic model gives \$9,212. The tighter comparison suggests that part of the original premium reflected other neighborhood features. Black proposes using similar evidence to study how families value access under school-choice policies. Applying the estimate to another group would require evidence about those families’ choices. Test scores here describe the school and its peers together. [Black (1999), Table IV and conclusion](https://doi.org/10.1162/003355399556070)
 
 {{< pagebreak >}}
 
-## Aircraft noise and sale prices
+## Environmental quality in housing prices
 
-Kerianne Lawson used the opening of a Columbus airport runway in 2013 to compare sales over time along the flight paths with sales in less exposed areas. A similarly distant home north or south of the airport can offer similar access while experiencing less exposure than one east or west.
+Black compared addresses on opposite sides of a line. Another way to isolate an amenity is to find an address whose surroundings changed. In each of the following studies, ask which places help estimate what would have happened without the policy.
 
-In an illustrative price index, the exposed area goes from 100 to 102 and the comparison area from 100 to 108. Subtracting changes gives $(102-100)-(108-100)=-6$ index points. To interpret this as the effect of the opening, the two groups need comparable trends absent the opening, with stable sales composition and no other differential shock. Inspect pre-opening sales and check that routes did not shift noise into the comparison area. For a noise-abatement policy, changes in home values capture only part of welfare: rents, moving, exposure elsewhere and benefits to people outside the housing market can also matter.
+### Cleaner air in U.S. counties
 
-**Reading.** Kerianne Lawson (2021), “Airport Noise and House Prices: Evidence from Columbus, Ohio,” ch. 5, especially pp. 68–74. [Course edition](https://researchrepository.wvu.edu/rri-web-book/32/)
+Industrial activity can bring jobs as well as pollution. Comparing a polluted county with a clean one could therefore obscure what households would pay for cleaner air. Chay and Greenstone used a feature of the U.S. Clean Air Act. Counties that exceeded the federal ceiling for total suspended particulates faced stricter regulation. The authors used that designation as an *instrument* for the change in pollution between 1970 and 1980. Their hedonic estimate relates changes in county housing values to the part of the change in particles attributable to regulation. Interpreting it as the value of cleaner air requires that designation affect relative housing values through that air-quality change.
+
+A **1% reduction in suspended particles** implied approximately **0.20–0.35% higher housing values**. The authors estimated that the improvements associated with designation added about \$45 billion to aggregate home values in the regulated counties. That calculation puts a dollar value on one benefit of the Act that market transactions can reveal. It does not establish the Act’s net benefits after all costs. [Chay and Greenstone (2005), *Journal of Political Economy*](https://doi.org/10.1086/427462)
+
+### Cleaner rivers in Shanghai
+
+Ge, Huang and Shi linked river-monitoring records with apartment transactions around China’s 2015 water pollution plan. First they checked whether water quality improved more at treated monitoring stations than at comparison stations. Then they compared prices before and after the plan for apartments near targeted rivers with prices near comparison rivers. In this hedonic design, the apartment bundles access to a nearby river with the rest of its location. Distance from the river lets the authors test how far the gain extends.
+
+At treated stations the pollution measure fell by **0.352 standard deviations** relative to comparison stations. Apartment prices within **500 m** of a targeted river rose **5.4%** relative to the comparison. The authors found no statistically clear gain farther away. For someone evaluating a cleanup, the study identifies where nearby owners gained property value. The 5.4% is a response to the cleanup as a whole. It cannot be read as the price of removing one unit of pollutant. [Ge, Huang and Shi (2025), *Journal of Public Economics*](https://doi.org/10.1016/j.jpubeco.2025.105374)
+
+### Aircraft noise in Columbus, Ohio
+
+A new runway opened in 2013. Kerianne Lawson compared changes in log house sale prices east and west of the airport, along its flight paths, with changes in less exposed areas. Her hedonic specifications control for features such as bedroom count, lot size, condition and school district. This *difference-in-differences* comparison allows prices countywide to rise after the opening. It asks whether flight-path homes lost ground relative to what similar homes elsewhere would predict.
+
+Lawson reports relative price declines of roughly **2–10%** across definitions of the affected area. Some specifications for the smallest area show no clear effect. The opening changed both current exposure and expectations of future flights. The evidence identifies a local cost to consider alongside the benefits of airport expansion. A credible comparison requires that the areas would have followed similar price trends without the runway. [Lawson (2021), chapter 5, especially Tables 5.2–5.6](https://researchrepository.wvu.edu/rri-web-book/32/)
 
 {{< pagebreak >}}
 
-## The value of a safer job
+## What makes rail access valuable?
 
-A job bundles pay with risk, hours, duties and working conditions. If an informed worker dislikes fatal injury risk, a riskier job must offer more pay to be equally attractive, all else equal. The wage difference that offsets the extra risk is a **compensating wage differential**. Employers’ demand for skills and the cost of safety also help determine which offers exist.
+### A shorter walk to a station in London
 
-Dupuy and Galichon connect 2017 U.S. March CPS wages to 2012–16 estimates of fatality risk for occupation–industry groups. Their working sample contains 3,454 workers. In a conventional regression of log hourly earnings on annual fatalities per 100,000 full-time-equivalent workers and observed worker and job characteristics, the published risk coefficient is 0.0027.
+A house near an established station may also be close to jobs, shops and historic centers. Gibbons and Machin used late-1990s changes to London’s Underground and Docklands Light Railway to separate part of the access premium from those existing differences. They tracked house price changes where the nearest station became closer and compared them with changes where station access stayed the same. Some addresses effectively acquired a new characteristic even though their buildings stayed put.
 
-### Keeping the units straight
+In their initial before-and-after comparison, **price growth was about 9.3 percentage points higher** in the areas that gained access. The authors also compared more similar areas and estimated how prices varied with the reduction in station distance. Simply comparing all homes near and far from stations at one date gave larger estimates. For a transport appraisal, the changes in prices provide evidence about how much households value easier rail journeys. Counting both the capitalized value of a time saving and the full value of that same time saving would count a benefit twice. [Gibbons and Machin (2005), *Journal of Urban Economics*](https://doi.org/10.1016/j.jue.2004.10.002)
 
-1. **Hourly money.** One unit of the risk variable corresponds to about 0.27% more pay. At the sample mean of \$17.95 per hour, the marginal premium is $0.0027 \times \$17.95=\$0.048465$ per hour.
-2. **Annual money.** At 2,000 hours per year, the premium is $2{,}000 \times \$0.048465=\$96.93$ per worker per year.
-3. **Annual probability.** Increasing the fatality rate by one unit increases annual probability by $1/100{,}000$. Divide \$96.93 by that probability change to obtain \$9,693,000, approximately **\$9.7 million in 2017 dollars**.
+### More destinations from the same station in Singapore
 
-The **value of a statistical life (VSL)** measures the trade-off between money and small changes in mortality risk. An extra annual risk of 1 in 100,000 across 100,000 workers implies one additional expected death.
+Imagine living five minutes from a station that you have used for years. A new line opens elsewhere. Why might a buyer bid more for your apartment even though the walk from your door to the platform is exactly the same? Fesselmeyer and Liu studied changes in apartment sale prices around stations that **already existed** before Singapore’s Mass Rapid Transit network expanded. Apartments within 500 m of an existing station were better positioned to use new connections than apartments farther from a station. The relative change in their prices measures the value buyers placed on access to the larger network.
 
-### Whose trade-off do wages reveal?
+After expansion, the apartments within 500 m gained **1.8%** relative to those farther away. At the mean apartment price, the authors put the aggregate gain for already-connected apartments at **at least S\$455 million**, about 9% of the expansion’s estimated S\$5 billion cost. An appraisal that looks only around the newly built stations would miss this group of beneficiaries. [Fesselmeyer and Liu (2018), *Regional Science and Urban Economics*](https://doi.org/10.1016/j.regsciurbeco.2018.04.010)
 
-Workers must understand the risk and have a safer option. Researchers need comparable jobs and reliable risk measures. Skills and risk tolerance affect who takes risky work. Modeling that sorting gives Dupuy and Galichon a VSL of \$6.3 million, statistically indistinguishable from \$9.7 million. Applying it elsewhere assumes the trade-off carries across populations and risks.
+**Apply the comparison.** A new line opens on the far side of a city. Consider a house beside a new stop, a house beside an old stop with a new direct route to work, and a house with no change in useful rail access. Which house would make a plausible comparison for the other two?
 
-### What is cleaner air worth in Ho Chi Minh City?
+The third house is the candidate, provided its price trend otherwise resembles theirs. The second belongs among the potentially affected homes even though its distance to rail stayed fixed. Using it as the comparison could make the benefit near a new stop look smaller.
 
-In 2019, cutting fine particle pollution from 28.9 to 25 µg/m³ would lower mortality risk. One study’s estimate implies a 2.3% drop for this change. Multiply each group’s baseline deaths (population × death rate) by its predicted risk reduction and sum. Three published risk estimates gave 743, 1,495 and 1,777 avoided deaths citywide. Ho et al. pooled them at about 1,300.
+{{< pagebreak >}}
 
-Scale each reference VSL by (Vietnam GDP per person / reference GDP per person)$^{1.2}$. The OECD calculation is $\$3.83\text{ million}\,(10{,}134/44{,}628)^{1.2}\approx \$647{,}000$. For the U.S. EPA it is $\$8.70\text{ million}\,(10{,}134/62{,}459)^{1.2}\approx \$981{,}000$. Multiplying each published VSL by 1,300 gives \$841 million and \$1.28 billion in 2011 purchasing-power-adjusted U.S. dollars. Only the second covers a hypothetical \$1 billion annual cost. [Ho et al. (2023), §2.3 and Tables 3.3–3.4](https://doi.org/10.1016/j.heha.2023.100045)
+## How does neighborhood safety show up in prices?
 
-**Practice.** At the new bus depot, a shift pays \$60 more per year for an additional 2-in-100,000 annual risk. The ratio is $\$60/(2/100{,}000)=\$3$ million. For a study of the old depot’s neighborhood, look for a comparison area with similar prior rent trends and no change in either noise or bus access. The new depot site itself experiences a change in exposure.
+### Visible damage and recorded crime in London
 
-**Reading.** Arnaud Dupuy and Alfred Galichon (2022), “A Note on the Estimation of Job Amenities and Labor Productivity,” *Quantitative Economics* 13, 153–177, especially pp. 164–169. [Published paper](https://doi.org/10.3982/QE928)
+Stephen Gibbons linked London house prices to the local density of police-recorded offenses. He treated safety as a location attribute and estimated how otherwise comparable properties varied in price with nearby criminal damage or burglary. The comparison is challenging because the kinds of properties in an area can affect both their prices and the offenses that take place there. An expensive home can itself be a more attractive target for burglary.
+
+A decline of **one tenth of a standard deviation** in the local density of criminal damage corresponded to about a **1% higher price** for an average Inner London property. Gibbons found no measurable price response for recorded burglary. He suggests that visible damage, such as broken windows or graffiti, may tell buyers something about neighborhood conditions beyond their personal probability of suffering a crime. The estimates can inform how a community values safety and upkeep. They do not establish that reducing burglary has no benefit. [Gibbons (2004), *Economic Journal*](https://doi.org/10.1111/j.1468-0297.2004.00254.x)
+
+### Public information about risk in North Carolina
+
+Linden and Rockoff linked property sales in Mecklenburg County to the addresses and move-in dates of registered sex offenders. A comparison of neighborhoods with and without a registered resident could pick up preexisting housing differences. Instead, the authors compared sales before and after a move **within 0.1 mile** of the address with sales **0.1–0.3 miles** away. The timing and narrow comparison let them ask what buyers paid for proximity to a newly identifiable source of perceived risk.
+
+Prices in the nearest ring fell by about **4%** on average after arrival relative to the nearby comparison. The authors combined this capitalization estimate with assumptions about victimization risk to infer costs exceeding \$1 million per victim. That second calculation depends on how buyers perceive risk and how proximity affects actual risk. Public information, fear and stigma can all enter an offer. The sale prices alone cannot tell a policymaker how many offenses a disclosure or residency rule prevents. [Linden and Rockoff (2008), *American Economic Review*](https://doi.org/10.1257/aer.98.3.1103)
+
+**Read the claims side by side.** Could either paper establish from house sales alone that a place became safer? The London sales reveal which recorded conditions buyers discount. The North Carolina sales show how bids changed after a move made proximity salient. To measure a change in victimization itself, you would need data on offenses and a credible comparison for what would have happened otherwise. The same distinction matters when we turn to the risks workers perceive in different jobs.
+
+{{< pagebreak >}}
+
+## What can wages tell us about the value of a safer job?
+
+Imagine two employers offering the same hours, commute and duties. One job exposes its worker to a slightly greater probability of fatal injury. At equal pay, a worker who understands the risk and values safety chooses the safer offer. To attract that worker, the riskier employer can improve safety or pay a premium. The extra pay that offsets an undesirable job attribute is a **compensating wage differential**.
+
+### From job attributes to a wage premium
+
+Dupuy and Galichon linked wages for 3,454 full-time workers in the 2017 U.S. March Current Population Survey to estimated fatal injury rates for occupation–industry groups in 2012–16. Their conventional hedonic regression uses **log hourly wages** as the outcome. The attribute is annual fatalities per 100,000 full-time-equivalent workers. Controls include schooling, age, region, union membership and sector. The estimated risk coefficient is **0.0027**. Workers in otherwise comparable observed jobs with one extra annual fatality per 100,000 earned about **0.27% more per hour**.
+
+Workers differ in skills, risk tolerance and access to safer jobs. Employers also differ in how much they value particular workers. When Dupuy and Galichon explicitly model which workers and firms match, they obtain a value of a statistical life of **\$6.3 million**, compared with **\$9.7 million** from the conventional regression, both in 2017 U.S. dollars. The difference is statistically insignificant. The point estimates illustrate why a policy analyst should examine worker sorting and the uncertainty around a wage-based valuation. [Dupuy and Galichon (2022), *Quantitative Economics*, pp. 164–170](https://doi.org/10.3982/QE928)
+
+### Reproduce the \$9.7 million estimate
+
+1. **Convert the wage slope to dollars.** At the sample mean of \$17.95 per hour, $0.0027\times\$17.95=\$0.048465$ per hour for one additional annual fatality per 100,000 workers.
+2. **Put pay and risk on the same clock.** At 2,000 hours per year, this is $2{,}000\times\$0.048465=\$96.93$ per worker per year.
+3. **Divide by the change in annual probability.** $\$96.93/(1/100{,}000)=\$9{,}693{,}000$. Equivalently, 100,000 workers facing that tiny increase in risk would collectively require about \$9.7 million for one additional *expected* death.
+
+This trade-off between money and small changes in mortality risk is the **value of a statistical life (VSL)**. Interpreting the wage estimate requires that workers know something about the risk, have feasible alternatives, and face a wage comparison that accounts for other valued job features. A risk rate averaged over an entire occupation–industry group can be a noisy measure of one worker’s exposure.
+
+**Try a new offer.** A job pays \$60 extra per year for an additional annual risk of 2 in 100,000. The implied VSL is $\$60/(2/100{,}000)=\$3$ million. Both quantities were already annual, so no hours multiplier was needed.
+
+{{< pagebreak >}}
+
+## What would cleaner air be worth in Ho Chi Minh City?
+
+Ho and coauthors asked what residents would gain if the city reduced annual average fine particulate pollution ($\mathrm{PM}_{2.5}$) from **28.9 to 25 µg/m³** in their 2019 scenario. Here the researchers use VSL estimates from elsewhere. Their local evidence concerns pollution exposure, population and mortality. The study illustrates how a valuation can enter a policy decision even when the city has no local wage-risk regression. [Ho et al. (2023), methods and Tables 3.3–3.4](https://doi.org/10.1016/j.heha.2023.100045)
+
+### From a change in concentrations to about 1,300 fewer deaths
+
+For each population group, start with **expected baseline deaths = population × baseline death rate**. Use an epidemiological study to predict how much a given drop in particles reduces mortality risk. For example, one study gives a mortality risk multiplier of 1.062 per 10 µg/m³ increase. For a group experiencing the full 3.9 µg/m³ reduction, the proportional risk reduction is $1-1.062^{-3.9/10}\approx 0.023$. For every 100 expected baseline deaths in such a group, that predicts about 2.3 fewer.
+
+Ho and coauthors applied the risk relationships to local exposure and mortality data by age, sex and district, then summed across residents. Three different published risk relationships gave **743, 1,495 and 1,777** fewer deaths citywide. Each is a separate estimate for the same population and policy. Pooling those estimates gave about **1,300 fewer expected deaths in a year**. Adding them together would count the same residents repeatedly.
+
+### From two reference VSLs to benefits in Vietnam
+
+The authors used **benefit transfer**. They scaled each reference VSL by the ratio of Vietnam’s income per person to reference-country income per person, using comparable purchasing-power-adjusted incomes. The authors assume an income elasticity of 1.2, so a 1% higher income corresponds to roughly 1.2% higher willingness to pay for the same small risk reduction. The first row uses an OECD reference value and the second uses a U.S. Environmental Protection Agency value.
+
+| Reference | Calculation (starting VSL × income adjustment) | Vietnam VSL | Annual mortality benefit |
+|:--|:--|--:|--:|
+| OECD | $\$3.83\text{m}\,(10{,}134/44{,}628)^{1.2}$ | \$647,050 | \$841 million |
+| U.S. EPA | $\$8.70\text{m}\,(10{,}134/62{,}459)^{1.2}$ | \$981,200 | \$1.28 billion |
+
+Each benefit equals **1,300 × the transferred VSL**. The table uses published transferred values and rounded starting VSLs. All benefit and VSL amounts are in 2011 purchasing-power-adjusted U.S. dollars.
+
+**Why does the choice matter?** Suppose a plan could achieve this reduction for **\$1 billion per year**, in the same dollars. That cost is a classroom assumption. The OECD-based mortality benefit falls below it, while the EPA-based benefit exceeds it. The health prediction is identical in both rows. A full evaluation would also consider effects such as avoided illness and missed workdays, along with the actual cost of reducing exposure.
 
 {{< pagebreak >}}
 
@@ -136,19 +313,79 @@ Scale each reference VSL by (Vietnam GDP per person / reference GDP per person)$
 
 ### When does a price slope reveal willingness to pay?
 
-1. **Market.** Participants take prices as given. The observations describe a common equilibrium price schedule over the place and period under study.
-2. **Information and choice.** People can observe the relevant attributes and choose among feasible bundles. Binding constraints on switching limit what an observed choice reveals.
-3. **Marginal interpretation.** At an interior optimum on a smooth price schedule, its slope equals the chooser’s willingness to pay for a small change, holding other attributes fixed. For a discrete attribute, report the fitted price difference between the two bundles. [Rosen (1974), pp. 38–44](https://doi.org/10.1086/260169)
+**A market and a choice.** Buyers or workers take the price schedule as given. They know about the attribute, can choose among feasible alternatives, and face a common schedule over the place and period we study. At a smooth interior choice, the local price slope equals that chooser’s marginal willingness to pay. A binary attribute such as school assignment calls for a comparison between bundles. Households that cannot afford either home need not value the change by the amount inferred from the buyers who could bid. [Rosen (1974), pp. 38–44](https://doi.org/10.1086/260169)
 
-### What limits the interpretation?
+**Sorting and unobserved differences.** Sorting is how people find the bundles they prefer. It also makes observed homes or jobs hard to compare when researchers cannot measure all relevant characteristics. A group fixed effect absorbs features shared by the whole group. A busy street on just one side of a school boundary can still affect its estimated premium. Even a precisely estimated association needs a credible account of what would have happened otherwise before it can support a causal policy claim.
 
-- **Omitted characteristics.** A feature that affects price and varies with the attribute can influence its coefficient. Group fixed effects absorb shared group differences. Unmeasured differences within groups can still matter.
-- **Sorting and selection.** People with different preferences and budgets choose different bundles. A slope at one bundle can tell us little about the valuation of people who select other bundles or never enter the observed market.
-- **Causality and welfare.** A conditional price comparison can describe the current market. A policy claim requires a credible estimate of what would have happened without the policy. To value a large change, also consider supply responses, movements between locations and the gains or losses to different people.
+**Scale and welfare.** A fitted price change tells us what buyers currently pay for a small change or a specified bundle. A large transit project can change travel patterns, construction, who moves in and what rents other neighborhoods charge. Existing owners can receive capital gains, and renters can face higher rents. Identifying whose benefits enter the estimate matters before interpreting it as the value of the whole project.
 
-### What should we check in an empirical analysis?
+### What should you check before interpreting a coefficient?
 
-1. Define one observation, the market, the period and the outcome. Check the units and source of each variable, missing values, duplicate records and implausible observations.
-2. Inspect the distribution of the attribute and price. Check how much the attribute varies among comparable observations, including within groups when using fixed effects. State where predictions would require extrapolation.
-3. Fit plausible sets of controls or functional forms on the same rows. Compare their predictions in common units. Change the sample separately so that the effect of a restriction is clear.
-4. Report the size of the attribute change, the predicted price difference, the comparison group and an uncertainty interval. When observations share local shocks, allow for that dependence in inference. State which conclusions require stronger evidence. [Conley (1999), pp. 1–3](https://doi.org/10.1016/S0304-4076(98)00084-0)
+1. **Define the comparison.** Is each row a listing, a completed sale, a lease or a worker? Specify the market, period, price units and exposure measure. A result for asking prices describes sellers’ offers.
+2. **Look for comparable observations.** Check missing values, duplicates and implausible entries. Inspect the distribution of floor area and exposure. For a neighborhood comparison, see which neighborhoods contain both types of home.
+3. **Change one thing at a time.** If you add controls and drop rows simultaneously, the estimate can change for either reason. Fit the simpler model on the restricted rows before adding controls. Check whether levels, logs or a curved schedule imply similar changes over the observed range.
+4. **Report the size and uncertainty.** Give the attribute change, comparison group, units and an uncertainty interval. Nearby homes can share shocks. Standard errors that treat every sale as independent may overstate precision. [Conley (1999)](https://doi.org/10.1016/S0304-4076(98)00084-0)
+
+{{< pagebreak >}}
+
+### Worked example using home sales in Ames, Iowa {#regression-practice}
+
+What can a price gap tell us about the value of central air conditioning? Dean De Cock assembled **2,930 residential sales in Ames, Iowa, from 2006–10**. The estimates below come from fitting four models to those records. The R code follows the worked example. The outcome is log sale price in dollars. The indicator equals 1 if the home has central air and 0 otherwise. The floor-area control is log above-ground living area in square feet. [De Cock (2011), data description](https://doi.org/10.1080/10691898.2011.11889627) · [Original tab-delimited data](https://jse.amstat.org/v19n3/decock/AmesHousing.txt)
+
+| Comparison | Sales | Central-air coefficient | Price premium |
+|:--|--:|--:|--:|
+| All homes, no controls | 2,930 | 0.6038 | 82.9% |
+| Same floor area | 2,930 | 0.4273 | 53.3% |
+| Same floor area, mixed neighborhoods only | 1,827 | 0.3678 | 44.5% |
+| Same floor area and same neighborhood | 1,827 | 0.2620 | 29.9% |
+
+**Turn the log coefficient into a percentage.** Changing the indicator from 0 to 1 adds $b$ to fitted log price, so it multiplies the fitted price by $e^b$. The percentage premium is $100(e^b-1)$. Thus the first estimate implies $100(e^{0.6038}-1)\approx82.9\%$. Controlling for floor area on the same rows lowers the premium to 53.3%. Some of the original gap reflected the different sizes of homes sold with and without central air.
+
+**Separate the sample change from the model change.** Only 12 of the 28 neighborhoods had sales of both types of home. Row three repeats the area-adjusted model in those 12 neighborhoods. Comparing rows two and three shows the effect of restricting the sample. Row four adds a neighborhood fixed effect on *those same sales*. Comparing rows three and four shows what changes when homes on both sides of the comparison come from the same neighborhood.
+
+**Convert the final estimate into money.** Suppose the fitted price for a home without central air is \$150,000. Using the unrounded coefficient, the same-area, same-neighborhood premium is $\$150{,}000(e^b-1)\approx\$44{,}924$. The predicted *total* is about \$194,924. An installation costing less than \$44,924 need not pay for itself. Homes with central air may also have newer wiring, better insulation, or other improvements that this model does not measure.
+
+**Try it.** For a \$200,000 comparison home, which result changes? The percentage premium stays at about 29.95%, while the dollar difference rises to about \$59,899. If you were advising a homeowner about installing central air, you would want independent evidence about what happened to otherwise comparable homes after installation.
+
+{{< pagebreak >}}
+
+### Reproduce the four comparisons in R
+
+Download **AmesHousing.txt** and save it in your R working directory. One row records one sale. The commands below use base R. Run them in order to reproduce the sample sizes, coefficients and premiums in the central-air example. [Download the data](https://jse.amstat.org/v19n3/decock/AmesHousing.txt)
+
+**1. Define the sample once.** Both of the first two models need a positive sale price and floor area so their logarithms exist. Keep a recorded neighborhood and a yes/no answer for central air. Make the indicator numeric so its coefficient compares a home with central air to a home without it.
+
+```r
+homes <- read.delim("AmesHousing.txt")
+homes <- subset(homes, SalePrice > 0 & Gr.Liv.Area > 0 &
+                  Central.Air %in% c("Y", "N") &
+                  !is.na(Neighborhood) & Neighborhood != "")
+homes$ac <- as.integer(homes$Central.Air == "Y")
+```
+
+**2. Fit the raw and area-adjusted models on the same rows.** The second asks how sale prices differ at the same amount of above-ground living space.
+
+```r
+raw <- lm(log(SalePrice) ~ ac, data = homes)
+area <- lm(log(SalePrice) ~ ac + log(Gr.Liv.Area), data = homes)
+```
+
+**3. Compare homes within neighborhoods.** Split the 0/1 indicator by neighborhood. A group has both types exactly when its minimum is zero and its maximum is one. Keep those groups, refit the area model and then give each neighborhood its own intercept.
+
+```r
+mixed <- with(homes, ave(ac, Neighborhood,
+                         FUN = function(x) min(x) < max(x)))
+both <- homes[mixed == 1, ]
+area_both <- update(area, data = both)
+within_neighborhood <- update(area_both, . ~ . + factor(Neighborhood))
+```
+
+**4. Read the estimate in common units.** Extract each central-air coefficient, convert it to a percentage, and keep the number of sales alongside it.
+
+```r
+models <- list(raw = raw, area = area, area_both = area_both,
+               within_neighborhood = within_neighborhood)
+b <- sapply(models, function(m) unname(coef(m)["ac"]))
+data.frame(sales = sapply(models, nobs), coefficient = round(b, 4),
+           premium_pct = round(100 * (exp(b) - 1), 1))
+```

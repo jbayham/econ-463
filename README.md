@@ -22,6 +22,8 @@ Keep `LICENSE`, including Steven V. Miller's copyright and MIT permission notice
 
 For the recurring check of whether the module slides prepare students for graded problem-set questions, run `python3 .github/assessment/check.py`. The [assessment review procedure](.github/assessment/README.md) explains how to review a new question, record slide evidence, and resolve a gap.
 
+When designing a companion reader, start with the decisions, calculations, and interpretations students will need on the problem set. Follow the lecture’s progression and fill in intermediate steps that students otherwise see only on the board. Give them a worked case with different data or a different setting so they can practice independently. Use the format that best teaches the skill. Prior modules provide examples in [HTML](modules/03-measurement/reader.html) and [PDF](modules/04-spatial-equilibrium/reader.pdf).
+
 ## Teaching and posting slides
 
 Edit `dev/instructor-slides/<module>/slides.qmd`. This local master holds the slide text, speaker notes, and draft comments. For a new deck, use the same module directory name as its public folder under `modules/`. Run these commands from the repository root, omitting the module name to build or check all decks.
