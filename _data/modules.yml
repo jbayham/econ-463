@@ -129,6 +129,12 @@
       url: r-primer.html
     - title: "Hanoi road–alley price premium in R (starter script)"
       url: R/hanoi-road-alley-starter.R
+    - title: "Hanoi apartment rents and amenities (R script)"
+      url: R/amenity-rents.R
+    - title: "Hanoi listing amenities (CSV)"
+      url: data/hanoi-detail-pages-amenities-wide.csv
+    - title: "Hanoi listing prices (CSV)"
+      url: data/hanoi-property-listings-expanded-2026-12-02.csv
 
 - title: "Module 6: Input-Output Analysis and Regional Linkages"
   dirname: modules/06-input-output
