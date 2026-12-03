@@ -129,6 +129,8 @@
       url: r-primer.html
     - title: "Hanoi road–alley price premium in R (starter script)"
       url: R/hanoi-road-alley-starter.R
+    - title: "Hanoi road–alley price premium in R (as worked in class)"
+      url: R/hanoi-road-alley-worked.R
     - title: "Hanoi apartment rents and amenities (R script)"
       url: R/amenity-rents.R
     - title: "Hanoi listing amenities (CSV)"
