@@ -1,0 +1,508 @@
+---
+title: "Regional economics midterm review"
+subtitle: "Modules 1–5"
+author: "ECON 463 · Friday, December 4, 2026"
+format:
+  revealjs:
+    theme: [simple, ../02-growth/assets/slides.scss]
+    width: 1280
+    height: 720
+    margin: 0.07
+    center: false
+    slide-number: c/t
+    footer: "Modules 1–5 · Midterm review"
+    transition: none
+    navigation-mode: linear
+    controls: true
+    progress: true
+    embed-resources: true
+    html-math-method: mathml
+    slide-level: 2
+    include-in-header:
+      text: |
+        <style>
+        .reveal .slide table {margin: .45em 0;}
+        .reveal .slide th, .reveal .slide td {padding: .16em .55em;}
+        .reveal .solution {border-left: 5px solid #176b87; padding-left: .7em; margin-top: .6em;}
+        .reveal .solution p {margin: .3em 0;}
+        .reveal .slide figure {margin: .2em 0;}
+        .reveal > .footer {
+          box-sizing: border-box;
+          left: 4rem;
+          right: 4rem;
+          width: auto;
+          line-height: 1.25;
+          color: #405563;
+        }
+        .reveal > .footer a { color: #176b87; text-decoration: underline; }
+        </style>
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+## Modules in the midterm review
+
+- **Module 1** · Location, cities, and agglomeration
+- **Module 2** · Regional growth and interregional connections
+- **Module 3** · Defining and measuring a regional economy
+- **Module 4** · Spatial equilibrium and migration
+- **Module 5** · Housing, land use, and hedonics
+
+## Two regions and a school uniform contract
+
+A school system based in **Region B** will pay a clothing maker **9,000 currency units (CU) for 300 uniforms**. The maker can fill the order from one plant in either region or operate a plant in each.
+
+| Contract term | Region A campus | Region B campus |
+|:--|--:|--:|
+| Uniforms to deliver | 180 | 120 |
+| Shipping per uniform made locally | 0 CU | 0 CU |
+| Shipping per uniform made in the other region | 3 CU | 3 CU |
+
+The two regions share suppliers and workers. We’ll follow the order from the factory to the people who earn income from it, then use the same two regions to study jobs, wages, and rents.
+
+::: {.footer}
+Module 1 · Firm location · [Reader pp. 5–8](../01-location/reader.pdf#page=5){target="_blank" rel="noopener"}
+:::
+
+
+## Module 1 · Location, cities, and agglomeration {.center data-background-color="#eaf2f3"}
+
+- Compare profits across plant locations.
+- Find when production savings cover the extra freight from a single plant.
+- Distinguish supplier sharing, labor matching, and knowledge spillovers from natural advantages.
+
+::: {.footer}
+Module 1 · Firm location · [Reader pp. 5–8](../01-location/reader.pdf#page=5){target="_blank" rel="noopener"}
+:::
+
+## Where should the firm sew the uniforms?
+
+The buyer pays **9,000 currency units (CU)** for the order. Shipping between regions costs 3 CU per uniform. Local delivery is free.
+
+| Arrangement | Production and premises (CU) | Uniforms shipped between regions |
+|:--|--:|--:|
+| One plant in Region A | 5,400 | 120 |
+| One plant in Region B | 5,340 | 180 |
+| A plant in each region | 6,000 | 0 |
+
+Which arrangement earns the most profit? Check all three.
+
+::: {.fragment .solution}
+Total costs are **5,760**, **5,880**, and **6,000** CU. The Region A plant earns the highest profit, **3,240 CU**.
+:::
+
+::: {.footer}
+Module 1 · Firm location · [Reader pp. 14–17](../01-location/reader.pdf#page=14){target="_blank" rel="noopener"}
+:::
+
+
+## What could reverse the choice?
+
+**Change freight.** At what shipping rate would one plant in Region A tie two local plants? Check that the Region B plant would not beat them.
+
+::: {.fragment .solution}
+The single plant saves 600 CU in production and ships 120 uniforms. The tie is at **600 / 120 = 5 CU per shipped uniform**. Total costs then are 6,000, 6,240, and 6,000 CU.
+:::
+
+**Change revenue instead.** Return to 3 CU freight. For earlier delivery, the buyer offers an extra 180 CU only to the Region B plant. Which site wins?
+
+::: {.fragment .solution}
+Region B costs 120 CU more than Region A but earns 180 CU more revenue. Its profit is **60 CU higher**.
+:::
+
+::: {.footer}
+Module 1 · Firm location · [Reader pp. 5–8](../01-location/reader.pdf#page=5){target="_blank" rel="noopener"}, [pp. 14–17](../01-location/reader.pdf#page=14){target="_blank" rel="noopener"}
+:::
+
+
+## What would explain a clothing cluster?
+
+Hold the maker's own output fixed. Which observation would help distinguish each explanation?
+
+| Explanation | Evidence to look for |
+|:--|:--|
+| Shared suppliers | A specialist opens a repair shop and downtime falls at several plants. |
+| Labor matching | Vacancies fill with machinists already trained on the required equipment. |
+| Knowledge spillovers | A finishing technique spreads across plants after workers exchange ideas. |
+| Natural advantage | Local fiber access lowered inbound costs before the cluster formed. |
+
+::: {.footer}
+Module 1 · Firm location · [Reader pp. 20–24](../01-location/reader.pdf#page=20){target="_blank" rel="noopener"}
+:::
+
+
+## Module 2 · Regional growth and interregional connections {.center data-background-color="#eaf2f3"}
+
+- Use the regional boundary to identify export sales and income earned by residents.
+- Trace how local spending generates later rounds of income.
+- Explain how the mix of jobs affects productivity and how to measure regional catch-up.
+
+::: {.footer}
+Module 2 · Regional growth · [Reader pp. 7–15](../02-growth/reader.pdf#page=7){target="_blank" rel="noopener"}
+:::
+
+## Who earns the next 600 CU?
+
+The Region A plant gets an **extra 600 CU order** from the same buyer in Region B. Follow the payments for this order before any respending.
+
+| Recipient | Where the recipient lives or operates | CU |
+|:--|:--|--:|
+| Resident workers | Region A | 240 |
+| Commuting workers | Region B | 120 |
+| Fabric supplier | Region B | 180 |
+| Self-employed repairer | Region A | 60 |
+
+The repair fee is entirely the repairer's income. How large are Region A's export sale and its first-round resident income?
+
+::: {.fragment .solution}
+**600 CU in export sales.** Region A residents earn **240 + 60 = 300 CU**. The buyer's location identifies the export. The recipients' locations identify whose income is local.
+:::
+
+::: {.footer}
+Module 2 · Regional growth · [Reader pp. 10–13](../02-growth/reader.pdf#page=10){target="_blank" rel="noopener"}, [pp. 24–26](../02-growth/reader.pdf#page=24){target="_blank" rel="noopener"}
+:::
+
+
+## What changes when income circulates?
+
+Of every additional CU earned by Region A residents, they spend 75% locally. Two-thirds of each local sale then becomes Region A resident income. First round resident income is 300 CU. How much extra income does the model predict from later rounds?
+
+::: {.fragment .solution}
+Each round returns $0.75(2/3)=0.50$ of the previous round. Total extra income is $300+150+75+\cdots=300/(1-0.50)=\mathbf{600}$ CU. The later rounds alone add **300 CU**.
+:::
+
+What if the study boundary includes **both** regions?
+
+::: {.fragment .solution}
+The school system and the maker are now inside the boundary. Their sale is internal. The 120 CU in commuter wages also becomes resident income. A multiplier for this wider region would require its own spending and retention shares.
+:::
+
+::: {.footer}
+Module 2 · Regional growth · [Reader pp. 12–15](../02-growth/reader.pdf#page=12){target="_blank" rel="noopener"}
+:::
+
+
+## Can productivity rise within a region while sector productivity stays fixed?
+
+Real value added per worker is 30 CU in other industries and 50 CU in clothing. Clothing's share of all jobs rises from 25% to 40%.
+
+::: {.fragment .solution}
+Before: $0.75(30)+0.25(50)=35$. After: $0.60(30)+0.40(50)=38$. Reallocating workers adds **3 CU per worker** to the regional average.
+:::
+
+Now compare **real output per resident**. Region A goes from 30 to 33 CU, and Region B from 60 to 64 CU. Is Region A catching up?
+
+::: {.fragment .solution}
+The absolute gap grows from **30 to 31 CU**. The ratio rises from **0.50 to 0.516**. Region A gains proportionally even as the absolute gap widens.
+:::
+
+::: {.footer}
+Module 2 · Regional growth · [Reader pp. 7–9](../02-growth/reader.pdf#page=7){target="_blank" rel="noopener"}, [pp. 20–21](../02-growth/reader.pdf#page=20){target="_blank" rel="noopener"}
+:::
+
+
+
+
+## Module 3 · Defining and measuring a regional economy {.center data-background-color="#eaf2f3"}
+
+- Distinguish an industry’s job count from its share of regional employment.
+- Measure a change in employment share in percentage points.
+- Calculate location quotients and interpret specialization relative to different benchmarks.
+
+::: {.footer}
+Module 3 · Regional measurement · [Reader pp. 2–4](../03-measurement/reader.pdf#page=2){target="_blank" rel="noopener"}
+:::
+
+## Did clothing gain jobs or gain share?
+
+Start with shares, then choose a benchmark.
+
+| Workplace jobs | Clothing, year 1 | All jobs, year 1 | Clothing, year 2 | All jobs, year 2 |
+|:--|--:|--:|--:|--:|
+| Region A | 240 | 2,000 | 264 | 2,400 |
+| Region B | 300 | 3,000 | 330 | 3,000 |
+
+Which region added more clothing jobs? In which region did clothing lose share?
+
+::: {.fragment .solution}
+Region B gains **30 jobs** and Region A gains **24**. In Region A, the clothing share falls from **12% to 11%**, a drop of **1 percentage point**. In Region B it rises from **10% to 11%**.
+:::
+
+::: {.footer}
+Module 3 · Regional measurement · [Reader pp. 2–3](../03-measurement/reader.pdf#page=2){target="_blank" rel="noopener"}
+:::
+
+
+## Does the choice of benchmark change specialization?
+
+In year 1, clothing employs **12%** of workers in Region A and **10%** in Region B. It accounts for **8% nationwide** and **15% in the province** containing both regions. What are the employment location quotients (LQs) for each region relative to **each** benchmark? Which region is more specialized?
+
+::: {.fragment .solution}
+| Employment LQ | National benchmark | Provincial benchmark |
+|:--|--:|--:|
+| Region A | 12/8 = **1.50** | 12/15 = **0.80** |
+| Region B | 10/8 = **1.25** | 10/15 ≈ **0.67** |
+
+Both regions cross below one. Their ranking stays the same because they share a denominator.
+:::
+
+
+
+::: {.footer}
+Module 3 · Regional measurement · [Reader pp. 3–4](../03-measurement/reader.pdf#page=3){target="_blank" rel="noopener"}
+:::
+
+
+
+
+## Module 4 · Spatial equilibrium and migration {.center data-background-color="#eaf2f3"}
+
+- Connect commuting costs, rent per square meter, and the household’s choice of space.
+- Read the worker indifference and firm zero-profit curves in the Rosen–Roback diagram.
+- Predict how amenity and productivity changes affect equilibrium wages and rents.
+- Use wages, rents, and land-market clearing to count how many workers move.
+
+::: {.footer}
+Module 4 · Spatial equilibrium · [Reader pp. 2–8](../04-spatial-equilibrium/reader.pdf#page=2){target="_blank" rel="noopener"}
+:::
+
+## How do commuting costs change the choice of space?
+
+Within Region A, take two addresses for the same job. Monthly pay is 1,400 CU. The near commute costs 200 CU per month and the far commute costs 400. The household spends half of income after commuting on residential space $h$.
+
+$$c+rh=w-C,\qquad h^*=\frac{0.5(w-C)}{r}.$$
+
+At the same rent of 12 CU/m², could the far address offer the same utility?
+
+::: {.fragment .solution}
+The available budgets are **1,200** and **1,000 CU**. At the same unit rent, every far bundle is affordable near work, with 200 CU left over. If far rent was cheaper, the households could alter choices to be on the same utility curve.
+:::
+
+::: {.footer}
+Modules 4–5 · Housing choice · [M4 reader pp. 2–3](../04-spatial-equilibrium/reader.pdf#page=2){target="_blank" rel="noopener"} · [M5 reader pp. 3–4](../05-hedonics/reader.pdf#page=3){target="_blank" rel="noopener"}
+:::
+
+
+## How much space would the household choose?
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| dev: svg
+#| fig-width: 6.2
+#| fig-height: 4.5
+#| fig-alt: "Near and far budgets touch the same utility curve at 50 and 60 square meters. At the original near rent, the far budget lies below that curve."
+par(mar=c(4.1, 4.7, .6, .5), las=1, family="sans")
+plot(NA, xlim=c(0,125), ylim=c(0,1250), xlab=expression("Residential space  " * h ~ "(m²)"), ylab="Other goods (CU per month)")
+abline(a=1200,b=-12,col="#176b87",lwd=3)
+abline(a=1000,b=-12,lty=3,col="#5c6368",lwd=2)
+abline(a=1000,b=-1000/120,col="#a34f16",lwd=3)
+curve(30000/x, from=24.5,to=125,add=TRUE,lty=2,lwd=2)
+points(c(50,60),c(600,500),pch=19)
+legend("topright",c("Near","Far at near rent","Far at lower rent","Equal utility"), lty=c(1,3,1,2), col=c("#176b87","#5c6368","#a34f16","black"), lwd=c(3,2,3,2),bty="n",cex=.79)
+```
+:::
+::: {.column width="44%"}
+Near work, the household chooses **50 m²** and 600 CU of other goods.
+
+At a far rent of **8⅓ CU/m²**, it chooses **60 m²** and 500 CU of other goods.
+
+With equal budget shares, utility rises with $ch$. Both choices yield $ch=30{,}000$.
+:::
+::::
+
+::: {.footer}
+Modules 4–5 · Housing choice · [M5 reader pp. 3–4](../05-hedonics/reader.pdf#page=3){target="_blank" rel="noopener"}
+:::
+
+
+
+
+## Roback Model
+
+Workers can move between Region A and Region B. Firms in both regions sell at the same price. Use two straight lines for this exercise.
+
+- **Horizontal:** rent difference $x=r_A-r_B$ (CU per unit of land per month).
+- **Vertical:** wage difference $y=w_A-w_B$ (CU per worker per month).
+
+| Wage difference | Gap at equal rents (CU per worker per month) |
+|:-----------------------|:----------------------------------------------------|
+| Households require $y=x/2-a$ | The **amenity gap** $a$ is the pay a worker would give up for Region A’s amenities compared with Region B’s. |
+| Firms can afford $y=b-x/3$ | The **productivity gap** $b$ is the extra pay Region A’s firms can offer because of their productivity relative to Region B’s. |
+
+Set $a=b=0$ and draw both lines. Where do they intersect? Why does one rise and the other fall?
+
+::: {.footer}
+Module 4 · Spatial equilibrium · [Reader pp. 4–8](../04-spatial-equilibrium/reader.pdf#page=4){target="_blank" rel="noopener"}
+:::
+
+
+## Region A loses a recreational footpath
+
+The closure lowers Region A’s **amenity gap** relative to Region B from $a=0$ to $a=-5$ CU per worker per month. The productivity gap stays at $b=0$.
+
+1. Substitute the new $a$ into $y=x/2-a$. At equal rents, what wage difference would keep workers indifferent?
+2. Which way does the household line shift? Draw it and find its new intersection with the original firm line.
+3. Which region now pays more per worker? Which charges more per unit of land?
+
+::: {.footer}
+Module 4 · Spatial equilibrium · [Reader p. 15](../04-spatial-equilibrium/reader.pdf#page=15){target="_blank" rel="noopener"}
+:::
+
+
+## A supplier improves while the footpath stays closed
+
+A more reliable supplier raises Region A’s **productivity gap** from $b=0$ to $b=10$ CU per worker per month. The footpath stays closed, so $a=-5$.
+
+1. Now let rents adjust. Draw the new firm line, find its intersection with the household line, and check both equations.
+2. Compared with the original baseline, how does each shock affect wages? Why could the final rent difference have gone either way?
+
+::: {.footer}
+Module 4 · Spatial equilibrium · [Reader pp. 13–15](../04-spatial-equilibrium/reader.pdf#page=13){target="_blank" rel="noopener"}
+:::
+
+
+## How many workers move?
+
+Use the **intersection you found on slide 20**, where $x=r_A-r_B$ is the rent difference and $y=w_A-w_B$ is the wage difference after both shocks.
+
+Region B’s new monthly rent is **24 CU per unit of land** and its wage is **52 CU per worker**. Region A’s rent is therefore $24+x$ and its wage is $52+y$.
+
+With equal land areas and the same land-use rule in both regions, the new worker counts satisfy
+
+$$\frac{N_A}{N_B}=\frac{r_A/w_A}{r_B/w_B}=\frac{(24+x)/(52+y)}{24/52},
+\qquad N_A+N_B=1{,}000.$$
+
+Each region started with 500 workers. Using your $x$ and $y$, **how many workers moved on net, and in which direction?**
+
+::: {.footer}
+Module 4 · Spatial equilibrium · [Reader pp. 16–18](../04-spatial-equilibrium/reader.pdf#page=16){target="_blank" rel="noopener"}
+:::
+
+
+## Module 5 · Housing, land use, and hedonics {.center data-background-color="#eaf2f3"}
+
+- Read the rent gradient at a household’s chosen home.
+- Explain how housing supply affects the rent response to a new amenity.
+- Convert a log-price coefficient into a percentage premium and a price difference.
+- Identify which housing characteristics the comparison holds fixed and which could still explain the premium.
+
+::: {.footer}
+Module 5 · Hedonics · [Reader pp. 11–13](../05-hedonics/reader.pdf#page=11){target="_blank" rel="noopener"}
+:::
+
+## What does a shorter walk to the library cost?
+
+:::: {.columns}
+::: {.column width="55%"}
+```{r}
+#| dev: svg
+#| fig-width: 6.2
+#| fig-height: 4.5
+#| fig-alt: "Monthly rent falls as walking time increases. At the chosen ten-minute walk, the tangent has slope minus eight CU per month per minute of walking time."
+par(mar=c(4.1,4.8,.6,.5),las=1,family="sans")
+rent <- function(m) 910 - 8*(m-10) + 0.16*(m-10)^2
+curve(rent, from=2,to=22,xlab="Walk to library (minutes)",ylab="Monthly rent (CU)",lwd=3,col="#176b87")
+segments(5,950,16,862,col="#a34f16",lty=2,lwd=2)
+points(10,910,pch=19)
+text(10,910,"Chosen home",pos=3,offset=.6)
+```
+:::
+::: {.column width="44%"}
+Apartments differ only in walking time. At a tenant's chosen ten-minute walk, the tangent slope is **−8 CU per month per minute**. How would you value a slightly shorter walk?
+
+::: {.fragment .solution}
+The local price of convenience is **8 CU per month per minute saved**. With informed, interior choice, it measures this tenant's marginal willingness to pay at this home.
+:::
+:::
+::::
+
+::: {.footer}
+Module 5 · Hedonics · [Reader p. 2](../05-hedonics/reader.pdf#page=2){target="_blank" rel="noopener"}, [p. 11](../05-hedonics/reader.pdf#page=11){target="_blank" rel="noopener"}
+:::
+
+
+## Where would a new library branch change rents most?
+
+Region A and Region B each get a branch that shifts local demand for housing outward by the same amount. They begin with similar housing markets. Builders can readily add apartments in Region A. Region B has a binding density cap.
+
+**Predict both the price and the quantity response.**
+
+::: {.fragment .solution}
+**Region A:** builders add homes, absorbing part of the demand increase. Rent rises less.
+
+**Region B:** the cap holds the number of homes fixed. Households bid against one another, producing a larger rent increase.
+
+A larger observed premium can reflect tighter housing supply even when households value access equally.
+:::
+
+::: {.footer}
+Module 5 · Hedonics · [Reader p. 4](../05-hedonics/reader.pdf#page=4){target="_blank" rel="noopener"}
+:::
+
+
+## What changes when we compare homes of similar size?
+
+Both regressions use the **same illustrative home sales** in one Region A neighborhood. Homes within a five-minute walk of the library tend to be larger.
+
+| Outcome: log sale price | (1) Unadjusted | (2) Area-adjusted |
+|:-------------------------------------------|----------------:|-------------------:|
+| Within a five-minute walk of the library ($D=1$) | 0.180 | 0.095 |
+| Controls for log floor area | No | Yes |
+
+::: {.fragment .solution}
+In column (1), the price gap also reflects the larger size of homes near the library. Column (2) compares near and farther homes **at the same floor area**.
+:::
+
+::: {.footer}
+Module 5 · Hedonics · [Reader pp. 11–13](../05-hedonics/reader.pdf#page=11){target="_blank" rel="noopener"}
+:::
+
+
+## How much more would a comparable home sell for?
+
+The model predicts **200,000 CU** for a home outside the five-minute walk. For another home of the same area, the near-library indicator adds 0.095 to fitted log price. Use $e^{0.095}\approx1.10$.
+
+::: {.fragment .solution}
+The price ratio is $e^{0.095}$. The premium is $100(e^{0.095}-1)\approx10\%$.
+
+The predicted price near the library is **about 220,000 CU**. The predicted **difference** is about **20,000 CU**.
+:::
+
+Would it be defensible to list 20,000 CU as the gain to every homeowner from opening a branch?
+
+::: {.footer}
+Module 5 · Hedonics · [Reader pp. 12–13](../05-hedonics/reader.pdf#page=12){target="_blank" rel="noopener"}
+:::
+
+
+## What can we say about the library premium?
+
+**In pairs:** State the adjusted comparison in one sentence. Name one feature of the homes or streets that could still explain part of the premium.
+
+::: {.fragment .solution}
+“Among sales in this neighborhood, the model predicts about 10% higher prices for near-library homes of the same floor area.”
+
+If those homes also have better-maintained interiors, the estimate may include the value of their condition. A new branch could also change who moves in and how much housing gets built. The estimate alone cannot price the benefit to every resident.
+:::
+
+::: {.footer}
+Module 5 · Hedonics · [Reader pp. 11–12](../05-hedonics/reader.pdf#page=11){target="_blank" rel="noopener"}
+:::
+
+
+## Modules 1–5 in review
+
+| Module | What we practiced |
+|:---------------------------------|:-----------------------------------------------------------------|
+| 1. Location and agglomeration | Compare plant sites using production and freight costs. Explain why firms cluster. |
+| 2. Regional growth | Trace how export income circulates locally and how the mix of jobs affects productivity. |
+| 3. Regional measurement | Use employment shares and location quotients to identify specialization relative to a benchmark. |
+| 4. Spatial equilibrium and migration | Use the Rosen–Roback model to trace how amenities and productivity affect wages, rents, and migration. |
+| 5. Housing, land use, and hedonics | Use rent gradients and hedonic regressions to see how access to amenities shows up in rents and sale prices. |
+
+::: {.footer}
+Modules 1–5 · Midterm review
+:::

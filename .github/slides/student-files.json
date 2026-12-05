@@ -22,5 +22,9 @@
   "05-hedonics": {
     "slides.html": "f459bb5e8dace7d6ef1de8dd422e73d28e52a2d79d95bddb918f21247890cab5",
     "slides.qmd": "cba32aa0921874e20eb13053acea524b95a735f6dff1a8ec7d3913278991da08"
+  },
+  "05-midterm-review": {
+    "slides.html": "ac1dbb5a86ed4df39592306278a5560cd27dde79ec33f61a39fb7478e3ad5285",
+    "slides.qmd": "dbdf14c1b474ab8d465dd8104810b3ef76bb7e2acb3062bd1e0fb468f34cbd8c"
   }
 }

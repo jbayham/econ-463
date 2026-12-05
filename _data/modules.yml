@@ -138,6 +138,12 @@
     - title: "Hanoi listing prices (CSV)"
       url: data/hanoi-property-listings-expanded-2026-12-02.csv
 
+- title: "Midterm Exam Review"
+  dirname: modules/05-midterm-review
+  materials:
+    - title: "Review slides (Modules 1–5)"
+      url: slides.html
+
 - title: "Module 6: Input-Output Analysis and Regional Linkages"
   dirname: modules/06-input-output
   readings:
