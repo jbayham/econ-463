@@ -26,5 +26,9 @@
   "05-midterm-review": {
     "slides.html": "ac1dbb5a86ed4df39592306278a5560cd27dde79ec33f61a39fb7478e3ad5285",
     "slides.qmd": "dbdf14c1b474ab8d465dd8104810b3ef76bb7e2acb3062bd1e0fb468f34cbd8c"
+  },
+  "06-input-output": {
+    "slides.html": "0217791c82e53896d4762a190ef8af63a2147eba7871c7b9d4c90e523449b556",
+    "slides.qmd": "a1819d6310acd5017dee9ecfeab34885bd8304cd442216e5e53aae8909411eef"
   }
 }

@@ -1,0 +1,288 @@
+---
+title: "Input-Output Analysis and Regional Linkages"
+subtitle: "Module 6 · Worked examples · ECON 463"
+lang: en
+format:
+  html:
+    toc: true
+    embed-resources: true
+    self-contained-math: true
+    html-math-method:
+      method: mathjax
+      url: https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js
+    include-in-header:
+      text: |
+        <script>window.MathJax = {options: {enableMenu: false}};</script>
+    number-sections: false
+  pdf:
+    pdf-engine: xelatex
+    documentclass: article
+    papersize: a4
+    fontsize: 11pt
+    geometry: margin=21mm
+    number-sections: false
+    colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{fancyhdr}
+        \fancypagestyle{modulesix}{
+          \fancyhf{}
+          \fancyhead[L]{\small\sffamily ECON 463\quad Regional Economics}
+          \fancyhead[R]{\small\sffamily Module 6\quad Worked examples}
+          \fancyfoot[C]{\small\sffamily\thepage}
+        }
+        \pagestyle{modulesix}
+        \fancypagestyle{plain}[modulesix]{}
+        \makeatletter
+        \renewcommand{\maketitle}{\noindent{\LARGE\bfseries\sffamily\@title\par}\smallskip}
+        \makeatother
+---
+
+## 1. A regional economy and two familiar multipliers
+
+Begin with one region of a country. A firm sells to other firms, households, governments or buyers outside the region. It also buys materials and pays workers. The payment for a car part is a cost to the assembler and revenue to the firm that made the part. If that firm is in another region, the payment crosses the regional boundary.
+
+Hewings imagines a new firm employing **2,000 people**. That tells us how many people work at the new firm. We still need to know where it buys supplies, who takes the jobs and where the workers spend their wages. Some workers may move into the region. Their families may need shops, schools and health care. A provider with spare capacity may serve more people with the same staff; another may need to hire. Production generates income, and spending that income can generate further production.
+
+Tracing every sale separately would require following each supplier to its own suppliers. An account makes this manageable by grouping firms into industries and recording the payments between them. In the 1930s Wassily Leontief used US industry accounts to study the inputs required to produce output. Both market and planned economies have used this approach.
+
+### From spending to income
+
+At the national level, final expenditure on domestic production is $Y=C+I+G+X-M$: consumption, investment, government purchases and exports, less imports. In Hewings’s example, exports rise by \$1 million. Firms fill the orders at prevailing prices, and households spend 80% of each additional dollar of income. Other autonomous purchases and imports stay fixed.
+
+The initial \$1 million generates \$800,000 of spending in the next round. The recipients of that spending then spend \$640,000; the next round adds \$512,000. Each round is smaller because households save some income. If $\Delta F$ is the initial purchase and $c$ is the fraction households spend, total additional income satisfies $\Delta Y=\Delta F+c\Delta Y$. Rearranging gives $\Delta Y=\Delta F/(1-c)$. At $c=0.8$, the rounds add up to **\$5 million**, including the initial million.
+
+### From export jobs to total employment
+
+Hewings calls activities that sell outside the city *basic* or *city-forming*. *Nonbasic* or *city-filling* activities serve local producers and residents. His city has 60,000 basic jobs and 40,000 nonbasic jobs. If that mix holds, three more basic jobs go with two more nonbasic jobs. The employment multiplier is $100{,}000/60{,}000=5/3$ total jobs per additional basic job. To trace sales when a single industry serves both local and export markets, we need a record of its customers and suppliers.
+
+**Reading.** Hewings, *Regional Input-Output Analysis*, printed pp. 7, 9–15. Add six to printed pages for the course PDF counter. [Course edition](https://researchrepository.wvu.edu/rri-web-book/10/)
+
+\newpage
+
+## 2. Follow the steel and read its account
+
+\begingroup
+\small
+\setlength{\LTpost}{0pt}
+
+The **producer price** is what the mill receives for steel at its gate. The **purchaser price** is what the fabricator pays for the steel, including freight and any distributor’s margin. To reconcile reports for the same period, assign the mill-gate amount to steel, freight to transportation, and the margin to trade. Identify where the steel was produced. A local dealer’s address alone cannot locate a mill. Missing informal transactions also affect totals, as in Module 3.
+
+The **consumer price** is the purchaser price a household pays. Suppose it pays \$100 for a steel pan. The wholesaler buys the pan for \$60, pays \$5 for freight and sells it to the store for \$75. Its margin is \$10. The store’s margin is \$100 − \$75 = \$25. In the household column, enter \$60 for cookware manufacturing, \$5 for transportation, \$10 for wholesale trade and \$25 for retail trade. These illustrative amounts sum to \$100 and follow Hewings’s fig. 2.3b.
+
+Hewings’s **figure 3.1** is a schematic. A mill buys coal, a metal fabricator buys rolled steel, and a vehicle assembler buys a body. Each buyer uses the purchase for current production. The household that buys the finished vehicle enters final demand. Investment goods, government purchases and sales outside the region also enter final demand in a regional table.
+
+### The five-industry numerical example
+
+**Figure 3.2** gives a separate hypothetical 1984 economy. Read the steel row by customer and its column by supplier. Values are millions of dollars at producer prices.
+
+| Seller / Buyer | Mining | Steel | Electrical eng. | Business services | Transport |
+|:----------------------|------:|-----:|--------------:|---------------:|---------:|
+| Mining | 21 | **0** | 9 | 3 | 0 |
+| **Iron and steel** | **1** | **8** | **7** | **29** | **0** |
+| Electrical engineering | 3 | **20** | 0 | 50 | 7 |
+| Business services | 31 | **2** | 38 | 0 | 3 |
+| Transportation | 10 | **25** | 26 | 1 | 4 |
+
+**Across the steel row**, regional industries bought $1+8+7+29+0=45$ of steel. The 7 is electrical engineering’s purchase. The slide table groups the other 55 as final sales. Hewings’s full table splits these among households (25), governments (7), other regions (15) and foreign buyers (8). Gross output is $45+55=100$.
+
+**Down the steel column**, mills bought $0+8+20+2+25=55$ of local inputs. Add 40 in value added (wages and returns to capital, including profit) and 5 in imports (4 from other regions and 1 from abroad). Total input is $55+40+5=100$. The equality of final sales and local input purchases at 55 is a coincidence.
+
+### Regional output and income
+
+Across all five industries, intermediate sales and purchases must match. Summing the five row totals gives $33+45+80+74+66=298$. Summing down each buyer’s column and adding the five totals counts the same transactions, $66+55+80+83+14=298$. The five industries produce 500 in gross output, leaving $500-298=202$ in final sales. Subtract their imported inputs to recover **industry value added**, $202-75=127$. The value-added entries also sum to 127.
+
+GDP measures domestic production. Adding net primary income from abroad gives GNI (also called GNP). A commuter illustrates the regional distinction. Output accrues at the workplace and wages go to the worker’s home region.
+
+Schaffer’s full table also records transfers. A government purchase of steel is final demand for steel. A cash benefit enters household income. If the household spends it on steel, that purchase enters final demand in the open model.
+
+**Reading.** Hewings, figs. 2.2–3.2, pp. 15–21. Schaffer, table 4.1 and fig. 4.1, pp. 48–50, locates industry sales, final demand, primary payments and transfers. Add 10 to Schaffer’s printed pages for the course PDF counter. [Schaffer, *Regional Impact Models*](https://researchrepository.wvu.edu/rri-web-book/7/)
+
+\endgroup
+
+\newpage
+
+## 3. Matrix algebra tutorial
+
+**What is a matrix?** A matrix arranges numbers in rows and columns. In the matrix below, the first row contains 1 and 2. The first column contains 1 and 0. Its size is $2\times2$. A matrix with a single column is a column vector.
+
+$$A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$$
+
+**Addition and subtraction.** Match entries by position. Both matrices must have the same number of rows and columns. For the matrices below, the bottom-right entries give $1+3=4$ in the sum and $1-3=-2$ in the difference.
+
+$$B=\begin{bmatrix}2&0\\1&3\end{bmatrix},\qquad
+A+B=\begin{bmatrix}3&2\\1&4\end{bmatrix},\qquad
+A-B=\begin{bmatrix}-1&2\\-1&-2\end{bmatrix}.$$
+
+**Multiplication.** The matrices conform when the number of columns on the left equals the number of rows on the right. Pair each row with each column, multiply corresponding entries and add. A single column on the right gives a single column in the result.
+
+$$\begin{bmatrix}1&2\\0&1\end{bmatrix}\begin{bmatrix}3\\4\end{bmatrix}
+=\begin{bmatrix}1(3)+2(4)\\0(3)+1(4)\end{bmatrix}
+=\begin{bmatrix}11\\4\end{bmatrix}.$$
+
+For two $2\times2$ matrices the inner dimensions match, and the product has two rows and two columns. To get the top-right entry, pair the first row of $A$ with the second column of $B$.
+
+$$AB=\begin{bmatrix}1&2\\0&1\end{bmatrix}\begin{bmatrix}2&0\\1&3\end{bmatrix}
+=\begin{bmatrix}1(2)+2(1)&1(0)+2(3)\\0(2)+1(1)&0(0)+1(3)\end{bmatrix}
+=\begin{bmatrix}4&6\\1&3\end{bmatrix}.$$
+
+**Identity.** The identity matrix has ones on its main diagonal and zeros elsewhere. Each row picks out one entry in the original vector.
+
+$$\begin{bmatrix}1&0\\0&1\end{bmatrix}\begin{bmatrix}3\\4\end{bmatrix}
+=\begin{bmatrix}3\\4\end{bmatrix}.$$
+
+**What does an inverse do?** In the multiplication example, $A$ adds twice the second entry to the first, giving $3+2(4)=11$. Its inverse subtracts twice the second entry to recover $11-2(4)=3$. Applying both operations in sequence gives the identity, $A^{-1}A=I$.
+
+$$A^{-1}\begin{bmatrix}11\\4\end{bmatrix}
+=\begin{bmatrix}1&-2\\0&1\end{bmatrix}\begin{bmatrix}11\\4\end{bmatrix}
+=\begin{bmatrix}3\\4\end{bmatrix}.$$
+
+**Solving a system.** To solve $3x+y=9$ and $x+y=5$, take $A$ to be the coefficient matrix of this system. To invert a $2\times2$ matrix, swap the diagonal entries, change the signs of the other two and divide by the determinant. Here the determinant is $3(1)-1(1)=2$. A zero determinant means that no inverse exists.
+
+$$A=\begin{bmatrix}3&1\\1&1\end{bmatrix},\qquad
+A^{-1}=\frac12\begin{bmatrix}1&-1\\-1&3\end{bmatrix},\qquad
+\begin{bmatrix}x\\y\end{bmatrix}=A^{-1}\begin{bmatrix}9\\5\end{bmatrix}
+=\frac12\begin{bmatrix}9-5\\-9+15\end{bmatrix}
+=\begin{bmatrix}2\\3\end{bmatrix}.$$
+
+Multiplying both sides by $A^{-1}$ on the left works because $A^{-1}A=I$. Substitution gives $3(2)+3=9$ and $2+3=5$. Hewings uses inversion to solve for industry output in §3.3, pp. 22–23.
+
+\newpage
+
+## 4. From a purchase coefficient to a steel multiplier
+
+\begingroup
+\small
+\setlength{\LTpost}{0pt}
+
+In this two-industry teaching example, purchases and sales are in millions of dollars.
+
+| Input or supplier | Steel buys | Engineering buys | Final sales | Regional output |
+|:---|---:|---:|---:|---:|
+| Local steel | 0 | 5 | 95 | 100 |
+| Local engineering | **20** | 0 | 30 | 50 |
+| Imported steel | 0 | 5 | | |
+| Imported engineering | **10** | 0 | | |
+| Value added | 70 | 40 | | |
+| Total input | **100** | 50 | | |
+
+Read down the steel column. The **technical coefficient** is $a_{ES}=(20+10)/100=0.30$ for engineering from all sources per dollar of steel output. Mills buy $20/30$ of their engineering locally. Their **regional coefficient** is $r_{ES}=0.30 \times (20/30)=20/100=0.20$ (Schaffer, p. 57, eq. 5-4, in the deck’s notation).
+
+Applying these averages to a new order assumes fixed input proportions, constant returns, stable sourcing and capacity to fill the order at benchmark prices. The open model takes final demand as given.
+
+### Read a row, then a column
+
+Return to **Hewings’s five-industry table** on p. 2. Divide each column of local transactions by the buyer’s gross output to get the regional coefficients below.
+
+| Supplier / Buyer | Mining | **Steel** | Electrical eng. | Business services | Transport |
+|:---|---:|---:|---:|---:|---:|
+| Mining | 0.21 | **0.00** | 0.09 | 0.03 | 0.00 |
+| Iron and steel | 0.01 | **0.08** | 0.07 | 0.29 | 0.00 |
+| Electrical engineering | 0.03 | **0.20** | 0.00 | 0.50 | 0.07 |
+| Business services | 0.31 | **0.02** | 0.38 | 0.00 | 0.03 |
+| Transportation | 0.10 | **0.25** | 0.26 | 0.01 | 0.04 |
+
+The steel row gives the steel required by each buyer. Its sales balance is
+$$x_S=0.01x_M+0.08x_S+0.07x_E+0.29x_B+0x_T+f_S.$$
+At benchmark outputs of 100 and final steel sales $f_S=55$, the right side is 100. Stacking all five equations gives $x=Rx+f$.
+
+Read down the **steel column** for a new \$1 final order. That dollar of steel is the direct output effect. The mill orders $0+8+20+2+25=55$ cents from local suppliers in the first round. In round two, engineering buys $0.20(0.09)=0.018$ dollars of mining inputs and business services buys another $0.02(0.03)=0.0006$ dollars of mining inputs.
+
+### Sum all the rounds
+
+Subtract intermediate sales from both sides of the change equation and factor:
+$$\Delta x=R\Delta x+\Delta f \quad\Rightarrow\quad
+(I-R)\Delta x=\Delta f \quad\Rightarrow\quad \Delta x=(I-R)^{-1}\Delta f.$$
+The identity $I$ counts the original final order. $R$ gives first-round input orders and $R^2$ second-round orders. In the example, successive rounds diminish. Their sum $I+R+R^2+\cdots$ is the Leontief inverse. This is the industry-by-industry counterpart of the scalar income multiplier.
+
+A \$1 final steel order gives $\Delta f=[0,1,0,0,0]^\top$. Multiplying $(I-R)^{-1}$ by this vector selects its second column. In industry order, the output changes are $[0.05,1.17,0.36,0.19,0.41]^\top$ dollars, rounded as in Hewings. Steel’s **output multiplier** is their sum, $0.05+1.17+0.36+0.19+0.41=2.18$. This includes the \$1 final order and about \$1.18 in supplier output, of which \$0.17 is steel.
+
+**Reading.** Hewings, figs. 3.3–3.5, pp. 21–24. Schaffer derives the inverse on pp. 57–58 and traces supplier rounds in table 6.2, p. 65.
+
+\endgroup
+
+\newpage
+
+## 5. Income, employment and household spending
+
+The 2.18 dollars in output per dollar of final steel demand include intermediate sales. To compute income, weight each industry’s output response by the share paid as income. For this exercise Hewings treats all industry value added as wages. In mining, steel, engineering, business services and transportation the shares are $(0.20,0.40,0.10,0.17,0.40)$. Multiplying these by the five output changes on p. 4 and adding gives about **\$0.71 of wage income** per dollar of final steel sales; \$0.40 is earned directly in steel. Calculations from different rounded figures can differ by a cent.
+
+For employment, first express the final order in millions of dollars. Figure 4.2 uses 200, 500, 300, 500 and 400 jobs per million dollars of industry output, respectively. Scaling final steel demand up by \$1 million gives 500 direct steel jobs under these rates. The five **total** output responses imply approximately $0.05(200)+1.17(500)+0.36(300)+0.19(500)+0.41(400)=962$ jobs including suppliers. Staffing decisions, commuting and spare capacity determine what that workload means for resident employment.
+
+### Make household purchases respond to earnings
+
+To **close the model with respect to households**, Hewings adds a wage row and a spending column to the five-industry matrix (fig. 3.7). Read down the steel column to the household row. Steel mills pay \$0.40 in wages per dollar of output. Now read down the household column to the steel row. Hewings prints a spending coefficient of 0.15 (the original account gives $25/160=0.15625$). Using the printed coefficients, households spend $0.40 \times 0.15=\$0.06$ of those wages on local steel. This is one round through one industry. Households also buy from the other local industries, while 77 of their 160 million dollars in spending goes to imports. Keep the original \$1 steel order in external final demand and remove the household purchases that earnings now explain.
+
+### Compare like with like
+
+| Response to \$1 of final steel demand | Dollars per dollar of final sales |
+|:---|---:|
+| Direct industry output | 1.00 |
+| Indirect supplier output in the open model | 1.18 |
+| Additional industry sales due to household feedback | 1.35 |
+| **Household-closed industry output** | **3.53** |
+
+Add the five industry entries in the steel column of figure 3.8: $0.34+1.46+0.61+0.47+0.65=3.53$. Subtract 2.18 of open output to isolate the induced 1.35. The sixth entry, 1.07, is household **income**, so keep it separate. These output figures use the book’s published rounded columns.
+
+Hewings divides the income gain by direct steel wages, giving 1.78 (Type I) and 2.68 (Type II). Schaffer also reports household income per dollar of **final demand**. For a \$1 final steel order, multiply each ratio by the \$0.40 of direct wages. This gives about \$0.71 with household spending fixed and \$1.07 when spending responds to earnings.
+
+**Reading.** Hewings, figs. 3.6–3.9, pp. 25–26, and fig. 4.2, p. 29. Schaffer compares household closures in table 5.6, p. 60, calculates jobs and income on pp. 68–69, and discusses the choice of denominator on pp. 71–72.
+
+\newpage
+
+## 6. Build seven teaching sectors from Vietnam’s SAM
+
+The 2023 national social accounting matrix (SAM) records payments down columns and receipts across rows. The detailed accounts include 41 producing activities, 42 commodities and ten household groups (rural and urban households within each of five national consumption expenditure quintiles). “Other cereals” appears as a commodity and has no associated domestic producing activity. For this exercise pool the households and consolidate the industries as follows.
+
+| Code in the CSV files | Activities covered |
+|:---|:---|
+| ag | Agriculture, forestry and fishing |
+| mine_util | Mining and utilities |
+| food | Food, beverages and tobacco |
+| other_mfg | Other manufacturing |
+| construction | Construction |
+| trade_transport | Trade, transport and storage |
+| services | All remaining services |
+
+The food and beverage activities together purchase 924.168 trillion VND from agricultural commodity accounts, across all origins, and produce 1,495.801 trillion VND of gross output. **Divide the sums** to get $924.168/1{,}495.801=0.6178$ VND of agricultural purchases per VND of food-sector output. Larger producers carry more weight in this average. Applying it to a beverage-only order assumes beverage producers use the group’s average input mix. Schaffer illustrates the effect of sector grouping on p. 50.
+
+### Estimate the domestic producer flows
+
+The SAM records intermediate purchases at purchaser values. For each detailed commodity apply its national supply shares to each buying industry’s purchases. Trace payments to Vietnamese activities, imports, product taxes and distribution margins. Allocate the margin account to the domestic trade and transport activities supplying its services. Group the resulting producer flows by seller and buyer. This assumes buyers of the same commodity face its **average** domestic sourcing and valuation mix. It yields 796.898 trillion VND of Vietnamese agricultural output used by food producers, or 0.5328 per VND of output. The gap from 0.6178 reflects imports and valuation. The national accounts do not identify how much a given province buys from nearby farms.
+
+The sector accounts give annual gross output, factor value added per unit of output, labor income reaching resident households per unit of output, and each sector’s domestic products purchased per VND of pooled household receipts. The last measure includes direct purchases from producing activities as well as goods acquired through markets. Using these average spending shares for additional income is a behavioral assumption. The exercise endogenizes earnings from labor. It holds transfers and capital income fixed.
+
+**Files for class.** Use the [Excel workbook](data/vietnam-io-exercise.xlsx) to trace payments in the seven-sector SAM and calculate technical coefficients. For R, save both CSVs in a folder named **data** and set the working directory to its parent. [Input flows](data/vietnam-2023-inputs.csv) · [Sector accounts](data/vietnam-2023-accounts.csv) · [Base R exercise](R/vietnam-io.R)
+
+**Data.** International Food Policy Research Institute (2025), *2023 Social Accounting Matrix for Vietnam*, version 1, and *2023 Social Accounting Matrix for Vietnam: A Nexus Project SAM*, tables 1, 2 and 8. All seven-sector estimates are course calculations from the detailed SAM. [Dataset](https://doi.org/10.7910/DVN/9EHOYK) · [Data paper](https://hdl.handle.net/10568/176250)
+
+\newpage
+
+## 7. Run the national model and interpret the result
+
+The R script selects the **domestic_producer** block as $Z$, orders the rows and columns to match the sector output vector $x$, and divides each buyer column by its output. Set the final-demand change to 1 in food and zero elsewhere, in trillion VND at 2023 prices. These are sales of Vietnamese output to an outside customer.
+
+~~~r
+R <- sweep(Z, 2, x, "/")
+shock <- setNames(numeric(7), names(x))
+shock["food"] <- 1
+open <- solve(diag(7) - R, shock)
+stopifnot(max(abs(open - R %*% open - shock)) < 1e-10)
+~~~
+
+| Extra output, trillion VND | Open | Household-closed | Open, lower sourcing |
+|:---|---:|---:|---:|
+| Agriculture, forestry and fishing | 0.7351 | 0.8694 | 0.5845 |
+| Mining and utilities | 0.0581 | 0.1205 | 0.0534 |
+| Food, beverages and tobacco | 1.1074 | 1.1996 | 1.0993 |
+| Other manufacturing | 0.2111 | 0.3386 | 0.1862 |
+| Construction | 0.0106 | 0.0176 | 0.0091 |
+| Trade, transport and storage | 0.1511 | 0.2165 | 0.1367 |
+| Other services | 0.0534 | 0.2804 | 0.0482 |
+| **All industries** | **2.3267** | **3.0426** | **2.1174** |
+
+The household closure adds a spending column and an earnings row as on p. 5. Closed less open industry output gives 0.7158 trillion VND of induced sales, using unrounded values. The first column changes final demand, $\Delta f$, holding $R$ fixed. The last column keeps that order and changes one entry of $R$. Imports replace one fifth of domestic agricultural inputs for the extra order, reducing the coefficient from 0.5328 to about 0.4262. Schaffer distinguishes these two experiments on pp. 60–61.
+
+**Why the spending mix matters.** In Hewings’s §4.1, shifting \$10 million from defense to nondefense programs reduces regional gross output by \$21.70 million through the spending cut and adds \$16.53 million through the new purchases. The net change is −\$5.17 million. The budget is fixed, but its industry mix changes. Module 7 revisits the assumption that firms can meet all orders at fixed prices. With scarce labor, a steel mill may bid workers away from another employer. Wages, prices and households’ purchasing power can all change.
+
+**Optional practice.** Return to transportation in Hewings’s five-industry account. It purchases \$7 million of local engineering while producing \$100 million of output. For each extra dollar of final demand, transportation buys $7/100=\$0.07$ of engineering in the first round. The published transportation column sums to \$1.37 of gross output, including \$0.37 from suppliers. Transportation initially spends only \$0.14 on regional intermediate inputs per dollar produced; steel spends \$0.55. The mix of suppliers determines how much of the later rounds stays local. See figs. 3.2, 3.3 and 3.5, pp. 20–24.
