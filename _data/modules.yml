@@ -146,7 +146,7 @@
 
 - title: "Module 6: Input-Output Analysis and Regional Linkages"
   dirname: modules/06-input-output
-  desc: "Follow purchases through a regional economy, calculate technical coefficients from Vietnam’s seven-sector social accounting matrix in Excel, and trace a food-sector demand change in R."
+  desc: "Follow purchases through a regional economy, calculate technical coefficients from Vietnam’s industry totals in Excel, and trace a food-sector demand change in R."
   readings:
     Required reading:
       - source: schaffer
@@ -165,7 +165,7 @@
       url: reader.html
     - title: "Worked examples reader (PDF)"
       url: reader.pdf
-    - title: "Vietnam’s seven-sector SAM and technical coefficients exercise (Excel)"
+    - title: "Vietnam industry totals and technical coefficients exercise (Excel)"
       url: data/vietnam-io-exercise.xlsx
     - title: "Vietnam IO exercise (R)"
       url: R/vietnam-io.R

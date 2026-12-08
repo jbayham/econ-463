@@ -863,9 +863,7 @@ Hewings, §4.1, figs. 4.1–4.3, pp. 28–30
 
 ## Vietnam’s national accounts
 
-Vietnam’s 2023 social accounting matrix (SAM) separates **activities** (producers) from **commodities** (the products people buy).
-
-The workbook groups 41 activities and 42 commodities into seven sectors and pools ten household groups.
+Vietnam’s 2023 social accounting matrix (SAM) records what industries buy, what they pay workers and what households spend. For the Excel exercise, we group producers into seven industries.
 
 | Group | Teaching sectors |
 |:---|:---|
@@ -967,10 +965,10 @@ Hewings, figs. 3.2, 3.3 and 3.5, pp. 20, 22, 24
 
 ## Excel exercise · Vietnam’s input coefficients
 
-Open the [Vietnam workbook](data/vietnam-io-exercise.xlsx). Start with the **Vietnam SAM** and follow the payments made by the construction industry in 2023.
+Open the [Vietnam workbook](data/vietnam-io-exercise.xlsx). On **Industry totals**, find the construction column. Read down to see what Vietnamese builders bought in 2023.
 
 1. Find construction’s purchase of other manufactured goods and its payment to labor. Who receives each payment? What does construction receive in return?
-2. On **Calculations**, build the seven-sector technical coefficient matrix. Choose the SAM entries that tell you how many VND of each product an activity buys per VND of output.
+2. On **Calculations**, build the seven-industry technical coefficient matrix. How much does each industry buy from each supplier per VND of its own output?
 3. If construction produces another 100 billion VND of output, how much more would it spend on other manufactured goods? What would you need to know to trace that spending to Vietnamese producers?
 
-Use the household purchase on the worksheet to explain where final consumption enters the SAM.
+Find households’ purchases of other manufactured goods. Why are these purchases final demand?

@@ -232,9 +232,9 @@ Hewings divides the income gain by direct steel wages, giving 1.78 (Type I) and 
 
 ## 6. Build seven teaching sectors from Vietnam’s SAM
 
-The 2023 national social accounting matrix (SAM) records payments down columns and receipts across rows. The detailed accounts include 41 producing activities, 42 commodities and ten household groups (rural and urban households within each of five national consumption expenditure quintiles). “Other cereals” appears as a commodity and has no associated domestic producing activity. For this exercise pool the households and consolidate the industries as follows.
+The Excel exercise uses seven industry totals from Vietnam’s 2023 social accounting matrix (SAM). Read down a buying industry’s column to see its inputs and payments to labor, land and capital. Read across a supplying industry’s row to see purchases by the seven industries and by households. The household column combines the ten household groups in the national accounts.
 
-| Code in the CSV files | Activities covered |
+| Code in the CSV files | Industry group |
 |:---|:---|
 | ag | Agriculture, forestry and fishing |
 | mine_util | Mining and utilities |
@@ -244,7 +244,7 @@ The 2023 national social accounting matrix (SAM) records payments down columns a
 | trade_transport | Trade, transport and storage |
 | services | All remaining services |
 
-The food and beverage activities together purchase 924.168 trillion VND from agricultural commodity accounts, across all origins, and produce 1,495.801 trillion VND of gross output. **Divide the sums** to get $924.168/1{,}495.801=0.6178$ VND of agricultural purchases per VND of food-sector output. Larger producers carry more weight in this average. Applying it to a beverage-only order assumes beverage producers use the group’s average input mix. Schaffer illustrates the effect of sector grouping on p. 50.
+The food, beverage and tobacco industry buys 924.168 trillion VND of agricultural inputs from all origins and produces 1,495.801 trillion VND of gross output. **Divide the industry totals** to get $924.168/1{,}495.801=0.6178$ VND of agricultural purchases per VND of food-sector output. Larger producers carry more weight in this average. Applying it to a beverage-only order assumes beverage producers use the group’s average input mix. Schaffer illustrates the effect of sector grouping on p. 50.
 
 ### Estimate the domestic producer flows
 
@@ -252,7 +252,7 @@ The SAM records intermediate purchases at purchaser values. For each detailed co
 
 The sector accounts give annual gross output, factor value added per unit of output, labor income reaching resident households per unit of output, and each sector’s domestic products purchased per VND of pooled household receipts. The last measure includes direct purchases from producing activities as well as goods acquired through markets. Using these average spending shares for additional income is a behavioral assumption. The exercise endogenizes earnings from labor. It holds transfers and capital income fixed.
 
-**Files for class.** Use the [Excel workbook](data/vietnam-io-exercise.xlsx) to trace payments in the seven-sector SAM and calculate technical coefficients. For R, save both CSVs in a folder named **data** and set the working directory to its parent. [Input flows](data/vietnam-2023-inputs.csv) · [Sector accounts](data/vietnam-2023-accounts.csv) · [Base R exercise](R/vietnam-io.R)
+**Files for class.** Use the [Excel workbook](data/vietnam-io-exercise.xlsx) to calculate technical coefficients from the industry totals. For R, save both CSVs in a folder named **data** and set the working directory to its parent. [Input flows](data/vietnam-2023-inputs.csv) · [Sector accounts](data/vietnam-2023-accounts.csv) · [Base R exercise](R/vietnam-io.R)
 
 **Data.** International Food Policy Research Institute (2025), *2023 Social Accounting Matrix for Vietnam*, version 1, and *2023 Social Accounting Matrix for Vietnam: A Nexus Project SAM*, tables 1, 2 and 8. All seven-sector estimates are course calculations from the detailed SAM. [Dataset](https://doi.org/10.7910/DVN/9EHOYK) · [Data paper](https://hdl.handle.net/10568/176250)
 
