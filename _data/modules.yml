@@ -165,7 +165,7 @@
       url: reader.html
     - title: "Worked examples reader (PDF)"
       url: reader.pdf
-    - title: "Vietnam industry totals and technical coefficients exercise (Excel)"
+    - title: "Steel and Vietnam input-output exercises (Excel)"
       url: data/vietnam-io-exercise.xlsx
     - title: "Vietnam IO exercise (R)"
       url: R/vietnam-io.R

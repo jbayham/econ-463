@@ -166,13 +166,13 @@ In this two-industry teaching example, purchases and sales are in millions of do
 | Value added | 70 | 40 | | |
 | Total input | **100** | 50 | | |
 
-Read down the steel column. The **technical coefficient** is $a_{ES}=(20+10)/100=0.30$ for engineering from all sources per dollar of steel output. Mills buy $20/30$ of their engineering locally. Their **regional coefficient** is $r_{ES}=0.30 \times (20/30)=20/100=0.20$ (Schaffer, p. 57, eq. 5-4, in the deck’s notation).
+Read down the steel column. With engineering from all sources, the **technical coefficient** is $(20+10)/100=0.30$ dollars per dollar of steel output. Mills buy $20/30$ of their engineering locally, so the **regional coefficient** is $0.30\times (20/30)=0.20$ (Schaffer, p. 57, eq. 5-4).
 
 Applying these averages to a new order assumes fixed input proportions, constant returns, stable sourcing and capacity to fill the order at benchmark prices. The open model takes final demand as given.
 
 ### Read a row, then a column
 
-Return to **Hewings’s five-industry table** on p. 2. Divide each column of local transactions by the buyer’s gross output to get the regional coefficients below.
+The input coefficient matrix is $A$. In **Hewings’s table** on p. 2, $a_{ij}$ is buyer $j$’s purchases from local industry $i$ divided by $j$’s output.
 
 | Supplier / Buyer | Mining | **Steel** | Electrical eng. | Business services | Transport |
 |:---|---:|---:|---:|---:|---:|
@@ -184,18 +184,18 @@ Return to **Hewings’s five-industry table** on p. 2. Divide each column of loc
 
 The steel row gives the steel required by each buyer. Its sales balance is
 $$x_S=0.01x_M+0.08x_S+0.07x_E+0.29x_B+0x_T+f_S.$$
-At benchmark outputs of 100 and final steel sales $f_S=55$, the right side is 100. Stacking all five equations gives $x=Rx+f$.
+At benchmark outputs of 100 and final steel sales $f_S=55$, the right side is 100. Stacking all five equations gives $x=Ax+f$.
 
 Read down the **steel column** for a new \$1 final order. That dollar of steel is the direct output effect. The mill orders $0+8+20+2+25=55$ cents from local suppliers in the first round. In round two, engineering buys $0.20(0.09)=0.018$ dollars of mining inputs and business services buys another $0.02(0.03)=0.0006$ dollars of mining inputs.
 
 ### Sum all the rounds
 
 Subtract intermediate sales from both sides of the change equation and factor:
-$$\Delta x=R\Delta x+\Delta f \quad\Rightarrow\quad
-(I-R)\Delta x=\Delta f \quad\Rightarrow\quad \Delta x=(I-R)^{-1}\Delta f.$$
-The identity $I$ counts the original final order. $R$ gives first-round input orders and $R^2$ second-round orders. In the example, successive rounds diminish. Their sum $I+R+R^2+\cdots$ is the Leontief inverse. This is the industry-by-industry counterpart of the scalar income multiplier.
+$$\Delta x=A\Delta x+\Delta f \quad\Rightarrow\quad
+(I-A)\Delta x=\Delta f \quad\Rightarrow\quad \Delta x=(I-A)^{-1}\Delta f.$$
+The identity $I$ counts the original order, $A$ the first supplier round and $A^2$ the second. The rounds diminish. Their sum $I+A+A^2+\cdots$ is the Leontief inverse, the industry-by-industry counterpart of the income multiplier.
 
-A \$1 final steel order gives $\Delta f=[0,1,0,0,0]^\top$. Multiplying $(I-R)^{-1}$ by this vector selects its second column. In industry order, the output changes are $[0.05,1.17,0.36,0.19,0.41]^\top$ dollars, rounded as in Hewings. Steel’s **output multiplier** is their sum, $0.05+1.17+0.36+0.19+0.41=2.18$. This includes the \$1 final order and about \$1.18 in supplier output, of which \$0.17 is steel.
+A \$1 final steel order gives $\Delta f=[0,1,0,0,0]^\top$. Multiplying $(I-A)^{-1}$ by this vector selects its second column. In industry order, the output changes are $[0.05,1.17,0.36,0.19,0.41]^\top$ dollars, rounded as in Hewings. Steel’s **output multiplier** is their sum, $0.05+1.17+0.36+0.19+0.41=2.18$. This includes the \$1 final order and about \$1.18 in supplier output, of which \$0.17 is steel.
 
 **Reading.** Hewings, figs. 3.3–3.5, pp. 21–24. Schaffer derives the inverse on pp. 57–58 and traces supplier rounds in table 6.2, p. 65.
 
@@ -205,26 +205,31 @@ A \$1 final steel order gives $\Delta f=[0,1,0,0,0]^\top$. Multiplying $(I-R)^{-
 
 ## 5. Income, employment and household spending
 
-The 2.18 dollars in output per dollar of final steel demand include intermediate sales. To compute income, weight each industry’s output response by the share paid as income. For this exercise Hewings treats all industry value added as wages. In mining, steel, engineering, business services and transportation the shares are $(0.20,0.40,0.10,0.17,0.40)$. Multiplying these by the five output changes on p. 4 and adding gives about **\$0.71 of wage income** per dollar of final steel sales; \$0.40 is earned directly in steel. Calculations from different rounded figures can differ by a cent.
+Use the **Steel exercise** tab in the [Module 6 workbook](data/vietnam-io-exercise.xlsx) for slides 45–51. An outside buyer orders \$1 million of steel. The **Steel accounts** tab starts from Hewings’s original transactions and keeps full precision in both inverses.
 
-For employment, first express the final order in millions of dollars. Figure 4.2 uses 200, 500, 300, 500 and 400 jobs per million dollars of industry output, respectively. Scaling final steel demand up by \$1 million gives 500 direct steel jobs under these rates. The five **total** output responses imply approximately $0.05(200)+1.17(500)+0.36(300)+0.19(500)+0.41(400)=962$ jobs including suppliers. Staffing decisions, commuting and spare capacity determine what that workload means for resident employment.
+**Labor income (slide 45).** Each industry pays a fixed share of its output to workers. Hewings treats all value added as wages. Steel’s wage share is $40/100=0.40$. Mills produce \$1.173586 million of steel, including sales to suppliers, so steelworkers earn about \$0.4694 million. Apply each industry’s wage share to its own output change. Workers across all five industries earn \$0.7104 million. Save this total for the household calculation.
 
-### Make household purchases respond to earnings
+**Employment (slide 46).** Electrical engineering produces \$0.358181 million of additional output. At the assumed rate of 300 jobs per \$1 million of engineering output, this supports about 107.45 jobs. Use each industry’s own rate, then add the results. The order supports about 961 jobs, including 500 direct steel jobs. To work backward, 120 engineering jobs divided by 300 jobs per \$1 million gives \$0.4 million of engineering output.
 
-To **close the model with respect to households**, Hewings adds a wage row and a spending column to the five-industry matrix (fig. 3.7). Read down the steel column to the household row. Steel mills pay \$0.40 in wages per dollar of output. Now read down the household column to the steel row. Hewings prints a spending coefficient of 0.15 (the original account gives $25/160=0.15625$). Using the printed coefficients, households spend $0.40 \times 0.15=\$0.06$ of those wages on local steel. This is one round through one industry. Households also buy from the other local industries, while 77 of their 160 million dollars in spending goes to imports. Keep the original \$1 steel order in external final demand and remove the household purchases that earnings now explain.
+### From wages to household purchases (slide 49)
 
-### Compare like with like
+Households receive \$160 million in the benchmark accounts and buy \$25 million of steel from local mills. For each extra dollar of income, assume they buy $25/160$ dollars of local steel. Applying this share to \$0.7104 million of new wages gives \$0.1110 million of **first-round steel purchases**. Across all five local industries, purchases total $0.7104\times(81/160)\approx 0.3596$ million. Households also pay \$2 million directly to labor and spend \$77 million on imports in the benchmark.
 
-| Response to \$1 of final steel demand | Dollars per dollar of final sales |
+### From household purchases to induced output (slide 50)
+
+Firms buy inputs and pay wages to fill the new household orders. Those wages finance more spending. The household column of the **closed Leontief inverse** gives industry output per dollar of new household income across all rounds. The five industry entries sum to 1.93978. Multiplying by the open model’s wage income gives $1.93978\times 0.710398\approx 1.3780$ million dollars of induced output.
+
+| Industry output from the \$1 million final order | \$ million |
 |:---|---:|
-| Direct industry output | 1.00 |
-| Indirect supplier output in the open model | 1.18 |
-| Additional industry sales due to household feedback | 1.35 |
-| **Household-closed industry output** | **3.53** |
+| Direct steel output | 1.0000 |
+| Indirect supplier output with household purchases fixed | 1.1759 |
+| **Open industry output** | **2.1759** |
+| Induced output from household spending | 1.3780 |
+| **Household-closed industry output** | **3.5540** |
 
-Add the five industry entries in the steel column of figure 3.8: $0.34+1.46+0.61+0.47+0.65=3.53$. Subtract 2.18 of open output to isolate the induced 1.35. The sixth entry, 1.07, is household **income**, so keep it separate. These output figures use the book’s published rounded columns.
+Using unrounded values, closed industry output less open industry output gives the same induced effect. Summing the displayed entries in Hewings’s figures 3.5 and 3.8 gives a difference of 1.35. The workbook uses the original transactions so both calculations reproduce 1.3780.
 
-Hewings divides the income gain by direct steel wages, giving 1.78 (Type I) and 2.68 (Type II). Schaffer also reports household income per dollar of **final demand**. For a \$1 final steel order, multiply each ratio by the \$0.40 of direct wages. This gives about \$0.71 with household spending fixed and \$1.07 when spending responds to earnings.
+**Income multipliers (slide 51).** The closed model’s household row gives \$1.0726 million of income. Divide open and closed income by the \$0.4 million in direct steel wages to obtain Hewings’s Type I (1.78) and Type II (2.68) multipliers. Using the final steel order as the denominator gives \$0.71 and \$1.07 of income per dollar of final demand.
 
 **Reading.** Hewings, figs. 3.6–3.9, pp. 25–26, and fig. 4.2, p. 29. Schaffer compares household closures in table 5.6, p. 60, calculates jobs and income on pp. 68–69, and discusses the choice of denominator on pp. 71–72.
 
@@ -244,15 +249,15 @@ The Excel exercise uses seven industry totals from Vietnam’s 2023 social accou
 | trade_transport | Trade, transport and storage |
 | services | All remaining services |
 
-The food, beverage and tobacco industry buys 924.168 trillion VND of agricultural inputs from all origins and produces 1,495.801 trillion VND of gross output. **Divide the industry totals** to get $924.168/1{,}495.801=0.6178$ VND of agricultural purchases per VND of food-sector output. Larger producers carry more weight in this average. Applying it to a beverage-only order assumes beverage producers use the group’s average input mix. Schaffer illustrates the effect of sector grouping on p. 50.
+In Excel, build $A$ from purchases at **purchasers’ prices**, including imports. The food industry buys 924.168 trillion VND of agricultural inputs from all origins and produces 1,495.801 trillion VND of output. The technical coefficient is $924.168/1{,}495.801=0.6178$ VND of agricultural purchases per VND of food output. Larger producers carry more weight in this average. Applying it to a beverage-only order assumes beverage producers use the group’s average input mix. Schaffer illustrates the effect of sector grouping on p. 50.
 
-### Estimate the domestic producer flows
+### Estimate purchases from Vietnamese producers
 
 The SAM records intermediate purchases at purchaser values. For each detailed commodity apply its national supply shares to each buying industry’s purchases. Trace payments to Vietnamese activities, imports, product taxes and distribution margins. Allocate the margin account to the domestic trade and transport activities supplying its services. Group the resulting producer flows by seller and buyer. This assumes buyers of the same commodity face its **average** domestic sourcing and valuation mix. It yields 796.898 trillion VND of Vietnamese agricultural output used by food producers, or 0.5328 per VND of output. The gap from 0.6178 reflects imports and valuation. The national accounts do not identify how much a given province buys from nearby farms.
 
 The sector accounts give annual gross output, factor value added per unit of output, labor income reaching resident households per unit of output, and each sector’s domestic products purchased per VND of pooled household receipts. The last measure includes direct purchases from producing activities as well as goods acquired through markets. Using these average spending shares for additional income is a behavioral assumption. The exercise endogenizes earnings from labor. It holds transfers and capital income fixed.
 
-**Files for class.** Use the [Excel workbook](data/vietnam-io-exercise.xlsx) to calculate technical coefficients from the industry totals. For R, save both CSVs in a folder named **data** and set the working directory to its parent. [Input flows](data/vietnam-2023-inputs.csv) · [Sector accounts](data/vietnam-2023-accounts.csv) · [Base R exercise](R/vietnam-io.R)
+**Files for class.** In the [Excel workbook](data/vietnam-io-exercise.xlsx), calculate technical coefficients from the industry totals. Then apply the method on p. 5 to construction. Use the SAM’s payments to labor for income and the assumed jobs per billion VND for employment. For R, save both CSVs in a folder named **data** and set the working directory to its parent. [Input flows](data/vietnam-2023-inputs.csv) · [Sector accounts](data/vietnam-2023-accounts.csv) · [Base R exercise](R/vietnam-io.R)
 
 **Data.** International Food Policy Research Institute (2025), *2023 Social Accounting Matrix for Vietnam*, version 1, and *2023 Social Accounting Matrix for Vietnam: A Nexus Project SAM*, tables 1, 2 and 8. All seven-sector estimates are course calculations from the detailed SAM. [Dataset](https://doi.org/10.7910/DVN/9EHOYK) · [Data paper](https://hdl.handle.net/10568/176250)
 
@@ -260,14 +265,17 @@ The sector accounts give annual gross output, factor value added per unit of out
 
 ## 7. Run the national model and interpret the result
 
-The R script selects the **domestic_producer** block as $Z$, orders the rows and columns to match the sector output vector $x$, and divides each buyer column by its output. Set the final-demand change to 1 in food and zero elsewhere, in trillion VND at 2023 prices. These are sales of Vietnamese output to an outside customer.
+The R script selects the **domestic_producer** block as $Z$, orders the rows and columns to match the sector output vector $x$, and divides each buyer column by its output to obtain $A$. Set the final-demand change to 1 in food and zero elsewhere, in trillion VND at 2023 prices. These are sales of Vietnamese output to an outside customer.
 
 ~~~r
-R <- sweep(Z, 2, x, "/")
+A <- Z
+for (buyer in colnames(Z)) {
+  A[, buyer] <- Z[, buyer] / x[buyer]
+}
 shock <- setNames(numeric(7), names(x))
 shock["food"] <- 1
-open <- solve(diag(7) - R, shock)
-stopifnot(max(abs(open - R %*% open - shock)) < 1e-10)
+open <- solve(diag(7) - A, shock)
+stopifnot(max(abs(open - A %*% open - shock)) < 1e-10)
 ~~~
 
 | Extra output, trillion VND | Open | Household-closed | Open, lower sourcing |
@@ -281,7 +289,7 @@ stopifnot(max(abs(open - R %*% open - shock)) < 1e-10)
 | Other services | 0.0534 | 0.2804 | 0.0482 |
 | **All industries** | **2.3267** | **3.0426** | **2.1174** |
 
-The household closure adds a spending column and an earnings row as on p. 5. Closed less open industry output gives 0.7158 trillion VND of induced sales, using unrounded values. The first column changes final demand, $\Delta f$, holding $R$ fixed. The last column keeps that order and changes one entry of $R$. Imports replace one fifth of domestic agricultural inputs for the extra order, reducing the coefficient from 0.5328 to about 0.4262. Schaffer distinguishes these two experiments on pp. 60–61.
+The household closure adds a spending column and an earnings row as on p. 5. Closed less open industry output gives 0.7158 trillion VND of induced sales, using unrounded values. The first column changes final demand, $\Delta f$, holding $A$ fixed. The last column keeps that order and changes one entry of $A$. Imports replace one fifth of domestic agricultural inputs for the extra order, reducing the coefficient from 0.5328 to about 0.4262. Schaffer distinguishes these two experiments on pp. 60–61.
 
 **Why the spending mix matters.** In Hewings’s §4.1, shifting \$10 million from defense to nondefense programs reduces regional gross output by \$21.70 million through the spending cut and adds \$16.53 million through the new purchases. The net change is −\$5.17 million. The budget is fixed, but its industry mix changes. Module 7 revisits the assumption that firms can meet all orders at fixed prices. With scarce labor, a steel mill may bid workers away from another employer. Wages, prices and households’ purchasing power can all change.
 

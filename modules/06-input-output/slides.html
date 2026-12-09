@@ -1267,6 +1267,7 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 .reveal .steel-sales tbody tr:nth-child(2) > * { background:#dceced; font-weight:700; }
 .reveal .steel-sales tbody tr:nth-child(2) > :nth-child(3) { background:#c3d3ca; }
 .reveal .input-sources td:has(strong),
+.reveal .steel-buyer tr > :nth-child(3),
 .reveal .steel-orders tr > :nth-child(3) { background:#dceced; color:#123d51; font-weight:700; }
 .reveal :is(.steel-orders, .input-sources, .household-coefficients) table { width:100%; font-size:27px; font-variant-numeric:tabular-nums; }
 .reveal :is(.steel-orders, .input-sources, .household-coefficients) :is(th, td) { padding:5px 10px; line-height:1.15; }
@@ -1434,9 +1435,9 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 <li><strong>Regional transactions.</strong> Firms, households and the income and employment multipliers.</li>
 <li><strong>Reading an input-output table.</strong> The steel industry’s purchases and sales.</li>
 <li><strong>Matrix algebra tutorial.</strong> Matrix multiplication, the identity matrix and inversion.</li>
-<li><strong>The input-output model.</strong> Regional and technical coefficients, assumptions and the Leontief inverse.</li>
+<li><strong>The input-output model.</strong> Input coefficients, local sourcing, assumptions and the Leontief inverse.</li>
 <li><strong>Income, jobs and household spending.</strong> Direct, indirect and induced effects.</li>
-<li><strong>Applications.</strong> A shift in government purchases, a Vietnamese food order in R, and coefficients from Vietnam’s accounts in Excel.</li>
+<li><strong>Applications.</strong> A Vietnamese food order in R and coefficients from Vietnam’s accounts in Excel.</li>
 <li><strong>From IO to CGE.</strong> How scarce labor and changing wages affect production.</li>
 </ol>
 <div class="source">
@@ -1899,7 +1900,7 @@ I\begin{bmatrix}3\\4\end{bmatrix}
 =\begin{bmatrix}1&amp;2\\0&amp;1\end{bmatrix}\begin{bmatrix}3\\4\end{bmatrix}
 =\begin{bmatrix}11\\4\end{bmatrix}\]</span></p>
 <div class="fragment">
-<p>The <strong>inverse</strong>, written <span class="math inline">\(A^{-1}\)</span>, undoes that operation. It subtracts twice the second entry from the first, so <span class="math inline">\(11-2(4)=3\)</span>.</p>
+<p>The <strong>inverse</strong>, written <span class="math inline">\(A^{-1}\)</span>, undoes that operation.</p>
 <p><span class="math display">\[A^{-1}\begin{bmatrix}11\\4\end{bmatrix}
 =\begin{bmatrix}1&amp;-2\\0&amp;1\end{bmatrix}\begin{bmatrix}11\\4\end{bmatrix}
 =\begin{bmatrix}3\\4\end{bmatrix}\]</span></p>
@@ -1926,7 +1927,7 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </section>
 <section id="regional-and-technical-input-coefficients" class="slide level2 scrollable">
 <h2>Regional and technical input coefficients</h2>
-<p>Steel mills buy local and imported engineering services.</p>
+<p>Each entry <span class="math inline">\(a_{ij}\)</span> in the input coefficient matrix <span class="math inline">\(A\)</span> gives purchases of input <span class="math inline">\(i\)</span> per dollar of buyer <span class="math inline">\(j\)</span>’s output. Read down the steel column.</p>
 <div class="input-sources">
 <table>
 <colgroup>
@@ -1992,8 +1993,8 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </table>
 </div>
 <div class="coefficient-reading">
-<p><strong>Regional coefficient.</strong> <span class="math inline">\(r_{ES}=20/100=0.20\)</span> dollars of local engineering per dollar of steel output.<br>
-<strong>Technical coefficient.</strong> <span class="math inline">\(a_{ES}=(20+10)/100=0.30\)</span> dollars of engineering from both sources per dollar of steel output.</p>
+<p><strong>All suppliers (technical coefficient).</strong> <span class="math inline">\((20+10)/100=0.30\)</span> dollars of engineering per dollar of steel output.<br>
+<strong>Local suppliers (regional coefficient).</strong> <span class="math inline">\(20/100=0.20\)</span> dollars of local engineering per dollar of steel output.</p>
 <p>Mills buy <span class="math inline">\(20/30\)</span> of their engineering locally. That local share gives <span class="math inline">\(0.30 \times (20/30)=0.20\)</span> dollars of local engineering per dollar of steel.</p>
 </div>
 <div class="source">
@@ -2003,31 +2004,174 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </section>
 <section id="assumptions" class="slide level2">
 <h2>Assumptions</h2>
-<p>To use this accounting approach to make predictions, we make three assumptions.</p>
 <ul>
 <li><strong>Fixed input proportions and constant returns.</strong> Each unit uses the benchmark recipe. Doubling production doubles each input.</li>
 <li><strong>Stable sourcing.</strong> The same share of each input comes from producers inside the region.</li>
 <li><strong>Available capacity at benchmark prices.</strong> Suppliers can fill all orders. Other final purchases stay fixed in the open model.</li>
 </ul>
-<p>If the mill must bid workers away from other firms, the fixed-price calculation leaves out their lost production.</p>
+<p>If the mill must bid workers away from other firms, the fixed-price calculation leaves out their <strong>lost production</strong>.</p>
 <div class="source">
 <p>Hewings, §3.3, pp. 21–23, and §4.1, pp. 28–30</p>
 </div>
 
 </section>
-<section id="turn-sales-into-an-equation" class="slide level2">
-<h2>Turn sales into an equation</h2>
-<p>Every dollar of steel output goes either to another industry or to a final buyer.</p>
-<p><strong>In Hewings’s five-industry table</strong>, steel sells <span class="math inline">\(1+8+7+29+0=45\)</span> million dollars to the five industries and 55 to final demand. Total steel output is 100.</p>
-<p><strong>After an order changes:</strong> a buyer producing <span class="math inline">\(x_j\)</span> needs <span class="math inline">\(r_{Sj}x_j\)</span> of local steel. Add across buyers, then add final demand for steel <span class="math inline">\(f_S\)</span>: <span class="math display">\[x_S=\sum_j r_{Sj}x_j+f_S.\]</span></p>
-<p>Writing one such balance for each industry gives <span class="math inline">\(\boldsymbol{x}=R\boldsymbol{x}+\boldsymbol{f}\)</span>.</p>
+<section id="technical-coefficients" class="slide level2">
+<h2>Technical coefficients</h2>
+<p>Here <span class="math inline">\(a_{Sj}\)</span> tells us how much local steel industry <span class="math inline">\(j\)</span> buys per dollar of its output.</p>
+<p>If <span class="math inline">\(j\)</span> produces <span class="math inline">\(x_j\)</span>, it buys <span class="math inline">\(a_{Sj}x_j\)</span> of local steel.</p>
+<p>Add those purchases across industries, then add final buyers’ purchases of local steel, <span class="math inline">\(f_S\)</span>.</p>
+<p><span class="math display">\[ x_S=\sum_j a_{Sj}x_j+f_S \qquad \boldsymbol{x}=A\boldsymbol{x}+\boldsymbol{f} \]</span></p>
 <div class="source">
 <p>Hewings, pp. 21–22, eqs. 3.10–3.16. Schaffer, pp. 55–58, moves from accounting identities to the model.</p>
 </div>
 
 </section>
+<section id="the-regional-input-output-table" class="slide level2">
+<h2>The regional input-output table</h2>
+<div class="io-accounts steel-buyer">
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Seller ↓ / Buyer →</th>
+<th style="text-align: right;">Mining</th>
+<th style="text-align: right;">Iron and steel</th>
+<th style="text-align: right;">Electrical engineering</th>
+<th style="text-align: right;">Business services</th>
+<th style="text-align: right;">Transportation</th>
+<th style="text-align: right;">Intermediate sales</th>
+<th style="text-align: right;">Final sales</th>
+<th style="text-align: right;">Gross output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mining</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Iron and steel</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electrical engineering</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Business services</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Transportation</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Intermediate purchases</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">298</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Value added</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Imported inputs</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total input</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Read down the <strong>Iron and steel</strong> column. How much local engineering did mills buy per dollar of steel output?</p>
+<div class="source">
+<p>Millions of dollars at producer prices. Hewings, fig. 3.2, p. 20, with final sales and imports grouped.</p>
+</div>
+
+</section>
+<section id="what-happens-when-final-demand-expands" class="slide level2">
+<h2>What happens when final demand expands?</h2>
+<ul>
+<li><strong>Direct effect.</strong> The mill produces more steel to fill the order.</li>
+<li><strong>Indirect effect.</strong> The increased steel production leads to higher demand for inputs from other industries.</li>
+</ul>
+</section>
 <section id="follow-one-extra-dollar-of-final-demand-for-steel" class="slide level2">
-<h2>Follow one extra dollar of final demand for steel</h2>
+<h2>Follow one extra dollar of <strong>final demand</strong> for steel</h2>
 <p>Read down the <strong>iron and steel column</strong>. Each entry gives the dollars of local input needed per dollar of the buyer’s output.</p>
 <div class="steel-orders">
 <table style="width:100%;">
@@ -2101,26 +2245,33 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </section>
 <section id="a-zero-does-not-mean-no-linkage" class="slide level2">
 <h2>A zero does not mean no linkage</h2>
-<p>Hewings’s numerical table records no <strong>regional mining</strong> input bought directly by steel. Follow the mill’s engineering order one step further.</p>
+<p>The IO table records no <strong>regional mining</strong> input bought directly by steel.</p>
+<p>Follow the mill’s engineering order one step further.</p>
 <div class="flow">
 <strong>Steel</strong><span>orders from →</span><strong>Electrical engineering</strong><span>orders from →</span><strong>Mining</strong>
 </div>
 <p>Engineering receives 20 cents. It buys 9 cents of regional mining output per dollar of its own output. This path therefore reaches mining in the second round: <span class="math inline">\(0.20(0.09)=\$0.018\)</span> per dollar of final steel demand.</p>
 <div class="fragment">
-<p><span class="math inline">\(R\Delta f\)</span> gives the first round of supplier orders. <span class="math inline">\(R^2\Delta f\)</span> gives the second, including this path and any others.</p>
+<p><span class="math inline">\(A\Delta f\)</span> gives the first round of supplier orders. <span class="math inline">\(A^2\Delta f\)</span> gives the second, including this path and any others.</p>
 </div>
 <div class="source">
 <p>Hewings, figs. 3.3–3.4, pp. 22–23</p>
 </div>
 
 </section>
-<section id="the-leontief-inverse-adds-all-the-supplier-rounds" class="slide level2">
-<h2>The Leontief inverse adds all the supplier rounds</h2>
-<p>With fixed coefficients, <span class="math inline">\(\Delta x=R\Delta x+\Delta f\)</span>. Subtract <span class="math inline">\(R\Delta x\)</span> and use the identity matrix to collect the output terms.</p>
-<p><span class="math display">\[(I-R)\Delta x=\Delta f \qquad\Longrightarrow\qquad \Delta x=(I-R)^{-1}\Delta f.\]</span></p>
-<p>In Hewings’s example successive rounds shrink. The inverse sums the initial order, the first round of inputs, the suppliers’ inputs, and so on.</p>
+<section id="do-prices-change" class="slide level2">
+<h2>Do prices change?</h2>
+<p>The IO model assumes <strong>fixed prices</strong>. The mill and its suppliers can fill all orders at the benchmark prices.</p>
+<p>This implicitly assumes that the region has <strong>available capacity</strong>. If the mill must bid workers away from other firms, the fixed-price calculation leaves out their <strong>lost production</strong>. It also leaves out any price increase that might occur if the mill and its suppliers must pay more to attract scarce labor.</p>
+</section>
+<section id="the-leontief-inverse" class="slide level2">
+<h2>The Leontief inverse</h2>
+<p>With fixed coefficients, the change in total output is: <span class="math inline">\(\Delta x=A\Delta x+\Delta f\)</span>.</p>
+<p>Subtract <span class="math inline">\(A\Delta x\)</span> and use the identity matrix to collect the output terms.</p>
+<p><span class="math display">\[(I-A)\Delta x=\Delta f \qquad\Longrightarrow\qquad \Delta x=(I-A)^{-1}\Delta f.\]</span></p>
+<p>The inverse sums the initial order, the first round of inputs, the suppliers’ inputs, and so on.</p>
 <div class="fragment">
-<p>Recall the income multiplier <span class="math inline">\(1+c+c^2+\cdots\)</span>. Here <span class="math inline">\((I-R)^{-1}=I+R+R^2+\cdots\)</span>. Each column adds up the rounds for a $1 final order in that industry.</p>
+<p>Recall the income multiplier <span class="math inline">\(1+c+c^2+\cdots\)</span>. Here <span class="math inline">\((I-A)^{-1}=I+A+A^2+\cdots\)</span>. Each column adds up the rounds for a $1 final order in that industry.</p>
 </div>
 <div class="source">
 <p>Hewings, pp. 22–24, eqs. 3.17–3.18. Schaffer, pp. 64–65, table 6.2, traces the rounds in manufacturing.</p>
@@ -2129,7 +2280,7 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </section>
 <section id="read-the-steel-column-of-the-inverse" class="slide level2">
 <h2>Read the steel column of the inverse</h2>
-<p>A $1 increase in final demand for steel gives <span class="math inline">\(\Delta f=[0,1,0,0,0]^\top\)</span>. In <span class="math inline">\(\Delta x=(I-R)^{-1}\Delta f\)</span>, the 1 selects the <strong>steel column</strong> of the inverse below.</p>
+<p>A $1 increase in final demand for steel gives <span class="math inline">\(\Delta f=[0,1,0,0,0]^\top\)</span>. In <span class="math inline">\(\Delta x=(I-A)^{-1}\Delta f\)</span>, the 1 selects the <strong>steel column</strong> of the inverse below.</p>
 <div class="steel-orders">
 <table style="width:100%;">
 <colgroup>
@@ -2142,7 +2293,7 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;"><span class="math inline">\((I-R)^{-1}\)</span></th>
+<th style="text-align: left;"><span class="math inline">\((I-A)^{-1}\)</span></th>
 <th style="text-align: right;">Mining</th>
 <th style="text-align: right;">Iron and steel</th>
 <th style="text-align: right;">Electrical engineering</th>
@@ -2203,18 +2354,42 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </div>
 
 </section>
-<section id="convert-the-output-response-into-income-or-jobs" class="slide level2">
-<h2>Convert the output response into income or jobs</h2>
-<p>Module 3 distinguished workplace jobs, resident income and gross output. Start with the same steel order and choose the measure that answers the question.</p>
-<p><strong>Labor income.</strong> For this calculation Hewings treats value added as wages. Steel pays $0.40 per dollar of its output. Mining pays $0.20 and transportation pays $0.40. Apply each rate to its own industry’s output change, then add.</p>
-<p><strong>Employment.</strong> A $1 million final steel order generates $0.36 million of electrical engineering output. At 300 jobs per million dollars, engineering accounts for <span class="math inline">\(0.36 \times 300=108\)</span> jobs. Applying each industry’s own rate gives about 962 jobs in all, including 500 at the mills filling the original order.</p>
+<section id="labor-income-from-a-steel-order" class="slide level2 scrollable">
+<h2>Labor income from a steel order</h2>
+<p>An outside buyer orders <strong>$1 million of steel</strong>. The mills and their suppliers increase production.</p>
+<p>The steel column of the Leontief inverse gives the output change in each industry.</p>
+<p>Hewings assumes that firms pay all value added as wages and that wage shares stay fixed.</p>
+<p>Mills pay $40 million in wages per $100 million of steel output. Other industries have their own wage shares.</p>
+<p><span class="math display">\[\text{Wage gain}=\text{wage share}\times\text{output gain}\]</span></p>
+<p>Open the <a href="data/vietnam-io-exercise.xlsx">Module 6 workbook</a> and select <strong>Steel exercise</strong>. In <strong>D9:E14</strong>, find each industry’s wage share from <strong>Steel accounts</strong>, apply it to its output change, and add the wages. Keep the total in <strong>E14</strong> for the household calculation.</p>
 <div class="source">
-<p>Steel example from Hewings, pp. 24–27 and fig. 4.2, p. 29. For the weighting method, see Schaffer, pp. 68–69.</p>
+<p>Hewings, fig. 3.2, p. 20, and §3.4, pp. 24–25. Schaffer, pp. 68–69.</p>
 </div>
 
 </section>
-<section id="households-already-appear-in-the-open-accounts" class="slide level2">
-<h2>Households already appear in the open accounts</h2>
+<section id="employment-from-the-same-steel-order" class="slide level2">
+<h2>Employment from the same steel order</h2>
+<p>Use the <strong>same industry output changes</strong>, measured in millions of dollars. Assume each industry uses a fixed number of jobs per $1 million of its own output. For electrical engineering, Hewings uses <strong>300 jobs per $1 million of engineering output</strong>.</p>
+<p><span class="math display">\[\text{Jobs supported}=\text{jobs per \$1 million}\times\text{output gain in \$ millions}\]</span></p>
+<p>Apply each industry’s rate before adding jobs. To work backward from a job count, divide by the rate for that industry.</p>
+<p>On <strong>Steel exercise</strong>, complete <strong>G9:G14</strong>. Then use <strong>G16</strong> to find the engineering output that would support 120 jobs.</p>
+<div class="source">
+<p>Output from Hewings, fig. 3.5, p. 24. Employment coefficients from fig. 4.2, p. 29.</p>
+</div>
+
+</section>
+<section id="open-and-closed-models" class="slide level2">
+<h2>Open and closed models</h2>
+<p>Firms use fixed input proportions and can fill new orders at existing prices.</p>
+<p><strong>Open model.</strong> Household purchases stay fixed in final demand even as workers earn more. This isolates the mill’s <strong>direct</strong> production and the <strong>indirect</strong> production of its suppliers.</p>
+<p><strong>Closed model.</strong> Firms pay a fixed share of their sales as wages. Households spend a fixed share of each additional dollar of income on each local product. Those purchases generate more orders and wages. The extra production from this spending is the <strong>induced effect</strong>.</p>
+<div class="source">
+<p>Hewings, §3.4, pp. 24–27 · Schaffer, table 5.6, p. 60</p>
+</div>
+
+</section>
+<section id="households" class="slide level2">
+<h2>Households</h2>
 <p>Figure 3.2 records <strong>$25 million of household purchases of steel-sector output</strong>. The open model includes these purchases in final demand and holds them fixed when an outside steel order changes.</p>
 <p>But a larger steel order pays wages at the mill and at its suppliers. In Module 2, residents spent part of each additional dollar locally. Which industries would receive that spending?</p>
 <div class="fragment">
@@ -2227,7 +2402,7 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </section>
 <section id="close-the-incomespending-loop" class="slide level2 scrollable">
 <h2>Close the income–spending loop</h2>
-<p>Hewings moves household purchases out of final demand and into the matrix. Read wages across the <strong>household row</strong> and local spending down the <strong>household column</strong>.</p>
+<p>The household <strong>row</strong> gives wages per dollar of industry output. The household <strong>column</strong> shows how households spend each dollar of income.</p>
 <div class="household-coefficients">
 <table style="width:100%;">
 <colgroup>
@@ -2258,7 +2433,7 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 <td style="text-align: right;">0.09</td>
 <td style="text-align: right;">0.03</td>
 <td style="text-align: right;">0.00</td>
-<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">30/160</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Iron and steel</td>
@@ -2267,7 +2442,7 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 <td style="text-align: right;">0.07</td>
 <td style="text-align: right;">0.29</td>
 <td style="text-align: right;">0.00</td>
-<td style="text-align: right;"><strong>0.15</strong></td>
+<td style="text-align: right;"><strong>25/160</strong></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Electrical engineering</td>
@@ -2276,7 +2451,7 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 <td style="text-align: right;">0.00</td>
 <td style="text-align: right;">0.50</td>
 <td style="text-align: right;">0.07</td>
-<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">5/160</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Business services</td>
@@ -2285,7 +2460,7 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 <td style="text-align: right;">0.38</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: right;">0.03</td>
-<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">12/160</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Transport</td>
@@ -2294,7 +2469,7 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 <td style="text-align: right;">0.26</td>
 <td style="text-align: right;">0.01</td>
 <td style="text-align: right;">0.04</td>
-<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">9/160</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Households</td>
@@ -2303,119 +2478,56 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 <td style="text-align: right;">0.10</td>
 <td style="text-align: right;">0.17</td>
 <td style="text-align: right;">0.40</td>
-<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">2/160</td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="fragment">
-<p>A $1 steel order pays $0.40 in wages. Households spend $0.15 of each dollar on local steel, so <span class="math inline">\(0.40 \times 0.15=\$0.06\)</span> returns to steel mills in this round.</p>
-</div>
+<p>On <strong>Steel exercise</strong>, use <strong>D21:E26</strong> to apply each spending share to the wages in <strong>E14</strong>. For steel, households buy $25 million locally out of $160 million of income. How much of the new income goes to local producers in this first round?</p>
 <div class="source">
-<p>Coefficients from Hewings, fig. 3.7, p. 26. For household closure in Georgia, see Schaffer, table 5.1, p. 54.</p>
+<p>Hewings, figs. 3.2 and 3.7, pp. 20, 26. The household column uses the original transactions.</p>
 </div>
 
 </section>
 <section id="separate-induced-output-from-household-income" class="slide level2">
 <h2>Separate induced output from household income</h2>
-<p>Keep the same <strong>$1 of final steel demand</strong> and compare the industry columns before and after closing households.</p>
-<table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Additional gross output</th>
-<th style="text-align: right;">Dollars</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Direct, the final steel order</td>
-<td style="text-align: right;">1.00</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Indirect, supplier sales with household purchases fixed</td>
-<td style="text-align: right;">1.18</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Induced, extra industry sales when households respond</strong></td>
-<td style="text-align: right;"><strong>1.35</strong></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Industry output including all three effects</strong></td>
-<td style="text-align: right;"><strong>3.53</strong></td>
-</tr>
-</tbody>
-</table>
-<p>The household row separately reports about <strong>$1.07 of income</strong>. Output already includes the products from which firms pay wages.</p>
+<p>Households’ first purchases become orders for local firms. Filling those orders takes inputs and pays more wages. When households spend those wages, the process repeats.</p>
+<p>The <strong>household column of the closed Leontief inverse</strong> tells us how much each industry produces across all these rounds per dollar of new household income. Multiply that column by the wages from the open model.</p>
+<p><span class="math display">\[\text{Induced output}=\text{closed industry output}-\text{open industry output}\]</span></p>
+<p>On <strong>Steel exercise</strong>, use <strong>E14</strong> to calculate induced output in <strong>D31:D36</strong>. In <strong>F38</strong>, check your total by subtracting open output from closed output for the same steel order.</p>
 <div class="source">
-<p>Steel results from Hewings, figs. 3.5 and 3.8. Schaffer compares closures in table 5.6, p. 60, and separates industry output from income on p. 67.</p>
+<p>Hewings, figs. 3.5, 3.7–3.8, pp. 24–26. Schaffer, table 5.6, p. 60.</p>
 </div>
 
 </section>
 <section id="what-does-an-income-multiplier-divide-by" class="slide level2">
 <h2>What does an income multiplier divide by?</h2>
-<p>If steel final sales rise by $1, the mill directly generates <strong>$0.40 of wages</strong> under Hewings’s wage assumption.</p>
+<p>Hewings asks how much income workers and households gain per dollar of <strong>direct wages</strong> at the mills filling the original steel order. Use the same direct steel wages as the denominator in both cases.</p>
 <table>
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Hewings’s income multiplier</th>
-<th style="text-align: left;">Income included in the numerator</th>
-<th style="text-align: right;">Income per dollar of direct steel wages</th>
+<th style="text-align: left;">Income multiplier</th>
+<th style="text-align: left;">Income in the numerator</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Type I</td>
-<td style="text-align: left;">Mill and supplier earnings</td>
-<td style="text-align: right;">1.78</td>
+<td style="text-align: left;">Wages at the mills and their suppliers with household purchases fixed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Type II</td>
-<td style="text-align: left;">Mill, supplier and induced earnings</td>
-<td style="text-align: right;">2.68</td>
+<td style="text-align: left;">Total household income when spending responds to earnings</td>
 </tr>
 </tbody>
 </table>
-<div class="fragment">
-<p>Schaffer reports household income per dollar of <strong>final demand</strong>. In the same steel example, a $1 final order pays $0.40 in direct wages, so the income gain across all rounds is <span class="math inline">\(0.40 \times 2.68 \approx \$1.07\)</span>.</p>
-</div>
+<p>On <strong>Steel exercise</strong>, complete <strong>E42:E43</strong>. How would the interpretation change if you divided by the $1 million final steel order instead?</p>
 <div class="source">
-<p>Steel figures from Hewings, fig. 3.9, p. 26. Schaffer compares the two denominators on pp. 71–72.</p>
-</div>
-
-</section>
-<section id="a-fixed-budget-can-change-regional-production" class="slide level2">
-<h2>A fixed budget can change regional production</h2>
-<p>Hewings reallocates <strong>$10 million</strong> of federal spending from defense to nondefense programs. Total spending stays the same. The two programs buy different goods and services and generate different supplier orders.</p>
-<table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Change in regional industry output</th>
-<th style="text-align: right;">Millions of dollars</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Production lost with defense purchases</td>
-<td style="text-align: right;">−21.70</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Production supported by nondefense purchases</td>
-<td style="text-align: right;">+16.53</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Net change</strong></td>
-<td style="text-align: right;"><strong>−5.17</strong></td>
-</tr>
-</tbody>
-</table>
-<p>An aggregate spending multiplier would miss the change in the composition of demand. The reduction in gross sales alone cannot tell us how residents value the programs.</p>
-<div class="source">
-<p>Hewings, §4.1, figs. 4.1–4.3, pp. 28–30</p>
+<p>Hewings, fig. 3.9, p. 26. Schaffer compares the two denominators on pp. 71–72.</p>
 </div>
 
 </section>
@@ -2464,8 +2576,8 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Agriculture per VND of food-sector output</th>
-<th style="text-align: right;">VND/VND</th>
+<th style="text-align: left;">Agricultural purchases counted in the numerator</th>
+<th style="text-align: right;"><span class="math inline">\(a_{\text{ag, food}}\)</span> (VND per VND of food output)</th>
 </tr>
 </thead>
 <tbody>
@@ -2474,12 +2586,12 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 <td style="text-align: right;"><span class="math inline">\(924.2/1{,}495.8=0.618\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Estimated Vietnamese farm, forest and fishing output at producer values</td>
+<td style="text-align: left;">Estimated sales by Vietnamese producers</td>
 <td style="text-align: right;"><span class="math inline">\(796.9/1{,}495.8=0.533\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>The second row allocates each commodity purchase using its national supply mix and assigns distribution margins to service providers. A provincial model needs evidence on origins within Vietnam.</p>
+<p>The Excel table gives the first row directly. The second uses national supply shares and assigns distribution margins to service providers. A provincial model would need sourcing data within Vietnam.</p>
 <div class="source">
 <p><a href="https://doi.org/10.7910/DVN/9EHOYK">IFPRI Vietnam SAM</a> · <a href="https://hdl.handle.net/10568/176250">Data paper, tables 2 and 8</a></p>
 </div>
@@ -2487,13 +2599,16 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </section>
 <section id="solve-a-national-final-demand-change-in-r" class="slide level2">
 <h2>Solve a national final-demand change in R</h2>
-<p>An outside customer adds <strong>1 trillion VND</strong> of final orders for Vietnamese food-sector output at 2023 prices. Use the domestic producer flows <span class="math inline">\(Z\)</span>, with buyers in columns.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a>R <span class="ot">&lt;-</span> <span class="fu">sweep</span>(Z, <span class="dv">2</span>, x, <span class="st">&quot;/&quot;</span>)       <span class="co"># divide each buyer column by its output</span></span>
-<span id="cb1-2"><a href="#cb1-2"></a>shock <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">numeric</span>(<span class="dv">7</span>), <span class="fu">names</span>(x))</span>
-<span id="cb1-3"><a href="#cb1-3"></a>shock[<span class="st">&quot;food&quot;</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb1-4"><a href="#cb1-4"></a>open <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">diag</span>(<span class="dv">7</span>) <span class="sc">-</span> R, shock)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>An outside customer adds <strong>1 trillion VND</strong> of final orders for Vietnamese food-sector output at 2023 prices. Build <span class="math inline">\(A\)</span> from the supplied table of sales by Vietnamese producers, <span class="math inline">\(Z\)</span>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a>A <span class="ot">&lt;-</span> Z</span>
+<span id="cb1-2"><a href="#cb1-2"></a><span class="cf">for</span> (buyer <span class="cf">in</span> <span class="fu">colnames</span>(Z)) {</span>
+<span id="cb1-3"><a href="#cb1-3"></a>  A[, buyer] <span class="ot">&lt;-</span> Z[, buyer] <span class="sc">/</span> x[buyer]</span>
+<span id="cb1-4"><a href="#cb1-4"></a>}</span>
+<span id="cb1-5"><a href="#cb1-5"></a>shock <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">numeric</span>(<span class="dv">7</span>), <span class="fu">names</span>(x))</span>
+<span id="cb1-6"><a href="#cb1-6"></a>shock[<span class="st">&quot;food&quot;</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb1-7"><a href="#cb1-7"></a>open <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">diag</span>(<span class="dv">7</span>) <span class="sc">-</span> A, shock)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="fragment">
-<p>Check the solution: each sector’s extra output must equal its extra final sales <strong>plus</strong> its extra intermediate sales to producers, <span class="math inline">\(\Delta x=\Delta f+R\Delta x\)</span>.</p>
+<p>Each sector’s extra output must equal its extra final sales <strong>plus</strong> its extra intermediate sales to producers, <span class="math inline">\(\Delta x=\Delta f+A\Delta x\)</span>.</p>
 </div>
 <div class="source">
 <p><a href="reader.html">Worked examples</a> · <a href="R/vietnam-io.R">R exercise</a> · <a href="data/vietnam-2023-inputs.csv">Input flows</a> · <a href="data/vietnam-2023-accounts.csv">Sector accounts</a></p>
@@ -2535,15 +2650,15 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </tbody>
 </table>
 <div class="fragment">
-<p>Household spending adds <strong>0.716</strong> across industries. Now keep the same final order and change <span class="math inline">\(R\)</span>. If imports replace one fifth of domestic agricultural inputs for that order, the <strong>open</strong> result falls from <strong>2.327</strong> to <strong>2.117</strong>.</p>
+<p>Household spending adds <strong>0.716</strong> across industries. Now keep the same final order and change one entry of <span class="math inline">\(A\)</span>. If imports replace one fifth of domestic agricultural inputs for that order, the <strong>open</strong> result falls from <strong>2.327</strong> to <strong>2.117</strong>.</p>
 </div>
 <div class="source">
 <p>Course calculations from the IFPRI Vietnam SAM. Schaffer, pp. 60–61, distinguishes changes in final demand from changes in sourcing.</p>
 </div>
 
 </section>
-<section id="from-steel-requirements-to-market-adjustment" class="slide level2">
-<h2>From steel requirements to market adjustment</h2>
+<section id="allowing-markets-to-adjust" class="slide level2">
+<h2>Allowing markets to adjust</h2>
 <p>The steel multiplier tells us how much producers would supply <strong>if inputs were available at benchmark prices</strong>. Adding households lets their purchases respond to earnings while keeping prices fixed.</p>
 <p>Now suppose the regional workforce is fully employed. A mill that wants another worker must attract one from somewhere else. What happens to the other employer’s output? What can the worker’s new wage buy?</p>
 <div class="fragment">
@@ -2551,6 +2666,16 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </div>
 <div class="source">
 <p>Hewings, §§7.2, 7.4 and 8.1, pp. 52–57, 60</p>
+</div>
+
+</section>
+<section id="input-output-analysis-in-review" class="slide level2">
+<h2>Input-output analysis in review</h2>
+<p><strong>Origins.</strong> In the 1930s, Wassily Leontief used records of what U.S. industries bought from one another to trace the inputs each industry needed to produce its output.</p>
+<p><strong>Assumptions.</strong> If a steel mill doubles output, it doubles its use of each input and buys the same share locally. The mill and its suppliers have enough capacity to fill the order at existing prices.</p>
+<p><strong>What we can estimate.</strong> In the open model, the output multiplier counts the original order and all rounds of supplier production per dollar of new final demand. Wage shares and jobs per dollar of output translate those changes into labor income and employment. The household-closed model adds the <strong>induced output</strong> from households spending part of their additional earnings locally.</p>
+<div class="source">
+<p>Hewings, pp. 7, 21–27 · Schaffer, pp. 54–60</p>
 </div>
 
 </section>
@@ -2570,15 +2695,16 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </div>
 
 </section>
-<section id="excel-exercise-vietnams-input-coefficients" class="slide level2">
-<h2>Excel exercise · Vietnam’s input coefficients</h2>
-<p>Open the <a href="data/vietnam-io-exercise.xlsx">Vietnam workbook</a>. On <strong>Industry totals</strong>, find the construction column. Read down to see what Vietnamese builders bought in 2023.</p>
+<section id="excel-exercise-vietnams-input-coefficients" class="slide level2 scrollable">
+<h2>Excel exercise · Vietnam’s construction industry</h2>
+<p>Open the <a href="data/vietnam-io-exercise.xlsx">Vietnam workbook</a>. Find <strong>Construction</strong> on the <strong>Industry totals</strong> tab.</p>
 <ol type="1">
 <li>Find construction’s purchase of other manufactured goods and its payment to labor. Who receives each payment? What does construction receive in return?</li>
-<li>On <strong>Calculations</strong>, build the seven-industry technical coefficient matrix. How much does each industry buy from each supplier per VND of its own output?</li>
+<li>On <strong>Calculations</strong>, build the technical coefficient matrix <span class="math inline">\(A\)</span>. How much of each input does an industry buy from all sources per VND of its own output?</li>
 <li>If construction produces another 100 billion VND of output, how much more would it spend on other manufactured goods? What would you need to know to trace that spending to Vietnamese producers?</li>
+<li>For the same output increase, estimate construction workers’ additional labor income and the jobs supported. Using the workbook’s assumed staffing rate, what output would support 60 construction jobs?</li>
 </ol>
-<p>Find households’ purchases of other manufactured goods. Why are these purchases final demand?</p>
+<p>In the <strong>Other manufacturing</strong> row, where would you record screws a builder buys for a new house? Where would you record screws a family buys to fix its kitchen chair? Which purchase enters construction’s coefficient?</p>
 
 <div class="footer footer-default">
 
