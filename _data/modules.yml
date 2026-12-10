@@ -169,13 +169,14 @@
       url: data/vietnam-io-exercise.xlsx
     - title: "Vietnam IO exercise (R)"
       url: R/vietnam-io.R
-    - title: "Vietnam 2023 input flows (CSV)"
+    - title: "Vietnam 2023 input purchases from all origins (CSV)"
       url: data/vietnam-2023-inputs.csv
     - title: "Vietnam 2023 sector accounts (CSV)"
       url: data/vietnam-2023-accounts.csv
 
 - title: "Module 7: Regional CGE Modeling and Model Comparison"
   dirname: modules/07-cge
+  desc: "What happens to fish prices and wages when a cooking show changes what households want to buy? Solve a two-good computable general equilibrium (CGE) model in R, then add trade and government purchases. Use Vietnam’s 2023 data to compare what input-output analysis and CGE predict for the same fish export order."
   readings:
     Required reading:
       - source: hewings
@@ -196,7 +197,7 @@
       url: R/cooking-show-extensions.R
     - title: "Vietnam fish order exercise (R)"
       url: R/fish-order.R
-    - title: "Balanced 2023 Vietnam teaching SAM (CSV)"
+    - title: "Vietnam fish order data: 2023 social accounting matrix (CSV)"
       url: data/vietnam-2023-teaching-sam.csv
 
 - title: "Module 8: Integrated Regional Application and Policy Evaluation"
