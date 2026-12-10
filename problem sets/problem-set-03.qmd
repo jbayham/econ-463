@@ -1,23 +1,162 @@
 ---
 title: "Problem Set 3"
 subtitle: "Input-Output Analysis"
+geometry: margin=0.85in
+header-includes: |
+  \usepackage{enumitem}
+  \setlist[enumerate,1]{topsep=3pt,itemsep=6pt,parsep=0pt}
+  \setlist[enumerate,2]{topsep=2pt,itemsep=0pt,parsep=0pt}
 ---
 
-<!-- Replace the sample prompts and adjust the minimum writing space as needed,
-     for example with \answerspace[2in]. Use {{< pagebreak >}} to start a new page. -->
+## Problem 1. Multiple choice
 
-## Problem 1
+For questions 1–10, choose one answer per question. CU denotes currency units.
 
-*Add the first problem prompt here.*
+1. A visitor pays 150 CU for a lamp. The manufacturer outside the province receives
+   100 CU. A carrier in the province earns 12 CU for delivery, and a provincial
+   retailer keeps a trade margin of 38 CU. At producer prices, how much of the
+   visitor's payment goes to output produced inside the province?
 
-```{=latex}
-\answerspace
-```
+   A.  12 CU
+   B.  38 CU
+   C.  50 CU
+   D.  150 CU
 
-## Problem 2
+2. An outside grant pays for new desks at a school. A local furniture maker
+   fills the order using lumber from a local sawmill. Which amount should an
+   analyst enter as new final demand in the district's input-output model?
 
-*Add the second problem prompt here.*
+   A.  The school's payment for the desks.
+   B.  The furniture maker's payment for the lumber.
+   C.  The two payments added together.
+   D.  The school's payment minus the furniture maker's lumber bill.
 
-```{=latex}
-\answerspace
-```
+3. District printers win an export order for books. They buy paper from local
+   paper mills and buy no timber themselves. With household spending fixed,
+   which transaction would explain why local loggers also receive more orders?
+
+   A.  Logging companies buy safety manuals from the printers.
+   B.  Paper mills buy wood from the loggers to make paper.
+   C.  Logging companies buy paper from the mills for their offices.
+   D.  Paper mill workers buy firewood from the loggers for their homes.
+
+4. A festival shifts 2 million CU of final purchases from local advertising to
+   local venue services. In the open model, each CU of final demand generates
+   1.40 CU of regional gross output in the advertising case and 1.80 CU in the
+   venue case. With all other final purchases fixed, how does total regional
+   gross output change?
+
+   A.  It stays the same.
+   B.  It rises by 3.60 million CU.
+   C.  It rises by 6.40 million CU.
+   D.  It rises by 0.80 million CU.
+
+5. An overseas order raises output at a local garment factory. Which additional
+   activity would appear as an **induced effect** when households are included
+   in the model?
+
+   A.  A district dyer colors fabric for the factory.
+   B.  A grocer sells more food to workers spending their overtime pay.
+   C.  The factory sews the garments for the overseas buyer.
+   D.  A local chemical firm sells more dye to the dyer.
+
+{{< pagebreak >}}
+
+For **6–8**, use these figures for Vietnam's **trade, transport, and storage**
+industry. The monetary amounts are in trillion VND at 2023 prices.
+
+| Industry account | Amount |
+|:--|--:|
+| Gross output | 3,078.7 |
+| Purchases of other manufactured goods from all origins, at purchasers' prices | 669.4 |
+| Estimated purchases from Vietnamese producers of those goods, at producer prices | 335.9 |
+
+The industry pays resident workers 0.326 VND per VND of gross output.
+Figures are rounded from the Module 6 aggregation of the [2023 Vietnam social accounting matrix (IFPRI)](https://doi.org/10.7910/DVN/9EHOYK).
+
+6. At the 2023 input (technical) coefficients, how much does this industry order **directly
+   from Vietnamese producers** of other manufactured goods per extra VND of its own output?
+
+   A.  0.217 VND
+   B.  0.326 VND
+   C.  0.502 VND
+   D.  0.109 VND
+
+7. Suppose the industry produces an extra 20 billion VND of output in a year.
+   Assume it uses four full-year jobs per billion VND of output. What additional
+   resident labor income and employment does this industry support directly?
+
+   A.  0.326 billion VND and 4 jobs
+   B.  6.52 billion VND and 5 jobs
+   C.  6.52 billion VND and 80 jobs
+   D.  20 billion VND and 80 jobs
+
+8. For each extra VND of trade and transport output in one province, how much
+   goes to manufacturers **in that same province**? If provincial firms use the
+   national input mix, what else does the analyst need to answer this question?
+
+   A.  The share of those inputs that the province's firms source from producers in the province.
+   B.  The share of national trade and transport output produced in the province.
+   C.  The share of the province's workers employed in manufacturing.
+   D.  The share of provincial household spending that goes to transport services.
+
+9. A 10 million CU export order pays 4 million CU in direct wages. Total wage
+   income rises by 6 million CU in the open model and by 7.2 million CU when
+   household spending responds. What are the Type I and Type II income multipliers?
+
+   A.  0.60 and 0.72
+   B.  1.50 and 1.80
+   C.  1.50 and 1.20
+   D.  2.50 and 3.00
+
+10. A shipyard can fill a new order only by hiring welders away from other
+    local employers. Why might the standard input-output model overstate the
+    region's net job gain?
+
+    A.  It treats all the shipyard's purchases as imports.
+    B.  It assumes household spending falls as wages rise.
+    C.  It counts the jobs needed to fill the order and overlooks jobs displaced at other firms.
+    D.  It assumes suppliers can replace welders with machinery as wages rise.
+
+{{< pagebreak >}}
+
+## Problem 2. A new export order for Vietnamese furniture
+
+An overseas retail chain orders **800 billion VND of additional furniture**
+from Vietnamese manufacturers. It pays Vietnamese freight companies **another
+200 billion VND** to deliver the order. The furniture price is the factory-gate
+price. The retailer contracts for freight separately. Both amounts are at 2023
+prices, and all other external orders stay fixed.
+
+Use the R script and seven-sector Vietnam 2023 social accounting matrix (SAM)
+from the Module 6 food-order exercise. Reopen your class folder. If you need
+a fresh copy, unzip `ps3-vietnam-io.zip` and set your working directory to the
+folder containing `vietnam-io.R` and the `data` folder.
+The input table includes purchases from Vietnamese and foreign
+suppliers. As in class, assume suppliers can fill the order at fixed prices
+using the SAM's average input requirements in every round.
+
+**Submit one results table and short written explanations.** Use one row per
+industry and an **all-industries total**. Label the columns **Direct**, **Indirect**,
+**Induced**, and **Total**. Report trillion VND to three decimal places and
+round only after calculating the totals. You do not need to submit R code.
+
+**(a)** Construct the final-demand vector $\Delta f$. Use *other manufacturing* for
+furniture and *trade, transport and storage* for freight. Convert the contract
+amounts to trillion VND. Record $\Delta f$ in the Direct column. Why does the
+freight payment enter final demand in this case?
+
+**(b)** Run the open model, which holds household
+purchases fixed. Use the technical coefficient matrix $A$ from the script and apply
+the Leontief inverse, $\Delta x_{\rm open}=(I-A)^{-1}\Delta f$. How much gross output does the
+open model require across the seven industries? Subtract the direct order from
+each industry's open result to fill the Indirect column. Which industry has
+the largest indirect effect, and what purchases does that effect count?
+
+**(c)** Run the household-closed model with the same
+industry shock and zero external demand in the household account. Use the seven
+industry entries of the closed result for the Total column. Subtract each
+industry's open result from its closed result to fill the Induced column.
+Check that the three effects add to the total. Choose one industry with zero
+direct orders and explain how household spending raises its output. What
+prevents you from interpreting the total as output produced entirely in Vietnam?

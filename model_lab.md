@@ -17,3 +17,11 @@ See the [course schedule]({{ site.baseurl }}/schedule/) for due dates.
 
 - [Download Problem Set 2 (PDF)]({{ site.baseurl }}/problem%20sets/problem-set-02.pdf)
 - [Download the Hanoi road and alley listing data (CSV)]({{ site.baseurl }}/problem%20sets/data/hanoi-road-alley.csv)
+
+## Problem Set 3: Input-Output Analysis
+{: #problem-set-3}
+
+- [Download Problem Set 3 (PDF)]({{ site.baseurl }}/problem%20sets/problem-set-03.pdf)
+- [Download the Vietnam SAM data and R script for Problem 2 (ZIP)]({{ site.baseurl }}/problem%20sets/data/ps3-vietnam-io.zip)
+
+For Problem 2, use the seven-sector Vietnam data that include purchases from both Vietnamese and foreign suppliers. The ZIP contains the two CSV files and the Module 6 food-order script. Unzip it, set your R working directory to the folder containing `vietnam-io.R`, and open the script to enter the new order.
