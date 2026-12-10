@@ -896,7 +896,7 @@ Hewings, figs. 3.5, 3.7–3.8, pp. 24–26. Schaffer, table 5.6, p. 60.
 
 ## What does an income multiplier divide by?
 
-Hewings asks how much income workers and households gain per dollar of **direct wages** at the mills filling the original steel order. Use the same direct steel wages as the denominator in both cases.
+How much income workers and households gain per dollar of **direct wages** at the mills filling the original steel order? Use the same direct steel wages as the denominator in both cases.
 
 | Income multiplier | Income in the numerator |
 |:---|:---|
@@ -915,7 +915,7 @@ Hewings, fig. 3.9, p. 26. Schaffer compares the two denominators on pp. 71–72.
 
 ## Vietnam’s national accounts
 
-Vietnam’s 2023 social accounting matrix (SAM) records what industries buy, what they pay workers and what households spend. For the Excel exercise, we group producers into seven industries.
+Vietnam’s 2023 social accounting matrix (SAM) records what industries buy, what they pay workers and what households spend. The Excel and R exercises use the same seven industry groups.
 
 | Group | Teaching sectors |
 |:---|:---|
@@ -933,12 +933,11 @@ Vietnam sectors from the IFPRI SAM. For how grouping changes what a table shows,
 ## Read one coefficient from the actual data
 In 2023, the food, beverage and tobacco industries used **924.2 trillion VND** of agriculture, forestry and fishing products. Their gross output was **1,495.8 trillion VND**.
 
-| Agricultural purchases counted in the numerator | $a_{\text{ag, food}}$ (VND per VND of food output) |
-|:---|---:|
-| All origins at purchasers’ prices | $924.2/1{,}495.8=0.618$ |
-| Estimated sales by Vietnamese producers | $796.9/1{,}495.8=0.533$ |
+Read the **agriculture row** in the **food column**. Divide that purchase by food-sector output.
 
-The Excel table gives the first row directly. The second uses national supply shares and assigns distribution margins to service providers. A provincial model would need sourcing data within Vietnam.
+$$a_{\text{ag, food}}=\frac{924.2}{1{,}495.8}=0.618$$
+
+At this input mix, 1 VND of additional food output requires **0.618 VND of agricultural purchases**. The purchase includes inputs from all origins at the price the buyer pays.
 
 ::: {.source}
 [IFPRI Vietnam SAM](https://doi.org/10.7910/DVN/9EHOYK) · [Data paper, tables 2 and 8](https://hdl.handle.net/10568/176250)
@@ -946,20 +945,24 @@ The Excel table gives the first row directly. The second uses national supply sh
 
 
 ## Solve a national final-demand change in R
-An outside customer adds **1 trillion VND** of final orders for Vietnamese food-sector output at 2023 prices. Build $A$ from the supplied table of sales by Vietnamese producers, $Z$.
+An outside customer orders an extra **1 trillion VND** of food at 2023 prices. Assume suppliers everywhere use the input mix in Vietnam’s table. What does the order require across all rounds?
 
 ~~~r
+# Divide each buyer's purchases from all origins by its output.
 A <- Z
 for (buyer in colnames(Z)) {
   A[, buyer] <- Z[, buyer] / x[buyer]
 }
+# Start all seven final-demand changes at zero, then add the food order.
 shock <- setNames(numeric(7), names(x))
 shock["food"] <- 1
-open <- solve(diag(7) - A, shock)
+# solve(M, b) finds the vector y that satisfies M times y = b.
+I <- diag(7)  # 7-by-7 identity matrix
+open <- solve(I - A, shock)
 ~~~
 
 ::: {.fragment}
-Each sector’s extra output must equal its extra final sales **plus** its extra intermediate sales to producers, $\Delta x=\Delta f+A\Delta x$.
+R solves $(I-A)\Delta x=\Delta f$. `shock` is the final order. Each entry of `open` gives the gross requirement for that sector across all origins, in trillion VND.
 :::
 
 ::: {.source}
@@ -968,21 +971,21 @@ Each sector’s extra output must equal its extra final sales **plus** its extra
 
 
 ## Interpret the seven-sector result
-Additional **trillion VND of Vietnamese industry output** per 1 trillion VND food order, at benchmark prices.
+Gross requirements from **all origins** for a 1 trillion VND food order, in trillion VND at 2023 prices.
 
 | Industry | Open | Household-closed |
 |:---|---:|---:|
-| Agriculture, forestry and fishing | 0.735 | 0.869 |
-| Food, beverages and tobacco | 1.107 | 1.200 |
-| Other five industries together | 0.484 | 0.974 |
-| **All seven** | **2.327** | **3.043** |
+| Agriculture, forestry and fishing | 0.93 | 1.28 |
+| Food, beverages and tobacco | 1.15 | 1.36 |
+| Other five industries together | 1.19 | 2.80 |
+| **All seven** | **3.27** | **5.43** |
 
 ::: {.fragment}
-Household spending adds **0.716** across industries. Now keep the same final order and change one entry of $A$. If imports replace one fifth of domestic agricultural inputs for that order, the **open** result falls from **2.327** to **2.117**.
+With household spending fixed, the order requires **3.27** across all rounds. Applying the SAM’s wage and household spending shares in every round adds **2.16** through household purchases.
 :::
 
 ::: {.source}
-Course calculations from the IFPRI Vietnam SAM. Schaffer, pp. 60–61, distinguishes changes in final demand from changes in sourcing.
+Course calculations from the IFPRI Vietnam SAM. Schaffer compares household closures in table 5.6, p. 60.
 :::
 
 

@@ -2502,7 +2502,7 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </section>
 <section id="what-does-an-income-multiplier-divide-by" class="slide level2">
 <h2>What does an income multiplier divide by?</h2>
-<p>Hewings asks how much income workers and households gain per dollar of <strong>direct wages</strong> at the mills filling the original steel order. Use the same direct steel wages as the denominator in both cases.</p>
+<p>How much income workers and households gain per dollar of <strong>direct wages</strong> at the mills filling the original steel order? Use the same direct steel wages as the denominator in both cases.</p>
 <table>
 <colgroup>
 <col style="width: 50%">
@@ -2533,7 +2533,7 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </section>
 <section id="vietnams-national-accounts" class="slide level2">
 <h2>Vietnam’s national accounts</h2>
-<p>Vietnam’s 2023 social accounting matrix (SAM) records what industries buy, what they pay workers and what households spend. For the Excel exercise, we group producers into seven industries.</p>
+<p>Vietnam’s 2023 social accounting matrix (SAM) records what industries buy, what they pay workers and what households spend. The Excel and R exercises use the same seven industry groups.</p>
 <table>
 <colgroup>
 <col style="width: 50%">
@@ -2569,29 +2569,9 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 <section id="read-one-coefficient-from-the-actual-data" class="slide level2">
 <h2>Read one coefficient from the actual data</h2>
 <p>In 2023, the food, beverage and tobacco industries used <strong>924.2 trillion VND</strong> of agriculture, forestry and fishing products. Their gross output was <strong>1,495.8 trillion VND</strong>.</p>
-<table>
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Agricultural purchases counted in the numerator</th>
-<th style="text-align: right;"><span class="math inline">\(a_{\text{ag, food}}\)</span> (VND per VND of food output)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">All origins at purchasers’ prices</td>
-<td style="text-align: right;"><span class="math inline">\(924.2/1{,}495.8=0.618\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Estimated sales by Vietnamese producers</td>
-<td style="text-align: right;"><span class="math inline">\(796.9/1{,}495.8=0.533\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>The Excel table gives the first row directly. The second uses national supply shares and assigns distribution margins to service providers. A provincial model would need sourcing data within Vietnam.</p>
+<p>Read the <strong>agriculture row</strong> in the <strong>food column</strong>. Divide that purchase by food-sector output.</p>
+<p><span class="math display">\[a_{\text{ag, food}}=\frac{924.2}{1{,}495.8}=0.618\]</span></p>
+<p>At this input mix, 1 VND of additional food output requires <strong>0.618 VND of agricultural purchases</strong>. The purchase includes inputs from all origins at the price the buyer pays.</p>
 <div class="source">
 <p><a href="https://doi.org/10.7910/DVN/9EHOYK">IFPRI Vietnam SAM</a> · <a href="https://hdl.handle.net/10568/176250">Data paper, tables 2 and 8</a></p>
 </div>
@@ -2599,16 +2579,20 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </section>
 <section id="solve-a-national-final-demand-change-in-r" class="slide level2">
 <h2>Solve a national final-demand change in R</h2>
-<p>An outside customer adds <strong>1 trillion VND</strong> of final orders for Vietnamese food-sector output at 2023 prices. Build <span class="math inline">\(A\)</span> from the supplied table of sales by Vietnamese producers, <span class="math inline">\(Z\)</span>.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a>A <span class="ot">&lt;-</span> Z</span>
-<span id="cb1-2"><a href="#cb1-2"></a><span class="cf">for</span> (buyer <span class="cf">in</span> <span class="fu">colnames</span>(Z)) {</span>
-<span id="cb1-3"><a href="#cb1-3"></a>  A[, buyer] <span class="ot">&lt;-</span> Z[, buyer] <span class="sc">/</span> x[buyer]</span>
-<span id="cb1-4"><a href="#cb1-4"></a>}</span>
-<span id="cb1-5"><a href="#cb1-5"></a>shock <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">numeric</span>(<span class="dv">7</span>), <span class="fu">names</span>(x))</span>
-<span id="cb1-6"><a href="#cb1-6"></a>shock[<span class="st">&quot;food&quot;</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb1-7"><a href="#cb1-7"></a>open <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">diag</span>(<span class="dv">7</span>) <span class="sc">-</span> A, shock)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>An outside customer orders an extra <strong>1 trillion VND</strong> of food at 2023 prices. Assume suppliers everywhere use the input mix in Vietnam’s table. What does the order require across all rounds?</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="co"># Divide each buyer&#39;s purchases from all origins by its output.</span></span>
+<span id="cb1-2"><a href="#cb1-2"></a>A <span class="ot">&lt;-</span> Z</span>
+<span id="cb1-3"><a href="#cb1-3"></a><span class="cf">for</span> (buyer <span class="cf">in</span> <span class="fu">colnames</span>(Z)) {</span>
+<span id="cb1-4"><a href="#cb1-4"></a>  A[, buyer] <span class="ot">&lt;-</span> Z[, buyer] <span class="sc">/</span> x[buyer]</span>
+<span id="cb1-5"><a href="#cb1-5"></a>}</span>
+<span id="cb1-6"><a href="#cb1-6"></a><span class="co"># Start all seven final-demand changes at zero, then add the food order.</span></span>
+<span id="cb1-7"><a href="#cb1-7"></a>shock <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">numeric</span>(<span class="dv">7</span>), <span class="fu">names</span>(x))</span>
+<span id="cb1-8"><a href="#cb1-8"></a>shock[<span class="st">&quot;food&quot;</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb1-9"><a href="#cb1-9"></a><span class="co"># solve(M, b) finds the vector y that satisfies M times y = b.</span></span>
+<span id="cb1-10"><a href="#cb1-10"></a>I <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="dv">7</span>)  <span class="co"># 7-by-7 identity matrix</span></span>
+<span id="cb1-11"><a href="#cb1-11"></a>open <span class="ot">&lt;-</span> <span class="fu">solve</span>(I <span class="sc">-</span> A, shock)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="fragment">
-<p>Each sector’s extra output must equal its extra final sales <strong>plus</strong> its extra intermediate sales to producers, <span class="math inline">\(\Delta x=\Delta f+A\Delta x\)</span>.</p>
+<p>R solves <span class="math inline">\((I-A)\Delta x=\Delta f\)</span>. <code>shock</code> is the final order. Each entry of <code>open</code> gives the gross requirement for that sector across all origins, in trillion VND.</p>
 </div>
 <div class="source">
 <p><a href="reader.html">Worked examples</a> · <a href="R/vietnam-io.R">R exercise</a> · <a href="data/vietnam-2023-inputs.csv">Input flows</a> · <a href="data/vietnam-2023-accounts.csv">Sector accounts</a></p>
@@ -2617,7 +2601,7 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 </section>
 <section id="interpret-the-seven-sector-result" class="slide level2">
 <h2>Interpret the seven-sector result</h2>
-<p>Additional <strong>trillion VND of Vietnamese industry output</strong> per 1 trillion VND food order, at benchmark prices.</p>
+<p>Gross requirements from <strong>all origins</strong> for a 1 trillion VND food order, in trillion VND at 2023 prices.</p>
 <table>
 <thead>
 <tr class="header">
@@ -2629,31 +2613,31 @@ A^{-1}=\frac{1}{3(1)-1(1)}\begin{bmatrix}1&amp;-1\\-1&amp;3\end{bmatrix}
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Agriculture, forestry and fishing</td>
-<td style="text-align: right;">0.735</td>
-<td style="text-align: right;">0.869</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">1.28</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Food, beverages and tobacco</td>
-<td style="text-align: right;">1.107</td>
-<td style="text-align: right;">1.200</td>
+<td style="text-align: right;">1.15</td>
+<td style="text-align: right;">1.36</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Other five industries together</td>
-<td style="text-align: right;">0.484</td>
-<td style="text-align: right;">0.974</td>
+<td style="text-align: right;">1.19</td>
+<td style="text-align: right;">2.80</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>All seven</strong></td>
-<td style="text-align: right;"><strong>2.327</strong></td>
-<td style="text-align: right;"><strong>3.043</strong></td>
+<td style="text-align: right;"><strong>3.27</strong></td>
+<td style="text-align: right;"><strong>5.43</strong></td>
 </tr>
 </tbody>
 </table>
 <div class="fragment">
-<p>Household spending adds <strong>0.716</strong> across industries. Now keep the same final order and change one entry of <span class="math inline">\(A\)</span>. If imports replace one fifth of domestic agricultural inputs for that order, the <strong>open</strong> result falls from <strong>2.327</strong> to <strong>2.117</strong>.</p>
+<p>With household spending fixed, the order requires <strong>3.27</strong> across all rounds. Applying the SAM’s wage and household spending shares in every round adds <strong>2.16</strong> through household purchases.</p>
 </div>
 <div class="source">
-<p>Course calculations from the IFPRI Vietnam SAM. Schaffer, pp. 60–61, distinguishes changes in final demand from changes in sourcing.</p>
+<p>Course calculations from the IFPRI Vietnam SAM. Schaffer compares household closures in table 5.6, p. 60.</p>
 </div>
 
 </section>

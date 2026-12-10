@@ -251,11 +251,18 @@ The Excel exercise uses seven industry totals from Vietnam’s 2023 social accou
 
 In Excel, build $A$ from purchases at **purchasers’ prices**, including imports. The food industry buys 924.168 trillion VND of agricultural inputs from all origins and produces 1,495.801 trillion VND of output. The technical coefficient is $924.168/1{,}495.801=0.6178$ VND of agricultural purchases per VND of food output. Larger producers carry more weight in this average. Applying it to a beverage-only order assumes beverage producers use the group’s average input mix. Schaffer illustrates the effect of sector grouping on p. 50.
 
-### Estimate purchases from Vietnamese producers
+### Read the same table in R
 
-The SAM records intermediate purchases at purchaser values. For each detailed commodity apply its national supply shares to each buying industry’s purchases. Trace payments to Vietnamese activities, imports, product taxes and distribution margins. Allocate the margin account to the domestic trade and transport activities supplying its services. Group the resulting producer flows by seller and buyer. This assumes buyers of the same commodity face its **average** domestic sourcing and valuation mix. It yields 796.898 trillion VND of Vietnamese agricultural output used by food producers, or 0.5328 per VND of output. The gap from 0.6178 reflects imports and valuation. The national accounts do not identify how much a given province buys from nearby farms.
+The input CSV has seven rows of inputs and seven columns of buyers. Use the first column, `supplier`, as the row names. In the sector accounts CSV, `output` gives the denominator for each buyer. To reproduce the food example in R, run:
 
-The sector accounts give annual gross output, factor value added per unit of output, labor income reaching resident households per unit of output, and each sector’s domestic products purchased per VND of pooled household receipts. The last measure includes direct purchases from producing activities as well as goods acquired through markets. Using these average spending shares for additional income is a behavioral assumption. The exercise endogenizes earnings from labor. It holds transfers and capital income fixed.
+~~~r
+Z <- as.matrix(read.csv("data/vietnam-2023-inputs.csv", row.names = "supplier"))
+accounts <- read.csv("data/vietnam-2023-accounts.csv")
+x <- setNames(accounts$output, accounts$sector)
+Z["ag", "food"] / x["food"]
+~~~
+
+The sector accounts also give labor income reaching households per VND of sector output and household purchases from all origins per VND of household receipts. The latter includes goods purchased in markets and goods households consume from their own production.
 
 **Files for class.** In the [Excel workbook](data/vietnam-io-exercise.xlsx), calculate technical coefficients from the industry totals. Then apply the method on p. 5 to construction. Use the SAM’s payments to labor for income and the assumed jobs per billion VND for employment. For R, save both CSVs in a folder named **data** and set the working directory to its parent. [Input flows](data/vietnam-2023-inputs.csv) · [Sector accounts](data/vietnam-2023-accounts.csv) · [Base R exercise](R/vietnam-io.R)
 
@@ -263,9 +270,9 @@ The sector accounts give annual gross output, factor value added per unit of out
 
 \newpage
 
-## 7. Run the national model and interpret the result
+## 7. Trace a food order through suppliers and households
 
-The R script selects the **domestic_producer** block as $Z$, orders the rows and columns to match the sector output vector $x$, and divides each buyer column by its output to obtain $A$. Set the final-demand change to 1 in food and zero elsewhere, in trillion VND at 2023 prices. These are sales of Vietnamese output to an outside customer.
+An outside customer orders an extra 1 trillion VND of food at 2023 prices. For each round of purchases, assume suppliers everywhere use the input mix in Vietnam’s table. The open model holds household spending fixed. The total counts the final order and intermediate requirements across all origins. Estimating the share produced in Vietnam would require information on where buyers source their inputs.
 
 ~~~r
 A <- Z
@@ -274,22 +281,23 @@ for (buyer in colnames(Z)) {
 }
 shock <- setNames(numeric(7), names(x))
 shock["food"] <- 1
-open <- solve(diag(7) - A, shock)
-stopifnot(max(abs(open - A %*% open - shock)) < 1e-10)
+I <- diag(7)
+# Find the vector satisfying (I - A) times open = shock.
+open <- solve(I - A, shock)
 ~~~
 
-| Extra output, trillion VND | Open | Household-closed | Open, lower sourcing |
-|:---|---:|---:|---:|
-| Agriculture, forestry and fishing | 0.7351 | 0.8694 | 0.5845 |
-| Mining and utilities | 0.0581 | 0.1205 | 0.0534 |
-| Food, beverages and tobacco | 1.1074 | 1.1996 | 1.0993 |
-| Other manufacturing | 0.2111 | 0.3386 | 0.1862 |
-| Construction | 0.0106 | 0.0176 | 0.0091 |
-| Trade, transport and storage | 0.1511 | 0.2165 | 0.1367 |
-| Other services | 0.0534 | 0.2804 | 0.0482 |
-| **All industries** | **2.3267** | **3.0426** | **2.1174** |
+| Gross requirements, trillion VND | Open | Household-closed |
+|:---|---:|---:|
+| Agriculture, forestry and fishing | 0.9348 | 1.2761 |
+| Mining and utilities | 0.1091 | 0.2727 |
+| Food, beverages and tobacco | 1.1497 | 1.3579 |
+| Other manufacturing | 0.8939 | 1.8044 |
+| Construction | 0.0123 | 0.0265 |
+| Trade, transport and storage | 0.1104 | 0.2031 |
+| Other services | 0.0624 | 0.4912 |
+| **All industries** | **3.2725** | **5.4319** |
 
-The household closure adds a spending column and an earnings row as on p. 5. Closed less open industry output gives 0.7158 trillion VND of induced sales, using unrounded values. The first column changes final demand, $\Delta f$, holding $A$ fixed. The last column keeps that order and changes one entry of $A$. Imports replace one fifth of domestic agricultural inputs for the extra order, reducing the coefficient from 0.5328 to about 0.4262. Schaffer distinguishes these two experiments on pp. 60–61.
+The household closure adds a spending column and an earnings row as on p. 5. Apply the SAM’s wage and spending shares in every round, including purchases of imported inputs. Households spend part of the extra earnings, which generates new orders. The induced requirement is $5.4319-3.2725=2.1594$ trillion VND across all origins. Both totals sum only the seven industries.
 
 **Why the spending mix matters.** In Hewings’s §4.1, shifting \$10 million from defense to nondefense programs reduces regional gross output by \$21.70 million through the spending cut and adds \$16.53 million through the new purchases. The net change is −\$5.17 million. The budget is fixed, but its industry mix changes. Module 7 revisits the assumption that firms can meet all orders at fixed prices. With scarce labor, a steel mill may bid workers away from another employer. Wages, prices and households’ purchasing power can all change.
 
