@@ -1,0 +1,976 @@
+---
+title: "Computable General Equilibrium"
+subtitle: "Module 7 "
+format:
+  revealjs:
+    theme: [simple, ../02-growth/assets/slides.scss]
+    width: 1280
+    height: 720
+    margin: 0.07
+    center: false
+    slide-number: c/t
+    transition: none
+    navigation-mode: linear
+    controls: false
+    progress: true
+    history: false
+    embed-resources: true
+    html-math-method: mathjax
+    variables:
+      mathjax: false # The header embeds the MathJax SVG renderer.
+    slide-level: 2
+    toc: false
+    number-sections: false
+    include-in-header:
+      text: |
+        <script>window.MathJax = {options: {enableMenu: false}};</script>
+        <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+        <style>
+        .reveal .section-label { color:#176b87; font-size:.67em; font-weight:700; letter-spacing:.035em; }
+        .reveal .prompt { margin-top:.85em; }
+        .reveal table { margin:.5em 0; width:100%; font-variant-numeric:tabular-nums; }
+        .reveal table :is(th,td) { padding:.2em .42em; }
+        .reveal .ledger table { font-size:.76em; }
+        .reveal .ledger table tr > :first-child { font-weight:600; }
+        .reveal .cell figure { margin:0; }
+        .reveal .cell figure img { margin:0; }
+        .reveal mjx-container[jax="SVG"][display="true"] { margin:.5em 0 !important; }
+        .reveal .impact-case { display:grid; grid-template-columns:1.15fr 1fr; gap:48px; align-items:center; font-size:.94em; }
+        .reveal .impact-case p { margin:0 0 .65em; }
+        .reveal .impact-case :is(figure,.quarto-figure,figure p) { margin:0; }
+        .reveal .impact-case img { display:block; width:100%; height:auto; margin:0; }
+        .reveal .impact-case figcaption { margin:.45em 0 0; font-size:21px; color:#52616b; text-align:left; }
+        .reveal .impact-case + .source { margin-top:.65em; }
+        </style>
+execute:
+  echo: false
+  warning: false
+---
+
+## Why use a computable general equilibrium model?
+
+In Module 6, the battery factory in Kentucky may need to hire workers. An input–output model traced their spending to suppliers and beyond. **Where do the extra workers come from when other firms also need them?**
+
+A **computable general equilibrium (CGE) model** uses data to find prices at which firms can hire the available workers, households can afford their purchases, and buyers and sellers agree on quantities.
+
+The next four studies use that idea at scales ranging from a refugee camp and its neighbors to the world trading system.
+
+
+## How much did Melbourne’s Grand Prix add to Victoria’s economy?
+
+:::: {.impact-case}
+::: {}
+Visitors to the 2005 Formula 1 race needed rooms and meals. With equivalent assumptions about direct spending, two models estimated the increase in **gross state product** relative to a year without the race.
+
+| Model | Estimated gain |
+|:---|---:|
+| IO-based model | **A\$165.7 million** |
+| CGE model | **A\$101.8 million** |
+
+In the CGE model, hotels and restaurants compete with other businesses for workers and supplies.
+:::
+
+::: {}
+![Melbourne’s 2005 Australian Grand Prix](assets/melbourne-grand-prix-2005.jpg){.nostretch fig-alt="Two Formula 1 cars approach a bend on Melbourne’s Albert Park circuit."}
+:::
+::::
+
+::: {.source}
+[Victorian Auditor-General (2007), commissioned study B, figure B1](https://www.audit.vic.gov.au/sites/default/files/20070523-Investment-in-Major-Events.pdf#page=132) · [Photo by Jorge Láscar](https://www.flickr.com/photos/jlascar/4613475991/) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))
+:::
+
+
+## Who gains when a refugee household receives aid?
+
+Taylor and colleagues modeled **three local economies in Rwanda**, each covering a refugee camp and households and businesses within 10 km. When a family buys food, a nearby farmer can earn more. Local food prices can change too.
+
+**Gain in total local real income per additional US\$1 of aid**
+
+```{r}
+#| label: rwanda-aid
+#| fig-width: 10.6
+#| fig-height: 2.4
+#| out-width: 94%
+#| fig-alt: "Real income per dollar of aid was $1.19 in Kigeme with food aid, $1.51 in Gihembe with cash, and $1.95 in Nyabiheke with cash. Whiskers show the study's 95 percent confidence bounds."
+par(mar = c(1.9, 10, .5, 1.3), mgp = c(1.2, .45, 0), family = "sans", las = 1)
+income <- c(1.19, 1.51, 1.95)
+lower <- c(1.10, 1.22, 1.52)
+upper <- c(1.30, 1.87, 2.45)
+plot(NA, xlim = c(.94, 2.52), ylim = c(.6, 3.50), axes = FALSE, xlab = "", ylab = "")
+ticks <- c(1, 1.5, 2, 2.5)
+axis(1, at = ticks, labels = sprintf("$%.2f", ticks), col = "#87969c", col.axis = "#37474f")
+axis(2, at = 1:3, labels = c("Kigeme · food", "Gihembe · cash", "Nyabiheke · cash"),
+     tick = FALSE, line = -.4, col.axis = "#182c3a", cex.axis = 1.2)
+abline(v = 1, lty = 3, col = "#87969c")
+segments(lower, 1:3, upper, 1:3, lwd = 3, col = "#7eaaaf")
+points(income, 1:3, pch = 19, cex = 1.45, col = "#176b87")
+text(income, 1:3 + .28, labels = sprintf("$%.2f", income), font = 2, col = "#123d51")
+```
+
+Dots include income gains for refugees and their neighbors. Lines show 95% confidence intervals. Differences across camps reflect both the form of aid and the local economy.
+
+::: {.source}
+[Taylor et al. (2016), *Economic Impact of Refugees*, table 1](https://doi.org/10.1073/pnas.1604566113)
+:::
+
+
+
+
+## Who bears the cost of a U.S. carbon tax?
+
+A carbon tax raises prices for fuel and energy-intensive goods. It also changes wages and returns to capital. Goulder and colleagues asked how U.S. households fare when the government returns the revenue in different ways.
+
+| Use of carbon-tax revenue | What the model finds across households |
+|:---|:---|
+| Send equal rebates to households | The most progressive option studied. A rebate covers a larger share of a smaller budget. |
+| Cut corporate income taxes | The overall welfare effect is roughly proportional across spending groups. |
+
+Two households can buy similar amounts of fuel and still face different burdens if one relies on wages and the other on investment income.
+
+::: {.source}
+[Goulder, Hafstead, Kim and Long (2018), NBER working paper, pp. 26–28](https://www.nber.org/papers/w25181)
+:::
+
+
+## What could a Pacific trade agreement change for Vietnam?
+
+:::: {.impact-case}
+::: {}
+The World Bank used **LINKAGE**, a global CGE model built with GTAP data, to project how the CPTPP trade agreement would change what countries buy, sell and produce.
+
+**Vietnam’s projected 2030 GDP**, compared with its 2030 baseline under existing agreements
+
+| Assumption about the agreement | GDP change |
+|:---|---:|
+| Lower barriers to trade | **+1.1%** |
+| Lower barriers also raise productivity | **+3.5%** |
+:::
+
+::: {}
+![Cát Lái port, Ho Chi Minh City](assets/cat-lai-port.jpg){.nostretch fig-alt="Cargo ship and small boats at Cát Lái port in Ho Chi Minh City."}
+:::
+::::
+
+::: {.source}
+[World Bank (2018), table 2, p. 64](https://documents1.worldbank.org/curated/en/530071520516750941/pdf/124022-WP-8-3-2018-9-59-18-CPTPPreportMarch.pdf#page=66) · [Photo by Bem photography](https://commons.wikimedia.org/wiki/File:C%E1%BA%A3ng_C%C3%A1t_L%C3%A1i.jpg) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))
+:::
+
+
+## What do these studies have in common?
+
+**Start with a benchmark.** Describe an economy in which producers can sell what they make and households can pay for what they buy.
+
+**Specify what can adjust.** Economists call this choice a *closure*. With a fixed workforce, a hotel that hires a worker draws someone away from another employer. With unemployed workers available at the going wage, hiring can raise total employment.
+
+**Change one thing and solve again.** The *counterfactual* is what the model says would happen under the new condition. Compare it with the baseline for the same period.
+
+::: {.prompt}
+Suppose a cooking show makes households want more fish. At yesterday’s prices, what would households try to buy? Where could the extra fish come from?
+:::
+
+
+## Setup
+
+A household buys fish and one other good. It earns the wages of **100 workers** and the rentals on both industries’ equipment. Workers can change industries. Equipment stays where it is.
+
+|  | Fish | Other good |
+|:---|---:|---:|
+| Workers | 30 | 70 |
+| Units of equipment | 30 | 70 |
+| Units produced and consumed | 30 | 70 |
+| Price per unit | 1 | 1 |
+
+A popular cooking show features a fish recipe, creating new preferences for fish.
+
+```{r}
+#| include: false
+invisible(capture.output(source("R/cooking-show.R", local = TRUE)))
+source("R/lecture-figures.R", local = TRUE)
+```
+
+
+## Firm production
+
+Fish firms combine labor $L$ with equipment $K$. Both industries use the same **constant elasticity of substitution (CES)** production function.
+
+$$Q(L,K)=\left[\theta L^\rho+(1-\theta)K^\rho\right]^{1/\rho},
+\qquad \rho=1-\frac{1}{\sigma}.$$
+
+$\theta$ weights labor. The elasticity $\sigma$ tells us how readily the firm can substitute workers for equipment when their relative prices change.
+
+For this example, $\theta=1/2$ and $\sigma=1/2$. Then $Q=2LK/(L+K)$. A fish firm using 30 workers and 30 units of equipment produces **30 fish**.
+
+To draw its **isoquant**, set $Q=30$ and solve for $K=30L/(2L-30)$. Every point makes the same 30 fish.
+
+
+## Firm's min cost
+
+At a given output, revenue is fixed. Maximizing profit means choosing the cheapest bundle on the **isoquant** $Q(L,K)=30$.
+
+:::::: {.columns}
+::::: {.column width="55%"}
+
+```{r}
+#| label: simple-firm-cost
+#| fig-width: 6.2
+#| fig-height: 4.0
+#| out-width: 100%
+#| fig-alt: "Labor is horizontal and capital is vertical. Two parallel isocosts show a costly feasible bundle and the lower line tangent to the 30-fish isoquant at A."
+draw_teaching_firm()
+```
+
+:::::
+::::: {.column width="42%"}
+
+An **isocost** joins bundles with the same cost $E=wL+rK$. Solve for $K$ to get its slope $-w/r$.
+
+At **A**, the slopes agree.
+$$-\frac{MP_L}{MP_K}=-\frac{w}{r}.$$
+
+At $w=r=0.5$, A costs **30**. The upper line costs **33.75**.
+
+:::::
+::::::
+
+
+## Households
+
+The household chooses quantities of fish $f$ and the other good $o$. A **CES utility function** represents its preferences.
+
+$$U(f,o)=\left[\alpha f^\nu+(1-\alpha)o^\nu\right]^{1/\nu},
+\qquad \nu=1-\frac{1}{\eta}.$$
+
+$\alpha$ weights fish. The elasticity $\eta$ measures how readily the household substitutes between goods when their relative price changes.
+
+We use the **Cobb–Douglas** case, the limit as $\eta$ approaches one.
+$$U(f,o)=f^\alpha o^{1-\alpha},\qquad \alpha=0.30\ $$
+
+
+
+## Utility maximizing bundle
+
+An **indifference curve** joins baskets with the same utility. The **budget line** joins baskets that spend all income $Y$.
+
+:::::: {.columns}
+::::: {.column width="55%"}
+
+```{r}
+#| label: simple-household-budget
+#| fig-width: 6.2
+#| fig-height: 4.0
+#| out-width: 100%
+#| fig-alt: "Fish is horizontal and the other good is vertical. The household budget through both intercepts of 100 is tangent to an indifference curve at A, 30 fish and 70 other goods."
+draw_teaching_household("original")
+```
+
+:::::
+::::: {.column width="42%"}
+
+$p_F f+p_O o=Y$ gives the straight line slope $-p_F/p_O$. Here $Y=100$.
+
+Along an indifference curve the slope is $-MU_f/MU_o$. At **A**,
+$$\frac{MU_f}{MU_o}=\frac{\alpha}{1-\alpha}\frac{o}{f}=\frac{p_F}{p_O}.$$
+
+At equal prices the household buys **30 fish and 70 other goods**.
+
+:::::
+::::::
+
+
+## The cooking show changes tastes first
+
+A popular chef features a fish recipe. Model the broadcast as an **exogenous increase** in the taste weight $\alpha$ from 0.30 to 0.35.
+
+:::::: {.columns}
+::::: {.column width="55%"}
+
+```{r}
+#| label: simple-household-tastes
+#| fig-width: 6.2
+#| fig-height: 4.0
+#| out-width: 100%
+#| fig-alt: "The same budget is tangent to the original preference curve at A and to a new preference curve at B, five fish to the right."
+draw_teaching_household("tastes")
+```
+
+:::::
+::::: {.column width="42%"}
+
+Keep yesterday’s prices and income. The budget line stays put.
+
+**A** was the old choice $(30,70)$. With the new tastes, **B** is $(35,65)$ on the same budget.
+
+Firms still supply 30 fish. What has to adjust?
+
+:::::
+::::::
+
+
+## Why does the price of fish rise?
+
+The show raises fish’s share of the household budget from 30% to 35%. Demand shifts right.
+
+:::::: {.columns}
+::::: {.column width="58%"}
+
+```{r}
+#| label: simple-fish-demand-shift
+#| fig-width: 6.8
+#| fig-height: 4.2
+#| out-width: 100%
+#| fig-alt: "At a price of one, demand shifts right from A at 30 fish to B at 35. Supply still gives 30. The new demand curve meets supply at C, 31.55 fish at a price of 1.166."
+draw_teaching_fish_market()
+```
+
+:::::
+::::: {.column width="39%"}
+
+**At a price of 1**, firms offer 30 fish (A). The household wants 35 (B).
+
+That **five-fish shortage** pushes the price up. The household cuts back, and fish firms hire more workers.
+
+**At C**, firms sell all **31.55 fish** at a price of **1.166**.
+
+:::::
+::::::
+
+
+## Who can pay the next worker more?
+
+A higher fish price raises the value of a worker’s marginal product in fish. Each firm bids up to the **value of what its next worker produces**.
+
+:::::: {.columns}
+::::: {.column width="55%"}
+
+```{r}
+#| label: simple-employer-bids
+#| fig-width: 6.2
+#| fig-height: 4.0
+#| out-width: 100%
+#| fig-alt: "The new fish labor-demand curve crosses the other industry's labor bid at C, to the right of A. Total labor stays at 100."
+draw_teaching_labor()
+```
+
+:::::
+::::: {.column width="42%"}
+
+Both employers offer the same wage.
+$$p_F MP_{L,F}=w=p_O MP_{L,O}.$$
+
+Move right and fish gains a worker while the other industry loses one.
+
+**C** uses the clearing fish price of **1.166**. Fish hires **33.27** workers.
+
+:::::
+::::::
+
+
+## Why does fish use more labor per boat?
+
+Capital stays at 30. Competition bids up the rental on fish equipment as the fish price rises. The wage rises too, but by less.
+
+:::::: {.columns}
+::::: {.column width="55%"}
+
+```{r}
+#| label: simple-firm-after
+#| fig-width: 6.2
+#| fig-height: 4.0
+#| out-width: 100%
+#| fig-alt: "At A and C the same capital stock is used. C uses more labor and lies on a higher output isoquant, tangent to a flatter isocost."
+draw_teaching_firm(after = TRUE)
+```
+
+:::::
+::::: {.column width="42%"}
+
+At **A**, $w/r_F=1$. 
+
+At **C**, $w/r_F=0.524/0.645\approx0.81$.
+
+Here $L/K=(r_F/w)^{1/2}$. The flatter isocost is tangent to a higher isoquant at the fixed stock. With **33.27** workers the industry produces **31.55 fish**.
+
+:::::
+::::::
+
+
+## Further adjustments
+
+Keep the new tastes. Fish now costs 1.166 other goods, and higher wages and rentals put income at 105.11.
+
+:::::: {.columns}
+::::: {.column width="55%"}
+
+```{r}
+#| label: simple-household-clears
+#| fig-width: 6.2
+#| fig-height: 4.0
+#| out-width: 100%
+#| fig-alt: "With post-show tastes throughout, the old budget supports B; the new steeper budget supports C at 31.55 fish and 68.32 other goods."
+draw_teaching_household("clearing")
+```
+
+:::::
+::::: {.column width="42%"}
+
+**B** was the desired basket at old prices. The new budget is steeper, with a higher vertical intercept.
+
+At **C**, fish purchases are $0.35(105.11)/1.166=31.55$ (rounded).
+
+Firms deliver **31.55 fish and 68.32 other goods**. Both markets clear.
+
+:::::
+::::::
+
+
+## The market clearing price
+
+Try a labor allocation. Give $L_F$ workers to fish and $100-L_F$ to the other industry. Each firm’s CES function gives its output and marginal products.
+
+1. Set $p_O=1$. The other industry’s marginal product gives $w$. The fish firm needs $p_F=w/MP_{L,F}$ to offer that wage.
+2. Pay the household its wages and equipment rentals. Its chosen fish purchases are $f=\alpha Y/p_F$.
+3. Compare those purchases with fish output. Adjust $L_F$ until $Q_F=f$, then check that $Q_O=o$.
+
+**R.** Run [cooking-show.R](R/cooking-show.R). In section 3, try 30 fish workers. In section 4, solve for the price that closes the five-fish shortage and check both goods markets.
+
+
+## What does one labor guess tell us?
+
+In [cooking-show.R §3](R/cooking-show.R), run `allocation(35, alpha_after)`. Giving fish 35 workers leaves 65 for the other industry. At the common wage, what price must fish sell for to support that wage?
+
+```{r}
+#| label: root-trial-table
+trial_table <- trial_plans[, c("fish_labor", "fish_price", "fish_output", "fish_home")]
+trial_table <- cbind(trial_table, gap = trial_table[, "fish_output"] - trial_table[, "fish_home"])
+knitr::kable(trial_table, digits = c(0, 3, 2, 2, 2), row.names = FALSE,
+             col.names = c("Fish workers", "Fish price", "Fish produced", "Fish wanted", "Gap (fish)"))
+```
+
+With 30 workers, buyers want **5 more fish** than firms supply. With 35, firms have **2.31 fish left over**. Which direction should we move from each guess?
+
+
+## Where does the fish gap cross zero?
+
+:::::: {.columns}
+::::: {.column width="56%"}
+
+```{r}
+#| label: cooking-root
+#| fig-width: 6.3
+#| fig-height: 4.0
+#| out-width: 100%
+#| fig-alt: "Fish supply minus demand rises from minus 5 at 30 workers to plus 2.31 at 35. It crosses zero at 33.27 fish workers."
+plot_fish_gap()
+```
+
+:::::
+::::: {.column width="41%"}
+
+`fish_gap(L, alpha_after)` gives **fish produced minus fish wanted** at each labor guess.
+
+At **32.5** workers the gap is **−1.10**. Keep 32.5 to 35. Try **33.75** next. Its gap is **+0.66**. Which half still brackets zero?
+
+A **root** is a labor allocation where the gap is zero. Here it is **33.27 workers**.
+
+:::::
+::::::
+
+
+## What does R return at the root?
+
+```{r}
+#| echo: true
+#| output: false
+root <- uniroot(fish_gap, c(0, workers), alpha = alpha_after, tol = 1e-11)$root
+allocation(root, alpha_after)
+```
+
+```{r}
+#| label: closed-solve-table
+readout <- stages[c("fish_labor", "fish_price", "fish_output", "fish_home", "other_output", "other_home"), ]
+rownames(readout) <- c("Fish workers", "Price per fish", "Fish supplied", "Fish wanted",
+                       "Other goods supplied", "Other goods wanted")
+knitr::kable(readout, digits = 3, col.names = c("Before show", "New tastes, old prices", "New equilibrium"))
+```
+
+The root gives **workers**. `allocation()` gives the **price** they imply. Check both goods markets by comparing supply and demand in the last column.
+
+
+## Two extensions
+
+1. Imports and exports. A foreign buyer orders **four fish per period** at the domestic fish price. The proceeds buy imports of the other good at $p_O=1$.
+2. Government purchases. A school buys **two fish per period** at the domestic fish price. A lump-sum household tax pays the whole bill.
+
+
+## Trade changes two goods balances
+
+```{r}
+#| include: false
+invisible(capture.output(source("R/cooking-show-extensions.R", local = TRUE)))
+```
+
+**Fix the contract.** The buyer takes $X=4$ fish per period at the clearing fish price $p_F$. Exports join private fish purchases $f$.
+
+$$Q_F=f+X.$$
+
+**Close the foreign account.** Spend all export receipts on imports $M$ of the other good. Its import price is one. With balanced trade, $M=p_F X$.
+
+$$o=Q_O+M.$$
+
+The contract fixes **how many fish leave**. The domestic fish price adjusts, so the **quantity of imports** can change.
+
+
+## How do domestic and imported goods combine?
+
+:::::: {.columns}
+::::: {.column width="53%"}
+
+```{r}
+#| label: cooking-origin-choices
+#| fig-width: 6.1
+#| fig-height: 3.85
+#| out-width: 100%
+#| fig-alt: "Both curves give ten usable units at five domestic and five imported. The teaching model's straight line permits one-for-one replacement. The dashed CES curve gets steeper when domestic units are scarce."
+draw_origin_choices()
+```
+
+:::::
+::::: {.column width="44%"}
+
+**In this model**, $o=D+M$. One domestic unit ($D$) and one import ($M$) serve the same purpose. Every point on the straight line delivers 10 units.
+
+**When origin matters**, a CES function can allow imperfect substitution. The dashed example uses $q=2\sqrt{DM}$. As domestic units become scarce, replacing another one takes more imports.
+
+:::::
+::::::
+
+The Vietnam processor later distinguishes agricultural inputs by origin (the **Armington assumption**).
+
+
+## Add the export order in R
+
+Run section 1 of [cooking-show-extensions.R](R/cooking-show-extensions.R). Start at the labor allocation that cleared the closed economy.
+
+```{r}
+#| echo: true
+trade_gap <- function(fish_labor) {
+  fish_gap(fish_labor, alpha_after) - fish_exports
+}
+trade_gap(after_show[["fish_labor"]])
+```
+
+The new buyer creates a **four-fish shortage** at that allocation. The function now solves $Q_F-f-X=0$.
+
+```{r}
+#| echo: true
+#| output: false
+trade_labor <- uniroot(trade_gap, c(0, workers), tol = 1e-11)$root
+with_trade <- trade_allocation(trade_labor)
+```
+
+`trade_gap()` subtracts four from the old fish balance. `trade_allocation()` values the exports at the new price to find imports. The new root is **36.37 fish workers**.
+
+
+## Where do the four exported fish come from?
+
+At the clearing price of 1.343, firms produce **32.88 fish** and households buy **28.88**. The horizontal arrow shows the difference.
+
+:::::: {.columns}
+::::: {.column width="55%"}
+
+```{r}
+#| label: teaching-trade-frontier
+#| fig-width: 6.2
+#| fig-height: 3.7
+#| out-width: 100%
+#| fig-alt: "The domestic production frontier shows fish versus other goods. From production, exporting four fish moves left and importing 5.37 other goods moves up to the consumption bundle."
+draw_teaching_trade()
+```
+
+:::::
+::::: {.column width="42%"}
+
+Compared with the closed economy, firms produce **1.33 more fish** and the household buys **2.67 fewer**.
+
+The four exports pay for **5.37 imports** of the other good. Follow the vertical arrow to the basket the household consumes.
+
+:::::
+::::::
+
+
+## Who pays for the school’s two fish?
+
+Keep the export contract. The school orders **$G=2$ fish per period**. The government balances its budget by collecting a lump-sum tax $T$ from the household.
+
+$$T=p_F G,\qquad Q_F=f+X+G.$$
+
+The household chooses how to spend its **disposable income**.
+
+$$f=\frac{0.35(Y-T)}{p_F},\qquad o=0.65(Y-T).$$
+
+The school fixes a **quantity**. The fish price determines its bill and the tax. Export receipts still pay for imports.
+
+
+## How does collecting the tax change private demand?
+
+Freeze prices and earnings at the **trade equilibrium**. With $p_F=1.343$, two school fish cost **2.686** units of household income.
+
+:::::: {.columns}
+::::: {.column width="53%"}
+
+```{r}
+#| label: cooking-school-budget
+#| fig-width: 6.1
+#| fig-height: 3.7
+#| out-width: 100%
+#| fig-alt: "At the trade price, the tax shifts the budget line inward in parallel. The household moves from 28.88 to 28.18 fish."
+draw_school_budget()
+```
+
+:::::
+::::: {.column width="43%"}
+
+The budget line shifts inward. The household cuts private fish purchases by
+$$\frac{0.35T}{p_F}=0.35G=0.70.$$
+
+At the old price, the school wants **2 fish** and the household gives up **0.70**. That leaves a shortage of **1.30 fish**.
+
+:::::
+::::::
+
+
+## Add the school and its tax in R
+
+In [section 2 of the R script](R/cooking-show-extensions.R), update private purchases at each trial price before counting the school’s order.
+
+```{r}
+#| echo: true
+school_allocation <- function(fish_labor) {
+  s <- trade_allocation(fish_labor)
+  tax <- s[["fish_price"]] * school_order
+  s[c("fish_home", "other_home")] <-
+    purchases(alpha_after, s[["income"]] - tax, s[["fish_price"]])
+  c(s, school = school_order, tax = tax)
+}
+```
+
+```{r}
+#| echo: true
+#| output: false
+school_gap(trade_labor)
+school_labor <- uniroot(school_gap, c(0, workers), tol = 1e-11)$root
+with_school <- school_allocation(school_labor)
+```
+
+`school_gap()` subtracts **private purchases, exports and school meals** from fish output. At the trade root it gives **−1.30 fish**. At **37.49 fish workers**, it gives zero.
+
+
+## Where do the two school fish come from?
+
+With trade and school purchases together, the fish price reaches **1.412** and the tax reaches **2.82** units of the other good.
+
+:::::: {.columns}
+::::: {.column width="55%"}
+
+```{r}
+#| label: teaching-school-purchases
+#| fig-width: 6.2
+#| fig-height: 3.7
+#| out-width: 100%
+#| fig-alt: "Stacked bars assign all fish output to private households, exports and the school. With trade, households buy 28.88 and four are exported. With school meals, households buy 27.33, four are exported and two go to school."
+draw_teaching_school()
+```
+
+:::::
+::::: {.column width="42%"}
+
+**Production rises by 0.45 fish**, from 32.88 to 33.33. The household releases the other **1.55** by reducing its private purchases.
+
+Of 33.33 fish, **27.33** go to the household, **4** to the foreign buyer and **2** to the school.
+
+:::::
+::::::
+
+
+## How did each new buyer move the root?
+
+:::::: {.columns}
+::::: {.column width="57%"}
+
+```{r}
+#| label: cooking-extension-roots
+#| fig-width: 6.6
+#| fig-height: 4.0
+#| out-width: 100%
+#| fig-alt: "Three fish-gap curves cross zero at 33.27 workers after the show, 36.37 with exports and 37.49 with school meals. The export order lowers the gap by four fish and the school lowers it a further 1.30."
+draw_extension_roots()
+```
+
+:::::
+::::: {.column width="40%"}
+
+Read straight **down** at a fixed labor allocation. The foreign buyer wants four fish. The tax-financed school adds net demand for another 1.30 fish.
+
+Then read **across the zero line**. Fish needs **33.27**, then **36.37**, then **37.49 workers** to meet all purchases.
+
+:::::
+::::::
+
+
+## From the cooking show to the Vietnam fish order
+
+In Vietnam a foreign buyer orders **1,000 additional kg of processed fish each week**. Household tastes stay fixed. The experiment changes export demand.
+
+| In the two-good economy | In the Vietnam R model |
+|:---|:---|
+| Two firms hire from one workforce | Seven industries compete for labor and each keeps its capital |
+| The household buys two final goods | Households and industries buy domestic and imported goods |
+| Fish pays for imports of one good | Import payments equal export receipts plus a fixed net transfer |
+| A household tax pays for school fish | A household tax balances fixed public and investment purchases after other receipts |
+
+Which industry receives the order, and which supplies its raw fish?
+
+
+## How large is the fish order?
+
+At 1,000 kg per week for 52 weeks, the buyer takes **52,000 kg per year**. At an illustrative 2023 producer price of **100,000 VND/kg**, the order is worth
+
+$$52{,}000\times100{,}000=5.2\text{ billion VND}=0.0052\text{ trillion VND}.$$
+
+Enter that quantity, valued at the benchmark price, in **domestic food exports**. Vietnamese farms and fisheries receive orders when processors buy inputs. The foreign buyer pays the new food price in each CGE run.
+
+::: {.prompt}
+**R §1.** Open [fish-order.R](R/fish-order.R) and run “Price the order.” How many **million** VND will we enter in the food row?
+:::
+
+
+## Follow the payments in Excel
+
+Open the [2023 social accounting matrix (SAM)](data/vietnam-2023-teaching-sam.csv) in Excel. Read **down a column** to see whom an account pays and **across a row** to see who pays it. Entries are annual trillion VND.
+
+| Find in Excel | Follow the money |
+|:---|:---|
+| **D2 and D9**, food column | How much does food spend on Vietnamese and imported agriculture? |
+| **D16, then P18** | Follow a processor’s wage payment. Who receives the labor income from all seven industries? |
+| **U4**, food row | Where will we add the foreign buyer’s order? |
+
+::: {.prompt}
+**R §2.** Read those accounts from the same CSV. Check that each account balances, then use its domestic input coefficients for the open IO comparison.
+:::
+
+
+## What has to balance after the order?
+
+Open IO calls for **12,099.1 million VND** of extra output at 2023 prices. A CGE **closure** specifies what we hold fixed and what can adjust.
+
+| Where to look | What we hold fixed | What adjusts |
+|:---|:---|:---|
+| Firms and workers | Sector capital and national labor supply | Rentals, the common wage and hiring by industry |
+| Producers | Input recipes in the first run | Selling prices  |
+| Government and household | Quantities bought for public use and investment | The household tax, income and purchases |
+| Goods and trade | Export quantities, import prices and the net transfer | Each good clears. Import payments equal export receipts plus the transfer. |
+
+
+## Follow a trial price through the Vietnam model
+
+Run the numbered sections of [fish-order.R](R/fish-order.R) in order. Each block answers a question you just solved with two goods.
+
+| R section | What to inspect before the model clears |
+|:---|:---|
+| §§3–4 · Firms and labor | Raise only the food rental. Why does food use more labor, and who has released it? |
+| §5 · Producer prices | Compare food’s unit cost with its selling price at the trial prices. |
+| §§6–7 · Government and household | Raise the services price. Who finances the public bill, and what happens to private purchases? |
+| §§8–9 · Goods and trade | Place the order at the old prices. Which domestic good is short? Do foreign payments balance? |
+
+
+## Which equations does R solve together?
+
+Guess **seven domestic prices, seven sector rentals and one wage**. At each guess, compute the firms’ production plans, public tax and household purchases.
+
+| Conditions the solver tests | Number |
+|:---|---:|
+| Producer price equals unit cost in each industry | 7 |
+| Domestic output equals all buyers’ orders for each good | 7 |
+| Total labor demand equals the fixed national workforce | 1 |
+
+Capital clearing is already in each firm’s output rule. The tax and consumption rules balance the two budgets. The foreign balance gives us a separate check on the solution.
+
+::: {.prompt}
+**R §10.** Follow one price guess through `economy()`. With zero extra exports, do both sourcing rules recover 2023 from a different starting guess?
+:::
+
+
+## Place the order with fixed sourcing
+
+In the first CGE run, each unit of food requires the same domestic and imported inputs as in 2023. Labor can move and producer prices can change.
+
+::: {.prompt}
+**R §11.** Inspect `guess$eq` at the old prices. Run the order with `trace = TRUE`. Which gap starts largest? Compare `guess$checks` with `fixed$checks` after prices adjust.
+:::
+
+::: {.fragment}
+At the first guess the food market is short **5,200 million VND**. The largest scaled gap falls from $3.48\times10^{-6}$ to below $10^{-15}$. Now we can ask who supplied the workers and who gave up food.
+:::
+
+
+## Where did the labor come from?
+
+Apply the order with fixed sourcing. Changes in annual labor use, million VND at the 2023 wage.
+
+```{r}
+#| fig-width: 10.8
+#| fig-height: 3.55
+#| out-width: 94%
+#| fig-alt: "Food gains 658 and agriculture gains 607. Services release 925 and the remaining four sectors together release about 341 million VND of labor at 2023 wages."
+invisible(capture.output(source("R/fish-order.R", local = TRUE)))
+change <- sort((fixed$labor - labor0) * million)
+lab <- c(ag="Agriculture", mine_util="Mining and utilities", food="Food",
+         other_mfg="Other manufacturing", construction="Construction",
+         trade_transport="Trade and transport", services="Other services")
+par(mar = c(2.4, 10.3, .15, .5), mgp = c(1.8, .45, 0), tcl = -.2,
+    las = 1, family = "sans", xaxs = "i", fg = "#405563", col.axis = "#182c3a")
+y <- barplot(change, horiz = TRUE, names.arg = lab[names(change)], axes = FALSE,
+             xlim = c(-1130, 880), space = .38, border = NA,
+             col = ifelse(change > 0, "#176b87", "#9c5232"))
+abline(v = 0, col = "#405563")
+axis(1, at = seq(-1000, 750, by = 250))
+text(change, y, sprintf("%+.1f", change), pos = ifelse(change >= 0, 4, 2), cex = .91)
+```
+
+Food and agriculture gain 1,265.2 million VND of labor at the benchmark wage. Employment falls most in other services.
+
+
+## How can shipments rise faster than production?
+
+Open IO gave **5,758.3 million VND** of additional food output. With scarce labor, the same **5,200.0 million VND** order raises food output by **3,563.9 million**, all at 2023 prices. Intermediate buyers use **275.7 million** more. Public purchases stay fixed.
+
+::: {.prompt}
+Use the food market balance to find the change in household purchases of domestic food.
+:::
+
+::: {.fragment}
+$$\Delta c_f=3{,}563.9-5{,}200.0-275.7=-1{,}911.8.$$
+
+Households release some of the food the foreign buyer receives.
+:::
+
+
+## Let the processor choose its agricultural supplier
+
+Give food processors the same agricultural composite per unit of food. How much domestic agriculture $D$ and imported agriculture $M$ will they buy if domestic inputs get cheaper?
+
+:::::: {.columns}
+::::: {.column width="55%"}
+
+```{r}
+#| label: farm-sourcing-isoquants
+#| fig-width: 6.5
+#| fig-height: 3.65
+#| out-width: 100%
+#| fig-alt: "The fixed-proportions isoquant has a corner at the benchmark bundle A. With unit substitution elasticity a smooth isoquant goes through A. At a lower domestic input price the least-cost bundle B uses more domestic and less imported agriculture for the same composite."
+draw_sourcing_choice()
+```
+
+:::::
+::::: {.column width="42%"}
+
+
+**Fixed sourcing.** The cheapest bundle stays at the corner **A**.
+
+**Switching.** The flatter isocost touches the smooth isoquant at **B**. The same composite uses less imported agriculture.
+
+**R §12.** The sketch halves $p_D$. Check the solved price in `switching`.
+:::::
+::::::
+
+
+## What changes when sourcing responds to prices?
+
+| Food sector outcome | Fixed recipe | Switching |
+|:---------------------------------------------------------|--------------------:|--------------------:|
+| Additional domestic farm orders, million 2023 VND | +1,898.7 | +1,957.8 |
+| Additional imported farm orders, million 2023 VND | +139.2 | +70.7 |
+| Imported share at 2023 prices, % | 6.828467 | 6.828459 |
+| Imported share at current prices, % | 6.828475 | 6.828467 |
+| Additional food output, million 2023 VND | +3,563.9 | +3,547.7 |
+
+Imports rise in both runs. Switching sends **59.2 million VND** more orders to domestic farm suppliers than the fixed recipe does.
+
+
+## Compare all three answers for domestic production
+
+[Results at the same prices]{.section-label}
+
+Changes in annual output at common 2023 producer prices, million VND.
+
+::: {.ledger}
+
+| Industry | Open IO | Fixed sourcing | Switching |
+|:---|---:|---:|---:|
+| Agriculture, forestry and fishing | +3,822.5 | +1,267.0 | +1,318.1 |
+| Mining and utilities | +302.1 | −290.1 | −295.3 |
+| Food, beverages and tobacco | +5,758.3 | +3,563.9 | +3,547.7 |
+| Other manufacturing | +1,097.8 | −705.9 | −717.0 |
+| Construction | +54.9 | −20.1 | −20.3 |
+| Trade, transport and storage | +785.9 | −90.1 | −93.7 |
+| Other services | +277.5 | −1,469.6 | −1,493.1 |
+| **Gross output** | **+12,099.1** | **+2,255.1** | **+2,246.4** |
+
+:::
+
+
+## The external account still balances
+
+Annual values at each run's prices, trillion VND in common import-price units.
+
+| | Benchmark | Fixed sourcing | Switching |
+|:---|---:|---:|---:|
+| Import payments | 8,160.854015 | 8,160.852489 | 8,160.852396 |
+| Export receipts | 8,713.617883 | 8,713.616357 | 8,713.616264 |
+| Net transfer | −552.763868 | −552.763868 | −552.763868 |
+
+At the new price the extra fish earns **5,199.997 million VND** in the fixed run. Repricing the original export basket reduces its receipts by **6,726.171 million**. Total receipts fall.
+
+
+## How would you answer a provincial official?
+
+“An export order generates **12,099.1 million VND of gross output** in the IO calculation. Can we tell local families they will be better off?”
+
+| National CGE outcome | Fixed sourcing | Switching |
+|:-------------------------------------------------------|----------------------:|----------------------:|
+| Money wage, change in parts per million | −2.002 | −2.029 |
+| Cost-of-living index, change in parts per million | −1.318 | −1.337 |
+| Real wage, change in parts per million | −0.684 | −0.692 |
+| Real consumption, change in million 2023 VND | −6,697.5 | −6,790.2 |
+
+::: {.prompt}
+Which number answers a question about purchasing power? Whose spending does it measure, and what evidence would you need for the province?
+:::
+
+
+## Optional practice with sourcing elasticities
+
+**R §13.** Hold the labor–capital elasticity at **0.5**. Try a sourcing elasticity of 3. Can the food industry expand while ordering less imported agriculture?
+
+| Sourcing elasticity | Additional imported agriculture, million 2023 VND |
+|:---|---:|
+| 0 (fixed recipe) | +139.2 |
+| 0.5 | +105.1 |
+| 1 (lecture switching run) | +70.7 |
+| 3 | −69.3 |
+
+At the highest elasticity, substitution toward Vietnamese suppliers outweighs the increase in food production. The benchmark spending shares alone cannot determine which response applies.
+
+
+## Optional practice with a smaller buyer
+
+The buyer takes **500 kg per week**, at the same illustrative 2023 unit price.
+
+1. Find the annual value and the first domestic agricultural order in open IO.
+2. Run the CGE model with supplier switching. Read the food output change in million 2023 VND.
+3. Check the external account. Can the new food sales tell you how real consumption changed?
+
+```r
+smaller <- run(extra_food = order/2, sigma_source = 1)
+smaller$checks
+```

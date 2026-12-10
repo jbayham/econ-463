@@ -183,6 +183,21 @@
     Supplemental reading:
       - source: hewings
         selection: "§7.4 (labor-market links)."
+  materials:
+    - title: "Lecture slides"
+      url: slides.html
+    - title: "Worked examples reader (web)"
+      url: reader.html
+    - title: "Worked examples reader (PDF)"
+      url: reader.pdf
+    - title: "Cooking show: solve the closed economy (R)"
+      url: R/cooking-show.R
+    - title: "Cooking show: add trade and government purchases (R)"
+      url: R/cooking-show-extensions.R
+    - title: "Vietnam fish order exercise (R)"
+      url: R/fish-order.R
+    - title: "Balanced 2023 Vietnam teaching SAM (CSV)"
+      url: data/vietnam-2023-teaching-sam.csv
 
 - title: "Module 8: Integrated Regional Application and Policy Evaluation"
   dirname: modules/08-policy

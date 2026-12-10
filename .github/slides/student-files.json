@@ -30,5 +30,9 @@
   "06-input-output": {
     "slides.html": "67c5cf62938299bc8def0e1bb0d587c0a91bf3d3a8a6b92f2a3391fee400833c",
     "slides.qmd": "591c81ffccbf8405851afad9e40e818fa2699a707d8829a87f6ee7cb4c6708ec"
+  },
+  "07-cge": {
+    "slides.html": "16ea3a17a18a4fbccaf4987580bb028c166b5e2ee33f30bfc9176e2797dbef20",
+    "slides.qmd": "bf607ed7aa0cd500bde6403cc48fdef5c3e87bde5a63bd44f4a190e9e86306e6"
   }
 }
