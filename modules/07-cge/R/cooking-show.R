@@ -7,6 +7,7 @@
 workers <- 100
 fish_capital <- 30
 other_capital <- 70
+inc <- 100
 
 # Both firms use CES production with equal weights and elasticity 0.5.
 # The marginal products tell us what one more worker or unit of equipment adds.
@@ -18,12 +19,14 @@ print(c(fish = output(30, fish_capital), other = output(70, other_capital)))
 # 2. What changes when the cooking show airs? ----
 # The Cobb–Douglas household spends share alpha of its income on fish.
 purchases <- function(alpha, income, fish_price) {
-  c(fish = alpha * income / fish_price, other = (1 - alpha) * income)
+  c(fish = alpha * income / fish_price, 
+    other = (1 - alpha) * income)
 }
+
 alpha_before <- .30
 alpha_after <- .35
-old_plan <- purchases(alpha_before, income = 100, fish_price = 1)
-show_plan <- purchases(alpha_after, income = 100, fish_price = 1)
+old_plan <- purchases(alpha = alpha_before, income = inc, fish_price = 1)
+show_plan <- purchases(alpha = alpha_after, income = inc, fish_price = 1)
 print(rbind(old_plan, show_plan))  # Still only 30 fish on offer. How many more are wanted?
 
 # 3. Try a fish labor allocation and measure the shortage ----
@@ -39,14 +42,21 @@ allocation <- function(fish_labor, alpha) {
 
   # Each firm also pays the household for its industry-specific equipment.
   fish_rent <- fish_price * mp_capital(fish_labor, fish_capital)
-  other_rent <- mp_capital(other_labor, other_capital)
+  other_rent <- mp_capital(other_labor, other_capital) #price is normalized to 1
   income <- wage * workers + fish_rent * fish_capital + other_rent * other_capital
   basket <- purchases(alpha, income, fish_price)
 
-  c(fish_labor = fish_labor, other_labor = other_labor, wage = wage,
-    fish_price = fish_price, fish_rent = fish_rent, other_rent = other_rent,
-    income = income, fish_output = fish_output, other_output = other_output,
-    fish_home = basket[["fish"]], other_home = basket[["other"]])
+  c(fish_labor = fish_labor, 
+    other_labor = other_labor, 
+    wage = wage,
+    fish_price = fish_price, 
+    fish_rent = fish_rent, 
+    other_rent = other_rent,
+    income = income, 
+    fish_output = fish_output, 
+    other_output = other_output,
+    fish_home = basket[["fish"]], 
+    other_home = basket[["other"]])
 }
 
 # A negative gap means the household wants more fish than firms produce.
@@ -68,6 +78,7 @@ print(fish_gap(32.5, alpha_after))
 equilibrium <- function(alpha) {
   fish_labor <- uniroot(fish_gap, c(0, workers), alpha = alpha, tol = 1e-11)$root
   s <- allocation(fish_labor, alpha)
+  
   # We solved the fish market. Check the other good and the household budget too.
   stopifnot(abs(s[["fish_output"]] - s[["fish_home"]]) < 1e-8,
             abs(s[["other_output"]] - s[["other_home"]]) < 1e-8,
