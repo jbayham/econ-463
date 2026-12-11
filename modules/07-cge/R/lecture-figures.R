@@ -322,6 +322,25 @@ draw_teaching_labor <- function() {
          lwd = 2, cex = .88, bty = "n")
 }
 
+draw_teaching_boat_rental <- function() {
+  boats <- seq(22, 40, length.out = 200)
+  bid <- function(equilibrium, boats) {
+    equilibrium[["fish_price"]] * mp_capital(equilibrium[["fish_labor"]], boats)
+  }
+  rents <- c(before_show[["fish_rent"]], after_show[["fish_rent"]])
+  micro_axes(range(boats), c(.32, .86), "Fishing boats", "Rental per boat (other goods)",
+             c(22, 26, 30, 34, 38), c(.35, .5, round(rents[2], 3), .80))
+  abline(v = fish_capital, col = "#374c58", lwd = 2)
+  text(fish_capital + .35, .838, "Fixed fleet", adj = 0)
+  segments(min(boats), rents, fish_capital, rents, col = "#819098", lty = 3)
+  lines(boats, bid(before_show, boats), col = "#586675", lty = 2, lwd = 2)
+  lines(boats, bid(after_show, boats), col = "#176b87", lwd = 3)
+  text(36, bid(before_show, 36) - .032, "Demand before show", pos = 1, col = "#586675")
+  text(36, bid(after_show, 36) + .032, "Demand after show", pos = 3, col = "#176b87")
+  points(rep(fish_capital, 2), rents, pch = 19)
+  text(fish_capital + .3, rents + .02, c("A", "C"), adj = 0, font = 2)
+}
+
 draw_origin_choices <- function() {
   cooking_axes(c(0, 11), c(0, 11), "Domestic units", "Imported units")
   # Two technologies scaled to give 10 usable units at (5, 5).

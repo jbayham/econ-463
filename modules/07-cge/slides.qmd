@@ -365,6 +365,33 @@ Move right and fish gains a worker while the other industry loses one.
 ::::::
 
 
+## Why do boat rentals rise more than wages?
+
+Fishing firms can hire workers from the other industry. The fleet stays at **30 boats** as fishing employment rises from **30 to 33.27 workers**.
+
+:::::: {.columns}
+::::: {.column width="55%"}
+
+```{r}
+#| label: simple-boat-rental
+#| fig-width: 6.2
+#| fig-height: 4.0
+#| out-width: 100%
+#| fig-alt: "Before and after the show, boat demand intersects a fixed supply of 30 boats. The higher demand raises the rental from 0.500 at A to 0.645 at C."
+draw_teaching_boat_rental()
+```
+
+:::::
+::::: {.column width="42%"}
+
+**An extra boat** adds more fish when there are more hands to crew it. Each fish also sells for more. Firms bid the rental $r_F=p_F MP_{K,F}$ up **29.0%**.
+
+**An extra worker** shares the same boats and adds fewer fish. The higher fish price still lifts the common wage $w=p_F MP_{L,F}$ by **4.8%**.
+
+:::::
+::::::
+
+
 ## Why does fish use more labor per boat?
 
 Capital stays at 30. Competition bids up the rental on fish equipment as the fish price rises. The wage rises too, but by less.
