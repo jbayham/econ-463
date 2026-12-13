@@ -9,6 +9,23 @@ import decks
 
 
 class DeckPrivacyTests(unittest.TestCase):
+    def test_staged_release_preserves_classroom_notes_and_public_footer(self):
+        source = ("---\ntitle: Test\n---\n## Today\n::: {.notes}\nAnswer\n:::\n\n"
+                  "## Tomorrow {.hold-from-here}\n::: {.notes}\nPrivate\n:::\n## Later\n")
+        qmd, count = decks.split_source(source)
+        html = decks.SlideHTML(
+            '<div class="slides"><section>Today<aside class="notes">Answer</aside></section>'
+            '<section class="slide level2 hold-from-here">Tomorrow<aside class="notes">Private</aside></section>'
+            '<section>Later</section></div><script>start()</script>')
+        self.assertEqual(html.count, count)
+        self.assertEqual(decks.released_source(qmd, html), "---\ntitle: Test\n---\n## Today\n")
+        self.assertEqual(html.student(), '<div class="slides"><section>Today</section></div><script>start()</script>')
+        self.assertIn("Private", html.without(html.comments))
+        with self.assertRaisesRegex(ValueError, "hold-from-here"):
+            decks.released_source(qmd, decks.SlideHTML("<section>Today</section>"))
+        with self.assertRaisesRegex(ValueError, "hold-from-here"):
+            decks.released_source("## Today\n", html)
+
     def test_failed_render_preserves_both_decks_and_keeps_temporary_output_private(self):
         with TemporaryDirectory() as tmp, patch.object(decks, "PRIVATE", Path(tmp) / "private"), \
                 patch.object(decks, "PUBLIC", Path(tmp) / "public"):

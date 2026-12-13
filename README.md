@@ -33,7 +33,9 @@ python3 .github/slides/decks.py build 03-measurement
 python3 .github/slides/decks.py check 03-measurement
 ```
 
-The build writes the classroom HTML beside the master. It produces the student HTML by removing speaker notes from that same render, and it writes a student Quarto source with notes and draft comments removed. The Modules page links to `modules/<module>/slides.html`. The parity check compares the complete HTML and source of each pair and checks that the instructor render retained the source’s note blocks.
+The build writes the classroom HTML beside the master. It produces the student HTML by removing speaker notes from that same render, and it writes a student Quarto source with notes and draft comments removed. The Modules page links to `modules/<module>/slides.html`. The parity check compares the released HTML and source of each pair and checks that the instructor render retained the source’s note blocks.
+
+To release part of a flat Reveal deck, put `{.hold-from-here}` at the end of the first unreleased `##` heading in the instructor source. The classroom deck keeps every slide. Both student files stop before that heading. Move the marker forward or remove it and rebuild to release more slides.
 
 For class, serve the instructor directory on this computer:
 

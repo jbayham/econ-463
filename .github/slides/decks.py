@@ -20,6 +20,7 @@ FILES = ("slides.qmd", "slides.html")
 COMMENTS = re.compile(r"<!--.*?-->", re.S)
 DIV = re.compile(r"^ {0,3}(:{3,})[ \t]*(.*?)[ \t]*$")
 NOTE_CLASS = re.compile(r"(?:^|[\s{])\.notes(?=[\s}]|$)")
+HOLD = re.compile(r"(?m)^## [^\n]+ \{\.hold-from-here\}[ \t]*$")
 NOTE_ATTR = re.compile(r"""\s+data-notes\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)""", re.I)
 
 
@@ -88,6 +89,7 @@ class SlideHTML(HTMLParser):
         self.lines = [0] + [m.end() for m in re.finditer("\n", source)]
         self.cuts = []
         self.comments = []
+        self.hold_start = self.hold_end = None
         self.note_tag = None
         self.depth = 0
         self.count = 0
@@ -105,6 +107,10 @@ class SlideHTML(HTMLParser):
             self.depth += tag == self.note_tag
             return
         attrs = dict(attrs)
+        if tag == "section" and "hold-from-here" in (attrs.get("class") or "").split():
+            if self.hold_start is not None:
+                raise ValueError("Use only one hold-from-here slide per deck")
+            self.hold_start = self.source_index()
         if "notes" in (attrs.get("class") or "").split():
             self.note_tag, self.start, self.depth = tag, self.source_index(), 1
             self.count += 1
@@ -119,6 +125,8 @@ class SlideHTML(HTMLParser):
             raise ValueError("Disable embedded Quarto source before sharing the slides")
 
     def handle_endtag(self, tag):
+        if tag == "section" and self.hold_start is not None and not self.note_tag:
+            self.hold_end = self.source.index(">", self.source_index()) + 1
         if self.note_tag == tag:
             self.depth -= 1
             if not self.depth:
@@ -139,7 +147,24 @@ class SlideHTML(HTMLParser):
         return "".join(parts) + self.source[end:]
 
     def student(self):
-        return self.without(self.cuts + self.comments)
+        cuts = self.cuts + self.comments
+        if self.hold_start is not None:
+            if self.hold_end is None:
+                raise ValueError("Unclosed held slide")
+            # Drop whole slides, including any notes inside them. Keep the Reveal footer.
+            cuts = [(a, b) for a, b in cuts if b <= self.hold_start or a >= self.hold_end]
+            cuts.append((self.hold_start, self.hold_end))
+        return self.without(cuts)
+
+
+def released_source(qmd, classroom):
+    """For a staged release, match the first held heading to its rendered section."""
+    markers = list(HOLD.finditer(qmd))
+    if len(markers) != int(classroom.hold_start is not None):
+        raise ValueError("Expected the same single hold-from-here marker in source and render")
+    if not markers:
+        return qmd
+    return qmd[:markers[0].start()].rstrip("\n") + "\n"
 
 
 def resources():
@@ -179,16 +204,18 @@ def build(name):
         raise ValueError(f"{name}: source changed during rendering; rerun build")
     if html.count != expected_notes:
         raise ValueError(f"{name}: expected {expected_notes} instructor notes, found {html.count}")
+    qmd = released_source(qmd, html)
+    student_html = html.student()
     # Retired slide drafts are comments, not presenter notes. Omit them from both HTMLs.
     write(master / FILES[1], html.without(html.comments))
     write(target / FILES[0], qmd)
-    write(target / FILES[1], html.student())
+    write(target / FILES[1], student_html)
     write(master / ".built-from", digest(source))
     return {f: digest((target / f).read_text()) for f in FILES}
 
 
 def check_student(name, hashes, qmd, html):
-    if split_source(qmd)[0] != qmd or SlideHTML(html).student() != html:
+    if HOLD.search(qmd) or split_source(qmd)[0] != qmd or SlideHTML(html).student() != html:
         raise ValueError(f"{name}: notes or private comments in a student file")
     for filename, text in zip(FILES, (qmd, html)):
         if hashes.get(filename) != digest(text):
@@ -201,11 +228,12 @@ def check_pair(name, qmd, html):
     clean, expected_notes = split_source(original)
     if classroom.count != expected_notes:
         raise ValueError(f"{name}: expected {expected_notes} instructor notes, found {classroom.count}")
-    if clean != qmd or classroom.comments or classroom.student() != html:
+    if released_source(clean, classroom) != qmd or classroom.comments or classroom.student() != html:
         raise ValueError(f"{name}: the instructor and student versions differ outside notes")
     if (master / ".built-from").read_text() != digest(original):
         raise ValueError(f"{name}: the instructor source has changed; rebuild the pair")
-    print(f"{name}: same content, {classroom.count} instructor note containers/attributes")
+    scope = "same released content" if classroom.hold_start is not None else "same content"
+    print(f"{name}: {scope}, {classroom.count} instructor note containers/attributes")
 
 
 def check(name, hashes, public_only):

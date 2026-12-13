@@ -176,7 +176,7 @@
 
 - title: "Module 7: Regional CGE Modeling and Model Comparison"
   dirname: modules/07-cge
-  desc: "What happens to fish prices and wages when a cooking show changes what households want to buy? Solve a two-good computable general equilibrium (CGE) model in R, then add trade and government purchases. Use Vietnam’s 2023 data to compare what input-output analysis and CGE predict for the same fish export order."
+  desc: "How does a cooking show change fish prices and wages? Start on page 11 of the reader and solve the two-good CGE model in R. For slides 32–39, run section 1 of the intermediate inputs script to see what changes when the firms buy from each other."
   readings:
     Required reading:
       - source: hewings
@@ -185,20 +185,18 @@
       - source: hewings
         selection: "§7.4 (labor-market links)."
   materials:
-    - title: "Lecture slides"
+    - title: "Lecture slides (1–39)"
       url: slides.html
     - title: "Worked examples reader (web)"
-      url: reader.html
+      url: reader.html#two-good-economy
     - title: "Worked examples reader (PDF)"
       url: reader.pdf
     - title: "Cooking show: solve the closed economy (R)"
       url: R/cooking-show.R
-    - title: "Cooking show: add trade and government purchases (R)"
+    - title: "Cooking show: intermediate inputs (R)"
       url: R/cooking-show-extensions.R
-    - title: "Vietnam fish order exercise (R)"
-      url: R/fish-order.R
-    - title: "Vietnam fish order data: 2023 social accounting matrix (CSV)"
-      url: data/vietnam-2023-teaching-sam.csv
+    - title: "Cooking show: lecture graphs (optional R script)"
+      url: R/lecture-figures.R
 
 - title: "Module 8: Integrated Regional Application and Policy Evaluation"
   dirname: modules/08-policy
