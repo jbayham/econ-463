@@ -1,4 +1,8 @@
-# Module 7 | Two fish taxes, slides 40–54
+# Module 7 | Two fish taxes, slides 40–55
+# Work through sections 2a and 2b in order. Replace each numbered stop(...)
+# with your R expression. Run the whole function definition after editing it.
+# Sourcing stops at the first unfinished task. Fill it in and rerun the section.
+#
 # CGE-intermediate.R loads CGE-base.R and solves the economy with purchased inputs.
 # Keep that solution if you have already run it in this session.
 if (!exists("inputs_sam", inherits = FALSE)) {
@@ -17,17 +21,21 @@ old_payroll <- with_inputs[["wage"]] * input_labor
 trial_rate <- gov_other / old_payroll
 trial_budget <- with_inputs[["income"]] - trial_rate * old_payroll
 trial_basket <- purchases(alpha_after, trial_budget, with_inputs[["fish_price"]])
-print(round(c(fishing_payroll = old_payroll, rate = trial_rate,
-              disposable = trial_budget, trial_basket), 5))
+print(round(c(fishing_payroll = old_payroll,
+              rate = trial_rate,
+              disposable = trial_budget,
+              trial_basket), 5))
 
 # Workers compare take-home wages. The tax per fishing worker is
 # tau * w_F = G / L_F because tau * w_F * L_F = G.
 net_wage_gap <- function(p, fish_labor) {
-  firms <- firms_at(p, fish_labor)
+  firms <- firms_at(p, fish_labor)  # Each firm bids for labor at this price.
   fish_take_home <- firms$fish[["wage"]] - gov_other / fish_labor
-  fish_take_home - firms$other[["wage"]]
+  # 1. Return the difference in take-home pay. Only fishing wages are taxed.
+  # Use the same sign as wage_gap() in section 1c. A positive gap favors fishing.
+  stop("TODO 1: net wage gap")
 }
-# At the old price, which industry offers the higher take-home wage?
+# At the old price and employment, which job pays more after tax?
 print(net_wage_gap(with_inputs[["fish_price"]], input_labor))
 
 fish_wage_allocation <- function(fish_labor) {
@@ -41,33 +49,65 @@ fish_wage_allocation <- function(fish_labor) {
   # Gross wage offers now differ. Add the two payrolls separately.
   fish_payroll <- fish_wage * fish_labor
   fish_wage_rate <- gov_other / fish_payroll
-  tax <- fish_wage_rate * fish_payroll
-  rents <- firms$fish[["rent"]] * fish_capital + firms$other[["rent"]] * other_capital
-  income <- fish_payroll + other_wage * other_labor + rents
-  disposable <- income - tax
+  tax <- gov_other  # The budget balances and each unit of Other costs one.
+
+  # 2. Find total rental income. Each firm's "rent" is a payment per unit
+  # of equipment. Use fish_capital and other_capital for the two stocks.
+  rents <- stop("TODO 2: total rental income")
+
+  # 3. Find gross household income. Fishing's payroll is already calculated.
+  # What do the workers in Other earn? Include the household's capital income.
+  income <- stop("TODO 3: gross household income")
+
+  # 4. How much can the household spend after the wage tax is withheld?
+  # The variable tax is a payment. fish_wage_rate is a fraction.
+  disposable <- stop("TODO 4: disposable income")
   basket <- purchases(alpha_after, disposable, p)
 
   c(fish_labor = fish_labor, other_labor = other_labor,
     fish_wage = fish_wage, other_wage = other_wage,
     fish_rent = firms$fish[["rent"]], other_rent = firms$other[["rent"]],
-    fish_price = p, fish_wage_rate = fish_wage_rate,
-    income = income, gov_other = gov_other, tax = tax, disposable = disposable,
+    fish_price = p,
+    fish_wage_rate = fish_wage_rate,
+    income = income,
+    gov_other = gov_other,
+    tax = tax,
+    disposable = disposable,
     fish_output = firms$fish[["gross"]], other_output = firms$other[["gross"]],
     fish_input = firms$other[["input"]], other_input = firms$fish[["input"]],
     fish_home = basket[["fish"]], other_home = basket[["other"]])
 }
 
+# Try the old labor allocation. Check both budgets before solving for employment.
+print(round(fish_wage_allocation(input_labor)[c("income", "tax", "disposable")], 4))
+
 # 2b. Outer search: find the allocation where all fish are sold. ----
+# Both tax cases use this same fish balance.
+fish_market_gap <- function(s) {
+  # 5. Return the number of unsold fish. Start with gross output in s.
+  # Who buys fish for use as an input? Who buys fish for final consumption?
+  # Report a shortage as a negative number. Government buys only Other.
+  stop("TODO 5: fish market gap")
+}
+
 payroll_gap <- function(fish_labor) {
   s <- fish_wage_allocation(fish_labor)
-  s[["fish_output"]] - s[["fish_input"]] - s[["fish_home"]]
+  fish_market_gap(s)
 }
-fish_wage_root <- uniroot(payroll_gap, labor_range, tol = 1e-11)$root
+
+# Check that the two ends of the search interval give opposite signs.
+print(c(low = payroll_gap(labor_range[1]), high = payroll_gap(labor_range[2])))
+
+# 6. Which function takes a guess for fishing employment and returns the
+# fish gap under the wage tax? Pass its name to uniroot without parentheses.
+fish_wage_root <- uniroot(stop("TODO 6: function to solve"), labor_range, tol = 1e-11)$root
 with_fish_wage_tax <- fish_wage_allocation(fish_wage_root)
 print(round(with_fish_wage_tax, 5))
+
 net_fish_wage <- (1 - with_fish_wage_tax[["fish_wage_rate"]]) * with_fish_wage_tax[["fish_wage"]]
 print(c(take_home_fishing = net_fish_wage, take_home_other = with_fish_wage_tax[["other_wage"]]))
 stopifnot(abs(net_fish_wage - with_fish_wage_tax[["other_wage"]]) < 1e-8)
+
 # Add a government row for taxes collected and a column for purchases.
 # Case A uses two gross wages. In case B the firms pay a common wage.
 tax_sam <- function(s) {
@@ -109,7 +149,7 @@ consumption_allocation <- function(fish_labor) {
 }
 consumption_gap <- function(fish_labor) {
   s <- consumption_allocation(fish_labor)
-  s[["fish_output"]] - s[["fish_input"]] - s[["fish_home"]]
+  fish_market_gap(s)
 }
 print(consumption_gap(input_labor))  # How much fish is left at the old allocation?
 consumption_root <- uniroot(consumption_gap, labor_range, tol = 1e-11)$root
@@ -133,10 +173,22 @@ tax_outcomes <- rbind(
 colnames(tax_outcomes) <- c("fishing_wages", "household_fish")
 print(round(tax_outcomes, 5))
 
-# 2e. How much would switching from A to B be worth at A's prices? ----
+# 2e. Value each change at its starting prices ----
 # With p_O = 1, the cost-of-living index uses the household's fish price.
 price_index <- tax_outcomes["consumer_price", ]^alpha_after
 budget_A <- tax_outcomes["private_budget", "fishing_wages"]
+
+# Slide 54. Start with no tax, after the show and with intermediate inputs.
+# How much income at those prices would give the household A's utility?
+budget_no_tax <- with_inputs[["income"]]
+index_no_tax <- with_inputs[["fish_price"]]^alpha_after
+cost_A_at_no_tax_prices <- budget_A * index_no_tax / price_index[["fishing_wages"]]
+ev_no_tax_to_A <- cost_A_at_no_tax_prices - budget_no_tax
+print(round(c(budget_no_tax = budget_no_tax, cost_A_at_no_tax_prices = cost_A_at_no_tax_prices,
+              EV_no_tax_to_A = ev_no_tax_to_A), 6))
+# Government purchases rise from zero to two. Utility covers private goods only.
+
+# Slide 55. Start with A. Both taxes now fund the same public purchase.
 budget_B <- tax_outcomes["private_budget", "household_fish"]
 equivalent_income <- budget_B * price_index[["fishing_wages"]] / price_index[["household_fish"]]
 ev <- equivalent_income - budget_A
@@ -151,23 +203,18 @@ stopifnot(abs(ev - ev_from_baskets) < 1e-8)
 # The SAM checks above also verify payments by industry and factor.
 account_gaps <- function(s) {
   p <- s[["fish_price"]]
-  if ("fish_wage_rate" %in% names(s)) {
-    wages <- s[["fish_wage"]] * s[["fish_labor"]] + s[["other_wage"]] * s[["other_labor"]]
-    direct_tax <- s[["fish_wage_rate"]] * s[["fish_wage"]] * s[["fish_labor"]]
-    buyer_price <- p
-  } else {
-    wages <- s[["wage"]] * workers
-    direct_tax <- 0
-    buyer_price <- if ("consumer_price" %in% names(s)) s[["consumer_price"]] else p
-  }
-  rents <- fish_capital * s[["fish_rent"]] + other_capital * s[["other_rent"]]
+  # Check the solution against payments recorded independently in the SAM.
+  # The Fishing row is in money units. Convert sales back to fish using p.
+  m <- if ("gov_other" %in% names(s)) tax_sam(s) else payment_sam(s)
+  direct_tax <- if ("fish_wage_rate" %in% names(s)) m["Government", "Labor"] else 0
+  buyer_price <- if ("consumer_price" %in% names(s)) s[["consumer_price"]] else p
   sales_tax <- (buyer_price - p) * s[["fish_home"]]
   if (!("gov_other" %in% names(s))) s <- c(s, gov_other = 0, tax = 0, disposable = s[["income"]])
-  c(fish = s[["fish_output"]] - s[["fish_input"]] - s[["fish_home"]],
+  c(fish = s[["fish_output"]] - sum(m["Fishing", ]) / p,
     other = s[["other_output"]] - s[["other_input"]] - s[["other_home"]] - s[["gov_other"]],
     labor = workers - s[["fish_labor"]] - s[["other_labor"]],
-    gross_income = wages + rents - s[["income"]],
-    disposable = s[["income"]] - direct_tax - s[["disposable"]],
+    gross_income = sum(m[c("Labor", "Capital"), ]) - s[["income"]],
+    disposable = sum(m["Household", ]) - s[["disposable"]],
     spending = s[["disposable"]] - buyer_price * s[["fish_home"]] - s[["other_home"]],
     revenue = direct_tax + sales_tax - s[["tax"]],
     government = s[["tax"]] - s[["gov_other"]])

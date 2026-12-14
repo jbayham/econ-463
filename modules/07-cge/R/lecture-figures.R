@@ -1,7 +1,7 @@
 # Module 7 diagrams for the cooking-show example.
 # Run CGE-base.R, then source this file and try draw_teaching_firm().
 # For slides 35 and 36, run CGE-intermediate.R before draw_input_demand() and draw_wage_bids().
-# For slides 44–54, run CGE-tax.R before drawing the tax diagrams.
+# For the tax diagrams on slides 44–52, run CGE-tax.R first.
 # New trials are conditional on the prices and quantities named on each slide.
 # Use the same line styles in print and on the projector.
 micro_axes <- function(xlim, ylim, xlab, ylab, xticks, yticks) {
@@ -300,28 +300,64 @@ draw_fishing_wages <- function() {
   text(root - .18, (net + gross)/2, "Tax", adj = 1, col = "#a04d26", font = 2)
 }
 
-# Section 2c. Compare the same money income at the two prices. The point
-# without sales tax is a household choice at fixed prices, not another CGE run.
-draw_fish_consumption <- function() {
+# Slide 49. Hold case B income and the producer price fixed throughout.
+# Reveal the budget, the original choice, the tax, then the new choice.
+draw_fish_consumption <- function(stage = "after") {
+  stage <- match.arg(stage, c("budget", "before", "tax", "after"))
   s <- with_consumption_tax
   income <- s[["income"]]
   producer <- s[["fish_price"]]
   buyer <- s[["consumer_price"]]
   before <- purchases(alpha_after, income, producer)
   after <- purchases(alpha_after, income, buyer)
-  micro_axes(c(0, 44), c(51, 106), "Fish purchased", "Other goods purchased",
-             c(0, 10, 20, 30, 40), c(55, 65, 75, 85, 95, round(income, 2)))
-  abline(a = income, b = -producer, lwd = 2.7, lty = 2, col = "#176b87")
-  abline(a = income, b = -buyer, lwd = 2.7, col = "#a04d26")
-  points(0, income, pch = 19, xpd = NA)
-  points(c(before[1], after[1]), c(before[2], after[2]), pch = 19,
-         col = c("#176b87", "#a04d26"))
-  text(before[1] + .65, before[2] + 2.7, sprintf("%.2f fish", before[1]),
-       adj = 0, col = "#176b87", font = 2, cex = .9)
-  text(after[1] - .65, after[2] - 2.7, sprintf("%.2f fish", after[1]),
-       adj = 1, col = "#a04d26", font = 2, cex = .9)
-  legend("topright", c("At the producer price", "Including the tax"),
-         col = c("#176b87", "#a04d26"), lty = c(2, 1), lwd = 2.7, cex = .88, bty = "n")
+  taxed <- stage %in% c("tax", "after")
+  max_fish <- income / producer
+  max_taxed <- income / buyer
+  blue <- "#176b87"
+  rust <- "#a04d26"
+  purple <- "#673f82"
+  micro_axes(c(0, 104), c(0, 109), "Fish", "Other",
+             seq(0, 100, 20), c(seq(0, 80, 20), round(income, 2)))
+
+  # With no fish the household pays no tax. The vertical intercept stays put.
+  polygon(c(0, 0, max_fish), c(0, income, 0), col = "#d8eff2", border = NA)
+  if (taxed) {
+    polygon(c(0, max_taxed, max_fish), c(income, 0, 0), col = "#ffc178", border = NA)
+    segments(0, income, max_taxed, 0, col = rust, lwd = 2.7)
+    text(89, 28, "No longer\naffordable", col = "#84390f", font = 2, cex = .89)
+    arrows(83, 24, 74, income - 74 * (producer + buyer) / 2,
+           length = .08, col = "#84390f", lwd = 1.5)
+  }
+  segments(0, income, max_fish, 0, col = blue, lty = 2, lwd = 2.7)
+  points(0, income, pch = 19, xpd = NA, col = "#263e4b")
+  text(16, 29, "Affordable\nbundles", col = "#125566", font = 2, cex = .93)
+  labels <- if (taxed) c("Budget before tax", "Budget with tax") else "Budget before tax"
+  legend("topright", labels, lty = c(2, 1), col = c(blue, rust),
+         lwd = 2.7, cex = .9, bty = "n")
+  if (stage == "budget") return(invisible(NULL))
+
+  # Trace the indifference curve through the chosen bundle at unchanged tastes.
+  fish <- seq(1, 104, length.out = 800)
+  curve_through <- function(bundle) {
+    bundle[["other"]] * (bundle[["fish"]] / fish)^(alpha_after / (1 - alpha_after))
+  }
+  bundle <- if (stage == "after") after else before
+  if (stage == "after") {
+    lines(fish, curve_through(before), col = "#9984af", lty = 3, lwd = 2)
+  }
+  lines(fish, curve_through(bundle), col = purple, lwd = 2.5)
+  text(81, 49, if (stage == "after") "Indifference curves" else "Indifference curve",
+       col = purple, cex = .9)
+  f <- bundle[["fish"]]
+  o <- bundle[["other"]]
+  lines(c(0, f, f), c(o, o, 0), col = "#546e7a", lty = 3, lwd = 1.5)
+  text(before[1] + 1, before[2] + 6, sprintf("%.2f fish", before[1]),
+       adj = 0, font = 2, col = blue)
+  if (stage == "after") {
+    points(before[1], before[2], pch = 21, bg = "white", col = blue, lwd = 1.6)
+    text(f - 1.5, o - 6, sprintf("%.2f fish", f), adj = 1, font = 2, col = "#152f3b")
+  }
+  points(f, o, pch = 21, bg = "#152f3b", col = "white", cex = 1.45, lwd = 1.5)
 }
 
 draw_extension_roots <- function() {

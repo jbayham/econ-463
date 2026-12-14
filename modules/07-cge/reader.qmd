@@ -425,11 +425,11 @@ input_gap(33)                   # +0.486
 
 **A. Tax fishing wages.** In [CGE-tax.R](R/CGE-tax.R) section 2a, `trial_basket` holds prices and hiring fixed. The tax cuts fish demand by $0.35(2)/1.0909\approx0.642$ and other demand by $0.65(2)=1.30$. Government buys two other goods. The shortage is 0.70. Fishing now offers $2/32.721\approx0.0611$ less in take-home pay per worker.
 
-Run `net_wage_gap()` at the old price and allocation. Inside `fish_wage_allocation()`, the price search restores equal take-home pay. Section 2b then finds where `payroll_gap()` is zero. Only 30.783 workers remain in fishing.
+Replace the six numbered `stop()` calls in sections 2a–2b with your own R expressions. Test `net_wage_gap()` at the old price and allocation. The inner search equalizes take-home pay. The outer search finds where `payroll_gap()` is zero, leaving 30.783 workers in fishing.
 
 **B. Tax household fish purchases.** Remove the wage tax. Section 2c reuses `input_allocation()` to match gross wages. Charge the household the tax-inclusive price. At the old allocation, `consumption_gap(input_labor)` gives 1.833 surplus fish. The new root is 31.658 workers.
 
-Run sections 2d–2e. Compare `tax_outcomes` with p. 14 and `ev` with p. 21. In `checks` each residual should be close to zero.
+Run sections 2d–2e. Compare `tax_outcomes` with p. 14 and both EV calculations with p. 21. In `checks` each residual should be close to zero.
 
 \newpage
 
@@ -595,16 +595,26 @@ Both policies fund the same two units of Other and employ all 100 workers. They 
 
 **What does the household buy?** In B, hold income fixed at 101.6905 and take the producer price of 1.05464 as given. At that price the household could buy $0.35(101.6905)/1.05464\approx33.75$ fish. With tax, the price rises to 1.11743 and the same fish budget buys 31.85. These two choices isolate the price effect. Comparing the actual policies requires solving for income and both prices under each one.
 
-| Per period | A. Fishing wages | B. Household fish |
-|:------------------------------|-------------:|-------------:|
-| Gross factor income $Y$ | 103.5854 | 101.6905 |
-| Budget at consumer prices $Y_d$ | 101.5854 | 101.6905 |
-| Producer price $p_F$ | 1.114972 | 1.054642 |
-| Consumer price $p_F^c$ | 1.114972 | 1.117434 |
-| Fish consumed $f$ | 31.8886 | 31.8513 |
-| Other goods consumed $o$ | 66.0305 | 66.0988 |
+| Per period | No tax | A. Fishing wages | B. Household fish |
+|:------------------------------|---------:|-------------:|-------------:|
+| Gross factor income $Y$ | 102.8671 | 103.5854 | 101.6905 |
+| Budget at consumer prices $Y_d$ | 102.8671 | 101.5854 | 101.6905 |
+| Producer price $p_F$ | 1.090922 | 1.114972 | 1.054642 |
+| Consumer price $p_F^c$ | 1.090922 | 1.114972 | 1.117434 |
+| Fish consumed $f$ | 33.0028 | 31.8886 | 31.8513 |
+| Other goods consumed $o$ | 66.8636 | 66.0305 | 66.0988 |
 
-**Use the same prices to value both utility levels.** Revisit p. 18. At A’s prices, how much income would the household need to reach B’s utility? In A the wage tax comes out of income. In B the household receives all its income and pays the tax through the fish price. Both calculations use the household’s price index $P=(p_F^c)^{0.35}$.
+**From no tax to A.** Start after the show with intermediate inputs and no government purchases. At those prices, what income would give the household A’s utility? The tax leaves $Y_{d,A}=103.5854-2=101.5854$. Use the price index $P=(p_F^c)^{0.35}$ from p. 18.
+
+$$\begin{aligned}
+e(p_0,U_A)&=Y_{d,A}\frac{P_0}{P_A}
+\approx101.5854\left(\frac{1.090922}{1.114972}\right)^{0.35}\approx100.8130,\\
+\mathrm{EV}_{0\to A}&=e(p_0,U_A)-Y_{d,0}\approx100.8130-102.8671=-2.0541.
+\end{aligned}$$
+
+Taking away 2.0541 units of Other per period at the original prices would cause the same private loss. The household utility function leaves out the benefit of what government buys.
+
+**From A to B.** Both taxes now fund the same purchase. At A’s prices, how much income would the household need to reach B’s utility? In B the household pays the tax through the fish price, so $Y_{d,B}=Y_B$.
 
 $$\begin{aligned}
 e(p_A,U_A)&=Y_{d,A}\approx101.5854,\\

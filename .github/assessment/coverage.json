@@ -100,7 +100,7 @@
   },
   "PS4.1": {
     "module": "07",
-    "reviewed": "385c715786bc05ab",
+    "reviewed": "91346c3a230cce4c",
     "parts": {
       "1": {"skill": "Explain how competition for workers can reduce the net production gain from an event.", "slides": ["Why use a computable general equilibrium model?", "How much did Melbourne’s Grand Prix add to Victoria’s economy?"]},
       "2": {"skill": "Select a same-period counterfactual for a regional investment.", "slides": ["What could a Pacific trade agreement change for Vietnam?", "What do these studies have in common?"]},
@@ -120,8 +120,8 @@
       "16": {"skill": "Subtract purchases between firms from combined gross sales to calculate value added.", "slides": ["Which CGE results can we compare with IO?", "What do the two industries buy from each other?"]},
       "17": {"skill": "Compare input demand at fixed output under fixed coefficients and input substitution.", "slides": ["CGE version of the technical coefficients?"]},
       "18": {"skill": "Calculate the change in fish available to households from changes in catch and restaurant use.", "slides": ["What has to clear when firms are buyers too?", "Who gets the extra fish after the show?"]},
-      "19": {"skill": "Compare take-home pay when a stated tax applies to only one industry's wages.", "gap": "The released slides compare wage offers before taxes. The Government Taxes slide is still in the instructor draft. The question supplies the deduction and the reader covers the fishing wage tax on pp. 14 and 20.", "slides": ["Who can pay the next worker more?", "Who bears the cost of a U.S. carbon tax?"]},
-      "20": {"skill": "Calculate how many fish two buyers can afford when only household purchases face a stated tax.", "gap": "The released slides separate household and firm uses of fish. The Government Taxes slide is still in the instructor draft. The question specifies the tax and the reader distinguishes the two purchase prices on pp. 14 and 20.", "slides": ["The cooking show changes tastes first", "What has to clear when firms are buyers too?"]},
+      "19": {"skill": "Compare take-home pay when a stated tax applies to only one industry's wages.", "slides": ["A. Tax fishing wages", "Wage tax effects at fixed prices", "Gross wages and take-home pay"]},
+      "20": {"skill": "Calculate how many fish two buyers can afford when only household purchases face a stated tax.", "slides": ["B. Tax household fish purchases", "The fish tax and the household budget line", "The fish consumption tax in R", "The fish consumption tax in the SAM"]},
       "21": {"skill": "Recover the change in a household's spending share across two equilibria with different prices, quantities and incomes.", "slides": ["The cooking show changes tastes first", "Further adjustments", "How does the closure change fish production?"]},
       "22": {"skill": "Distinguish mobile from industry-specific equipment by comparing rental rates across sectors.", "slides": ["How does the closure change fish production?", "How can capital mobility improve welfare?"]},
       "23": {"skill": "Explain why moving workers out of a sector with fixed equipment can raise its wage offer at a constant output price.", "slides": ["Who can pay the next worker more?", "Why do boat rentals rise more than wages?", "The market clearing price"]},

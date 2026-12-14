@@ -2,7 +2,7 @@
 
 [Lecture slides](slides.html) · [Worked examples](reader.html) · [Reader PDF](reader.pdf)
 
-**R scripts.** Run [CGE-base.R](R/CGE-base.R), [CGE-intermediate.R](R/CGE-intermediate.R) and [CGE-tax.R](R/CGE-tax.R) in order. In a fresh R session, you can start with any script. It loads the earlier models from the course website. To work offline, run the local files in order in the same session.
+**R scripts.** Run [CGE-base.R](R/CGE-base.R) and [CGE-intermediate.R](R/CGE-intermediate.R), then open [CGE-tax.R](R/CGE-tax.R) in your editor. Complete the six numbered tasks in sections 2a and 2b before running the rest of the tax script. Each script loads earlier models from the course website if needed. To work offline, run the local files in order in the same session.
 
 **Lecture opening.** Start with the hiring question from Module 6’s Kentucky battery plant, then revisit event spending with the Melbourne Grand Prix. Compare the IO-based and CGE estimates of Victorian gross state product under equivalent spending assumptions. Follow with refugee assistance in Rwanda, U.S. carbon-tax rebates and Vietnam’s Pacific trade agreement. The reader adds a fifth case on earthquake preparedness in Portland. In each study, identify the shock, who can respond and the outcome measured against the baseline. [Five applications and their sources, reader p. 15](reader.html#cge-applications)
 
@@ -12,7 +12,7 @@
 
 On slide 39, read the columns of `input_comparison` in pairs. The household starts with 30 fish in both models. After the show it buys 31.552 fish without intermediate inputs and 33.003 with them. How much of each increase comes from new production?
 
-**Two ways to pay for government purchases.** [CGE-tax.R](R/CGE-tax.R) compares a tax on wages earned in fishing with a tax on fish bought by the household. Both fund two units of the other good. [Reader p. 14](reader.html#fish-extensions) compares the allocations. [Page 20](reader.html#government-tax-sams) traces the payments through each SAM. [Page 21](reader.html#fish-tax-welfare) calculates the welfare change from switching taxes.
+**Two ways to pay for government purchases, slides 40–55.** [CGE-tax.R](R/CGE-tax.R) compares a tax on wages earned in fishing with a tax on fish bought by the household. Both fund two units of the other good. [Reader p. 14](reader.html#fish-extensions) compares the allocations. [Page 20](reader.html#government-tax-sams) traces the payments through each SAM. [Page 21](reader.html#fish-tax-welfare) measures the change in private consumption first from introducing the wage tax and then from switching to the tax on fish purchases.
 
 **Optional reading.** Pages 1–10 of the [reader](reader.html) use a Vietnamese processor’s export order to compare IO and CGE results. The worked example includes the figures needed for the calculations.
 

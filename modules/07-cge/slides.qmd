@@ -952,3 +952,406 @@ knitr::asis_output(sub("<thead>", group_labels, table_html, fixed = TRUE))
 **With intermediate inputs**, the household buys **3.003** extra fish. Fishing supplies **2.328** more and the other firm uses **0.675** fewer.
 
 Why does the fish price rise by only **9.1%** in the second model, compared with **16.6%** in the first?
+
+
+
+
+## Taxes
+
+The government collects **taxes** to pay for public goods and services.
+
+
+- Public roads
+- Education
+- Healthcare
+- National defense
+
+The form and structure of taxes can have different effects on the economy.
+
+In this section, we will explore how taxing fishing wages or household fish purchases affects income and consumption.
+
+
+```{r}
+#| include: false
+# To render the slides from source, complete the six tasks in R/CGE-tax.R first.
+if (!exists("tax_outcomes", inherits = FALSE)) {
+  invisible(capture.output(source("R/CGE-tax.R", local = TRUE)))
+}
+```
+
+## Government Taxes
+
+**Does it matter how the government raises two units of revenue?**
+
+Consider 2 ways to raise revenue:
+
+1. **Tax fishing wages**: The government imposes a tax on the wages of workers in the fishing industry. This reduces their disposable income and may affect their labor supply decisions.
+
+2. **Tax household fish purchases**: The government imposes a tax on the consumption of fish by households. This increases the price of fish and may affect household consumption choices.
+
+## A. Tax fishing wages
+
+The government buys **$G=2$ units of the other good** each period.
+
+$$Q_O=I_O+o+G,\qquad Q_F=I_F+f.$$
+
+::: {.fragment}
+**Gross income.** Firms may now pay different wages. Add the two payrolls and the rents on boats and machines.
+
+$$Y=w_F L_F+w_O L_O+30r_F+70r_O.$$
+:::
+
+::: {.fragment}
+**Disposable income.** Fishing workers keep a fraction $1-\tau_L$ of their pay. Workers in Other keep their full wage.
+
+$$T=\tau_L w_F L_F,\qquad Y_d=Y-T.$$
+
+What determines the rate $\tau_L$?
+:::
+
+
+## Closure rules
+
+**Household budget.** The household earns wages and rents totaling $Y$. After paying tax $T$, it spends the rest on fish and other goods.
+
+$$p_F f+p_O o=Y_d=Y-T.$$
+
+::: {.fragment}
+**Government closure.** The government buys two units of Other at one each. With no borrowing or other revenue, the tax on fishing wages covers the full bill.
+
+$$T=p_O G=1(2)=2,\qquad \tau_L=\frac{2}{w_F L_F}.$$
+:::
+
+::: {.fragment}
+**Combine the budgets.** After preferences shifted toward fish, the household earned 102.867 in wages and rents. Holding earnings fixed for now,
+
+$$Y_d=Y-T=Y-2\approx102.867-2=100.867.$$
+
+If the fishing payroll shrinks, what happens to the tax rate?
+:::
+
+
+## Wage tax effects at fixed prices
+
+Hold prices, earnings and hiring at the solution with inputs. The tax shifts the household budget inward at the same slope, $-p_F/p_O$.
+
+
+
+```{r}
+#| label: cooking-tax-budget
+#| fig-width: 6.1
+#| fig-height: 3.7
+#| out-width: 100%
+#| fig-cap: "Household purchases"
+#| fig-alt: "The dashed budget line after tax lies two units of Other below the solid budget line before tax. At unchanged prices, household purchases fall from 33.003 to 32.361 units of fish and from 66.864 to 65.564 units of other goods."
+draw_tax_budget()
+```
+
+
+Would a worker still accept the same pre-tax wage in both jobs?
+
+
+
+## Gross wages and take-home pay
+
+Workers can switch industries. In equilibrium the two jobs must offer the same **take-home pay**.
+
+:::::: {.columns}
+::::: {.column width="55%"}
+
+```{r}
+#| label: tax-wage-wedge
+#| fig-width: 6.5
+#| fig-height: 4.2
+#| out-width: 100%
+#| fig-alt: "The fishing take-home wage meets the Other wage at 30.783 workers. Fishing pays 0.563 gross and the worker keeps 0.498. The difference funds the tax."
+draw_fishing_wages()
+```
+
+:::::
+::::: {.column width="42%"}
+
+The fishing firm pays $w_F$. Its workers keep $(1-\tau_L)w_F$.
+
+$$(1-\tau_L)w_F=w_O.$$
+
+::: {.fragment}
+The vertical gap is the **tax per fishing worker**. Since $\tau_L w_F L_F=2$,
+
+$$w_F-w_O=\frac{2}{L_F}.$$
+:::
+
+:::::
+::::::
+
+
+## The fishing wage tax in R
+
+In [sections 2a–2b](R/CGE-tax.R), the inner search sets the **net wage gap** to zero.
+
+The outer search still clears fish.
+
+
+## The fishing wage tax in the SAM
+
+The **Labor** account collects both payrolls. Only the **17.317** paid by Fishing is taxable.
+
+::: {.teaching-sam .expanded-sam}
+```{r}
+#| label: fishing-wage-tax-sam
+show_teaching_sam(fish_wage_sam)
+```
+:::
+
+Labor sends **2** to Government and **49.759** to the household. Government spends the two on Other.
+
+
+## B. Tax household fish purchases
+
+Remove the fishing wage tax. Keep $G=2$. Tax **only fish sold to households**. The other firm still buys fish at the producer price $p_F$.
+
+::: {.fragment}
+**Two prices.** With tax rate $\tau_C$, the household pays $p_F^c$ per fish.
+
+$$p_F^c=(1+\tau_C)p_F,\qquad T=(p_F^c-p_F)f=2.$$
+:::
+
+::: {.fragment}
+**Household budget.** The household receives its full income $Y$. The tax is already in the price it pays.
+
+$$p_F^c f+o=Y,\qquad f=\frac{0.35Y}{p_F^c},\qquad o=0.65Y.$$
+
+Why would using $Y-2$ in these demands charge the household twice?
+:::
+
+
+## The fish tax and the household budget line
+
+Hold $Y=101.69$, $p_F=1.055$ and $p_O=1$ fixed at their case B values.
+
+::::::: {.columns}
+:::::: {.column width="57%"}
+::::: {.r-stack}
+:::: {.fragment .fade-out data-fragment-index="0"}
+
+```{r}
+#| label: household-fish-tax-budget
+#| fig-width: 6.5
+#| fig-height: 4.65
+#| out-width: 100%
+#| fig-alt: "The blue budget set extends from zero purchases to a maximum of 96.42 fish or 101.69 units of Other."
+draw_fish_consumption("budget")
+```
+
+::::
+:::: {.fragment .fade-in-then-out data-fragment-index="0"}
+
+```{r}
+#| label: household-fish-tax-original
+#| fig-width: 6.5
+#| fig-height: 4.65
+#| out-width: 100%
+#| fig-alt: "The indifference curve is tangent to the original budget line at 33.75 fish and 66.10 units of Other."
+draw_fish_consumption("before")
+```
+
+::::
+:::: {.fragment .fade-in-then-out data-fragment-index="1"}
+
+```{r}
+#| label: household-fish-tax-pivot
+#| fig-width: 6.5
+#| fig-height: 4.65
+#| out-width: 100%
+#| fig-alt: "The tax pivots the budget line inward around the vertical intercept. The orange wedge includes the original bundle, which is now unaffordable."
+draw_fish_consumption("tax")
+```
+
+::::
+:::: {.fragment data-fragment-index="2"}
+
+```{r}
+#| label: household-fish-tax-choice
+#| fig-width: 6.5
+#| fig-height: 4.65
+#| out-width: 100%
+#| fig-alt: "The new tangency is at 31.85 fish and 66.10 units of Other. The open circle marks the original choice at 33.75 fish."
+draw_fish_consumption("after")
+```
+
+::::
+:::::
+::::::
+:::::: {.column width="40%"}
+::::: {.r-stack style="align-items: start;"}
+:::: {.fragment .fade-out data-fragment-index="0"}
+
+**The starting budget**
+
+At the producer price, the household can afford every bundle in the blue triangle.
+
+$$p_F f+o\leq Y$$
+
+
+::::
+:::: {.fragment .fade-in-then-out data-fragment-index="0"}
+
+**The original choice**
+
+
+$$\frac{\mathrm{MU}_f}{\mathrm{MU}_o}=\frac{p_F}{p_O}$$
+
+The household spends 35% on fish. It buys **33.75 fish** and **66.10 units of Other**.
+
+::::
+:::: {.fragment .fade-in-then-out data-fragment-index="1"}
+
+**The tax shrinks the budget set**
+
+The household now pays $p_F^c=1.117$ per fish. The budget line pivots inward around **zero fish**.
+
+$$p_F^c f+o\leq Y$$
+
+The orange wedge shows what the household can no longer afford. Does that include its original bundle?
+
+::::
+:::: {.fragment data-fragment-index="2"}
+
+**The new choice**
+
+The steeper budget line touches a lower indifference curve. The same 35% of income now buys fewer fish.
+
+$$f=\frac{0.35Y}{p_F^c}\approx31.85$$
+
+Fish purchases fall from **33.75 to 31.85**. The household still buys **66.10 units of Other**.
+
+::::
+:::::
+::::::
+:::::::
+
+
+## The fish consumption tax in R
+
+The household spends $0.35Y$ on fish, including the tax. Of that amount, **2 goes to government**. What does the fishing firm receive from the household?
+
+$$p_F f=0.35Y-2,\qquad \tau_C=\frac{2}{0.35Y-2}.$$
+
+::: {.fragment}
+In [section 2c](R/CGE-tax.R), use `input_allocation()` to equalize gross wages. Then update the price paid by the household at each labor guess.
+
+```{r}
+#| echo: true
+consumption_root <- uniroot(consumption_gap, labor_range, tol = 1e-11)$root
+with_consumption_tax <- consumption_allocation(consumption_root)
+prices <- with_consumption_tax[c("fish_price", "consumer_price", "consumption_rate")]
+round(rbind(B = prices), 5)
+```
+
+The household pays **1.117** per fish. The producer keeps **1.055**. The tax rate is **5.95%** of the producer price.
+:::
+
+
+## The fish consumption tax in the SAM
+
+Read down **Household**. Its fish spending splits into **33.592** for Fishing and **2** for Government.
+
+::: {.teaching-sam .expanded-sam}
+```{r}
+#| label: household-fish-tax-sam
+show_teaching_sam(consumption_sam)
+```
+:::
+
+Fishing also sells **10.107** to the other firm. Why is that sale outside the tax base?
+
+
+## Fishing employment under each tax
+
+:::::: {.columns}
+::::: {.column width="56%"}
+
+```{r}
+#| label: fish-tax-roots
+#| fig-width: 6.5
+#| fig-height: 4.2
+#| out-width: 100%
+#| fig-alt: "The fish gap crosses zero at 32.72 workers without government purchases, 30.78 with a fishing wage tax and 31.66 with a tax on household fish purchases."
+draw_extension_roots()
+```
+
+:::::
+::::: {.column width="41%"}
+
+**A. Fishing wages.** The fleet must offer more than Other to give workers the same take-home pay.
+
+**B. Household fish purchases.** Workers earn the same wage in both jobs. The tax raises the price households face relative to the producer price.
+
+:::::
+::::::
+
+All **100 workers** still have jobs. The tax changes where they work.
+
+
+## Tax rates, prices and consumption
+
+Start with **no tax** and no government purchases. In [section 2d](R/CGE-tax.R), taxes A and B each fund two units of Other.
+
+```{r}
+#| label: tax-results
+no_tax <- c(rate_percent = 0,
+            fish_labor = with_inputs[["fish_labor"]],
+            producer_price = with_inputs[["fish_price"]],
+            consumer_price = with_inputs[["fish_price"]],
+            fish_home = with_inputs[["fish_home"]],
+            other_home = with_inputs[["other_home"]],
+            private_budget = with_inputs[["income"]],
+            revenue = 0)
+tax_table <- cbind(no_tax, tax_outcomes[names(no_tax), ])
+display_tax <- matrix(sprintf("%.4f", tax_table), ncol = ncol(tax_table))
+display_tax[1, ] <- sprintf("%.2f%%", tax_table[1, ])
+display_tax[8, ] <- sprintf("%.0f", tax_table[8, ])
+knitr::kable(cbind(c("Tax rate", "Fishing employment", "Fish price received by firms",
+                     "Fish price paid by households", "Household fish purchases",
+                     "Household purchases of Other", "Budget at consumer prices", "Tax revenue"),
+                   display_tax), format = "html", align = c("l", "r", "r", "r"),
+             col.names = c("Per period", "No tax", "A. Fishing wages", "B. Fish purchases"))
+```
+
+
+## Equivalent variation from the fishing wage tax
+
+Start with **no tax**. At those prices, how much income would we have to take away to leave the household as well off as under **A, the fishing wage tax**?
+
+::: {.fragment}
+Under A, the household keeps $Y_{d,A}=103.5854-2=101.5854$. At the lower no-tax fish price, it needs less income to reach $U_A$.
+
+$$e(p_0,U_A)=Y_{d,A}\frac{P_0}{P_A}
+\approx101.5854\left(\frac{1.090922}{1.114972}\right)^{0.35}
+\approx`r sprintf("%.4f", cost_A_at_no_tax_prices)`.$$
+:::
+
+::: {.fragment}
+$$\mathrm{EV}_{0\to A}=e(p_0,U_A)-Y_{d,0}
+\approx`r sprintf("%.4f", cost_A_at_no_tax_prices)`-`r sprintf("%.4f", budget_no_tax)`=`r sprintf("%.4f", ev_no_tax_to_A)`.$$
+
+**The private loss is worth 2.0541 units of Other per period.** This calculation leaves out the benefit of the two units government buys.
+:::
+
+
+## Equivalent variation from switching taxes
+
+Start with **A, the fishing wage tax**. How much extra income at A’s prices would give the household the same utility as **B, the household fish tax**?
+
+Use the budget $Y_d$ available at **consumer prices**. In A, $Y_{d,A}=Y_A-2$. In B, $Y_{d,B}=Y_B$ because the fish price includes the tax.
+
+::: {.fragment}
+With $p_O=1$, the price index is $P=(p_F^c)^{0.35}$. From [section 2e](R/CGE-tax.R),
+
+$$\mathrm{EV}_{A\to B}=Y_{d,B}\frac{P_A}{P_B}-Y_{d,A}
+\approx101.6120-101.5854=+0.0266.$$
+:::
+
+::: {.fragment}
+**The household slightly prefers B.** The gain is worth **0.0266 units of Other per period** at A’s prices. Both taxes fund the same purchase and keep all 100 workers employed.
+:::

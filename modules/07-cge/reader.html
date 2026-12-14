@@ -3838,9 +3838,9 @@ vertical-align: -.125em;
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">input_gap</span>(<span class="dv">33</span>)                   <span class="co"># +0.486</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><code>input_gap()</code> subtracts the other firm’s purchases and private demand from gross fish output. At 32.721 workers the post-show gap reaches zero. The price is 1.091. Read <code>input_comparison</code> in pairs. Without intermediate inputs, the price rises from 1 to 1.166. The other firm can now free up fish as the price rises.</p>
 <p><strong>A. Tax fishing wages.</strong> In <a href="R/CGE-tax.R">CGE-tax.R</a> section 2a, <code>trial_basket</code> holds prices and hiring fixed. The tax cuts fish demand by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.35</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>1.0909</mn><mo>≈</mo><mn>0.642</mn></mrow><annotation encoding="application/x-tex">0.35(2)/1.0909\approx0.642</annotation></semantics></math> and other demand by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.65</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1.30</mn></mrow><annotation encoding="application/x-tex">0.65(2)=1.30</annotation></semantics></math>. Government buys two other goods. The shortage is 0.70. Fishing now offers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>32.721</mn><mo>≈</mo><mn>0.0611</mn></mrow><annotation encoding="application/x-tex">2/32.721\approx0.0611</annotation></semantics></math> less in take-home pay per worker.</p>
-<p>Run <code>net_wage_gap()</code> at the old price and allocation. Inside <code>fish_wage_allocation()</code>, the price search restores equal take-home pay. Section 2b then finds where <code>payroll_gap()</code> is zero. Only 30.783 workers remain in fishing.</p>
+<p>Replace the six numbered <code>stop()</code> calls in sections 2a–2b with your own R expressions. Test <code>net_wage_gap()</code> at the old price and allocation. The inner search equalizes take-home pay. The outer search finds where <code>payroll_gap()</code> is zero, leaving 30.783 workers in fishing.</p>
 <p><strong>B. Tax household fish purchases.</strong> Remove the wage tax. Section 2c reuses <code>input_allocation()</code> to match gross wages. Charge the household the tax-inclusive price. At the old allocation, <code>consumption_gap(input_labor)</code> gives 1.833 surplus fish. The new root is 31.658 workers.</p>
-<p>Run sections 2d–2e. Compare <code>tax_outcomes</code> with p. 14 and <code>ev</code> with p. 21. In <code>checks</code> each residual should be close to zero.</p>
+<p>Run sections 2d–2e. Compare <code>tax_outcomes</code> with p. 14 and both EV calculations with p. 21. In <code>checks</code> each residual should be close to zero.</p>
 </section>
 <section id="cge-outcomes" class="level2">
 <h2 class="anchored" data-anchor-id="cge-outcomes">17. Which outcomes can we compare with IO?</h2>
@@ -4155,9 +4155,16 @@ v=\frac{pQ-p_Z Z}{V}.</annotation></semantics></math></p>
 <p><strong>Where do people work?</strong> In A, the fishing firm pays more per worker than the other firm. Workers compare earnings after tax. At 30.783 fishing workers, the difference between the gross wages is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>30.783</mn><mo>≈</mo><mn>0.065</mn></mrow><annotation encoding="application/x-tex">2/30.783\approx0.065</annotation></semantics></math>. In B both employers pay 0.50812 and fishing hires 31.658 workers.</p>
 <p><strong>What does the household buy?</strong> In B, hold income fixed at 101.6905 and take the producer price of 1.05464 as given. At that price the household could buy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.35</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>101.6905</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>1.05464</mn><mo>≈</mo><mn>33.75</mn></mrow><annotation encoding="application/x-tex">0.35(101.6905)/1.05464\approx33.75</annotation></semantics></math> fish. With tax, the price rises to 1.11743 and the same fish budget buys 31.85. These two choices isolate the price effect. Comparing the actual policies requires solving for income and both prices under each one.</p>
 <table class="table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 14%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Per period</th>
+<th style="text-align: right;">No tax</th>
 <th style="text-align: right;">A. Fishing wages</th>
 <th style="text-align: right;">B. Household fish</th>
 </tr>
@@ -4165,37 +4172,50 @@ v=\frac{pQ-p_Z Z}{V}.</annotation></semantics></math></p>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Gross factor income <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math></td>
+<td style="text-align: right;">102.8671</td>
 <td style="text-align: right;">103.5854</td>
 <td style="text-align: right;">101.6905</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Budget at consumer prices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>d</mi></msub><annotation encoding="application/x-tex">Y_d</annotation></semantics></math></td>
+<td style="text-align: right;">102.8671</td>
 <td style="text-align: right;">101.5854</td>
 <td style="text-align: right;">101.6905</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Producer price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>F</mi></msub><annotation encoding="application/x-tex">p_F</annotation></semantics></math></td>
+<td style="text-align: right;">1.090922</td>
 <td style="text-align: right;">1.114972</td>
 <td style="text-align: right;">1.054642</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Consumer price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>p</mi><mi>F</mi><mi>c</mi></msubsup><annotation encoding="application/x-tex">p_F^c</annotation></semantics></math></td>
+<td style="text-align: right;">1.090922</td>
 <td style="text-align: right;">1.114972</td>
 <td style="text-align: right;">1.117434</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Fish consumed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></td>
+<td style="text-align: right;">33.0028</td>
 <td style="text-align: right;">31.8886</td>
 <td style="text-align: right;">31.8513</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other goods consumed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math></td>
+<td style="text-align: right;">66.8636</td>
 <td style="text-align: right;">66.0305</td>
 <td style="text-align: right;">66.0988</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Use the same prices to value both utility levels.</strong> Revisit p. 18. At A’s prices, how much income would the household need to reach B’s utility? In A the wage tax comes out of income. In B the household receives all its income and pays the tax through the fish price. Both calculations use the household’s price index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>p</mi><mi>F</mi><mi>c</mi></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mn>0.35</mn></msup></mrow><annotation encoding="application/x-tex">P=(p_F^c)^{0.35}</annotation></semantics></math>.</p>
+<p><strong>From no tax to A.</strong> Start after the show with intermediate inputs and no government purchases. At those prices, what income would give the household A’s utility? The tax leaves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>d</mi><mo>,</mo><mi>A</mi></mrow></msub><mo>=</mo><mn>103.5854</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>101.5854</mn></mrow><annotation encoding="application/x-tex">Y_{d,A}=103.5854-2=101.5854</annotation></semantics></math>. Use the price index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>p</mi><mi>F</mi><mi>c</mi></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mn>0.35</mn></msup></mrow><annotation encoding="application/x-tex">P=(p_F^c)^{0.35}</annotation></semantics></math> from p. 18.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>,</mo><msub><mi>U</mi><mi>A</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>Y</mi><mrow><mi>d</mi><mo>,</mo><mi>A</mi></mrow></msub><mfrac><msub><mi>P</mi><mn>0</mn></msub><msub><mi>P</mi><mi>A</mi></msub></mfrac><mo>≈</mo><mn>101.5854</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1.090922</mn><mn>1.114972</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>0.35</mn></msup><mo>≈</mo><mn>100.8130</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">V</mi></mrow><mrow><mn>0</mn><mo>→</mo><mi>A</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>,</mo><msub><mi>U</mi><mi>A</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>Y</mi><mrow><mi>d</mi><mo>,</mo><mn>0</mn></mrow></msub><mo>≈</mo><mn>100.8130</mn><mo>−</mo><mn>102.8671</mn><mo>=</mo><mo>−</mo><mn>2.0541</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+e(p_0,U_A)&amp;=Y_{d,A}\frac{P_0}{P_A}
+\approx101.5854\left(\frac{1.090922}{1.114972}\right)^{0.35}\approx100.8130,\\
+\mathrm{EV}_{0\to A}&amp;=e(p_0,U_A)-Y_{d,0}\approx100.8130-102.8671=-2.0541.
+\end{aligned}</annotation></semantics></math></p>
+<p>Taking away 2.0541 units of Other per period at the original prices would cause the same private loss. The household utility function leaves out the benefit of what government buys.</p>
+<p><strong>From A to B.</strong> Both taxes now fund the same purchase. At A’s prices, how much income would the household need to reach B’s utility? In B the household pays the tax through the fish price, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>d</mi><mo>,</mo><mi>B</mi></mrow></msub><mo>=</mo><msub><mi>Y</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">Y_{d,B}=Y_B</annotation></semantics></math>.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>A</mi></msub><mo>,</mo><msub><mi>U</mi><mi>A</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>Y</mi><mrow><mi>d</mi><mo>,</mo><mi>A</mi></mrow></msub><mo>≈</mo><mn>101.5854</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>A</mi></msub><mo>,</mo><msub><mi>U</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>Y</mi><mrow><mi>d</mi><mo>,</mo><mi>B</mi></mrow></msub><mfrac><msub><mi>P</mi><mi>A</mi></msub><msub><mi>P</mi><mi>B</mi></msub></mfrac><mo>≈</mo><mn>101.6905</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1.114972</mn><mn>1.117434</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>0.35</mn></msup><mo>≈</mo><mn>101.6120</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">V</mi></mrow><mrow><mi>A</mi><mo>→</mo><mi>B</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>A</mi></msub><mo>,</mo><msub><mi>U</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>A</mi></msub><mo>,</mo><msub><mi>U</mi><mi>A</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mo>+</mo><mn>0.0266</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
 e(p_A,U_A)&amp;=Y_{d,A}\approx101.5854,\\
 e(p_A,U_B)&amp;=Y_{d,B}\frac{P_A}{P_B}
