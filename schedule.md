@@ -6,7 +6,7 @@ course_year: 2026
 ---
 
 
-This schedule is tentative. Additional handouts will accompany the relevant module. All Problem Sets are due at the **beginning of class** on the listed due date.
+This schedule is tentative. Additional handouts will accompany the relevant module. Problem Sets 1–3 are due at the **beginning of class** on the listed due date.
 
 <!-- Edit this table directly. No spreadsheet or conversion step is required. -->
 
@@ -32,7 +32,7 @@ This schedule is tentative. Additional handouts will accompany the relevant modu
 | Mon Dec 14 | **[M7]**: Regional CGE                                                                                                                           |                                                    | **Problem Set 3**                                                   |
 | Tue Dec 15 | **Problem set review (PS 3).** **[M7]**                                                                                                          |                                                    |                                                                     |
 | Wed Dec 16 | **[M7]**; **[M8]:** Regional policy evaluation, counterfactuals, opportunity costs, externalities, and distribution.                             | Hoover–Giarratani §12.2                            |                                                                     |
-| Thu Dec 17 | **[M8]**. Final-exam review.                                                                                                                     |                                                    | **Problem Set 4**                                                   |
+| Thu Dec 17 | **[M8]**. Final-exam review. **[Problem Set 4]({{ site.baseurl }}/problem-sets/#problem-set-4)** is for practice only. No submission is required. | | |
 | Fri Dec 18 | **[M8] policy application.** Compare input-output and CGE results for a regional policy and discuss who gains, who bears the costs, and what evidence would change the recommendation. | [M7]–[M8] notes. | |
 | Thu Dec 24 | **Final exam: [M1]–[M8] (Cumulative).** Tentative date. | | |
 

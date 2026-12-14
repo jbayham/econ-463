@@ -1,23 +1,313 @@
 ---
-title: "Problem Set 4"
-subtitle: "CGE and Model Comparison"
+title: "Practice Problem Set 4"
+subtitle: "Computable General Equilibrium"
+geometry: margin=0.85in
+format:
+  pdf:
+    include-before-body:
+      text: |
+        \fancypagestyle{practice}[problemset]{\fancyhead[R]{\footnotesize\textbf{Not for submission}}}
+        \pagestyle{practice}
+        \thispagestyle{practice}
+header-includes: |
+  \usepackage{enumitem}
+  \setlist[enumerate,1]{topsep=3pt,itemsep=9pt,parsep=0pt}
+  \setlist[enumerate,2]{topsep=2pt,itemsep=1pt,parsep=0pt}
 ---
 
-<!-- Replace the sample prompts and adjust the minimum writing space as needed,
-     for example with \answerspace[2in]. Use {{< pagebreak >}} to start a new page. -->
+## Problem 1. Multiple choice
 
-## Problem 1
+Choose one answer for each question. CU stands for currency units.
 
-*Add the first problem prompt here.*
+1. A city hosts a festival. An input-output (IO) model and a computable general
+   equilibrium (CGE) model use the same visitor spending. Why might the CGE
+   model predict a smaller gain in local production?
 
-```{=latex}
-\answerspace
-```
+   A.  Hotels buy supplies from other local firms.
+   B.  Hotels hire workers away from firms that then produce less.
+   C.  Hotel workers spend part of their extra pay at local shops.
+   D.  Visitors pay for both meals and lodging.
 
-## Problem 2
+2. A port opens in 2028. A researcher estimates regional income in 2030 with
+   the port. Which comparison would isolate the port's effect?
 
-*Add the second problem prompt here.*
+   A.  Income in the region in 2027.
+   B.  Income in the region in the year the port opened.
+   C.  Income in a neighboring region in 2030.
+   D.  Income the model predicts for the same region in 2030 without the port.
 
-```{=latex}
-\answerspace
-```
+3. The model sets the price of the other good at 1. The price of fish rises
+   from 1 to 1.25. What does the new price mean?
+
+   A.  One fish costs as much as 1.25 units of the other good.
+   B.  One unit of the other good costs as much as 1.25 fish.
+   C.  The household now spends 25% of its income on fish.
+   D.  The household can now buy 25% more fish with the same income.
+
+4. After a cooking show, a household wants to spend more of its income on
+   fish. Income and prices stay fixed. What changes in its budget diagram?
+
+   A.  The budget line shifts outward.
+   B.  The budget line gets steeper.
+   C.  The household chooses a different point on the same budget line.
+   D.  The household moves along its original indifference curve at the same cost.
+
+5. A household spends 30% of its income on fish. Its income is 120 CU and
+   each fish costs 1.50 CU. How many fish does it buy?
+
+   A.  18
+   B.  24
+   C.  36
+   D.  54
+
+{{< pagebreak >}}
+
+6. An extra worker can catch 4 fish a day or produce 5 units of the other
+   good. Each fish sells for 1.50 CU. The other good sells for 1 CU per unit.
+   Which firm can offer the higher daily wage, and by how much?
+
+   A.  The other firm, by 1 CU.
+   B.  The other firm, by 0.50 CU.
+   C.  The fishing firm, by 1 CU.
+   D.  The fishing firm, by 1.50 CU.
+
+7. A firm has a fixed budget for labor and equipment. The wage rises while
+   the rental price of equipment stays fixed. With labor on the horizontal
+   axis and equipment on the vertical axis, how does the isocost line change?
+
+   A.  It gets steeper and keeps the same vertical intercept.
+   B.  It gets flatter and keeps the same vertical intercept.
+   C.  It shifts inward with the same slope.
+   D.  It gets steeper and keeps the same horizontal intercept.
+
+8. The fishing industry hires more workers but has the same number of boats.
+   Why might boat rentals rise faster than wages?
+
+   A.  Each additional worker catches more fish than the one before.
+   B.  An extra boat adds fewer fish when there are more workers.
+   C.  Workers can switch industries only when boat rentals equal wages.
+   D.  A larger crew makes an extra boat more productive.
+
+9. The fish gap equals fish produced minus fish wanted. The gap is
+   $-3$ with 28 fishing workers, $-1$ with 30, and $+2$ with 32. The gap rises
+   smoothly as fishing gains workers. Which interval contains the equilibrium?
+
+   A.  Fewer than 28 fishing workers.
+   B.  Between 28 and 30 fishing workers.
+   C.  Between 30 and 32 fishing workers.
+   D.  More than 32 fishing workers.
+
+10. Employment in fishing rises by eight workers. Employment in the only
+    other industry falls by five. Which labor market assumption can explain
+    these changes?
+
+    A.  Higher wages draw three additional workers into employment.
+    B.  The same 100 workers hold all the jobs before and after the change.
+    C.  Each industry must keep the same number of workers.
+    D.  Five workers leave the labor force and no new workers enter.
+
+{{< pagebreak >}}
+
+11. Equipment earns a higher rental in fishing than in the other industry.
+    Suppose capital can now move freely between the two industries. What
+    happens as owners respond to the difference?
+
+    A.  Capital moves out of fishing until both industries pay the same wage.
+    B.  Capital moves into fishing until both industries have equal stocks.
+    C.  Capital moves out of fishing until both goods sell for the same price.
+    D.  Capital moves into fishing until the two rental rates are equal.
+
+12. A firm initially sells 40 units at 2 CU each. After a demand shift, it
+    sells 45 units at 3 CU each. What is the increase in output valued at
+    benchmark prices?
+
+    A.  5 CU
+    B.  15 CU
+    C.  10 CU
+    D.  55 CU
+
+13. A household's income falls from 100 CU to 96 CU. At the new prices, its
+    old basket costs 94 CU. Its tastes stay the same, and it values more of
+    either good. What can you conclude?
+
+    A.  It is worse off because its income fell by 4 CU.
+    B.  It can afford its old basket and buy more of at least one good.
+    C.  Its welfare is unchanged because its tastes stayed the same.
+    D.  It must buy less of both goods because its budget is smaller.
+
+For **14–15**, a change in policy makes a household better off. The table
+shows the least amount it needs to spend to reach each level of utility.
+
+| Prices used | Old utility | New utility |
+|:--|--:|--:|
+| Before the policy | 100 CU | 110 CU |
+| After the policy | 80 CU | 88 CU |
+
+14. How much income could the household give up at the new prices and still
+    reach its old utility (compensating variation)?
+
+    A.  20 CU
+    B.  10 CU
+    C.  8 CU
+    D.  12 CU
+
+15. How much extra income would the household need at the old prices to
+    reach its new utility (equivalent variation)?
+
+    A.  10 CU
+    B.  20 CU
+    C.  12 CU
+    D.  8 CU
+
+{{< pagebreak >}}
+
+16. Two firms sell 150 CU of output in total. The fishing firm buys 12 CU
+    of ice from the other firm. The other firm buys 18 CU of fish to make
+    meals. These are their only intermediate purchases. How much value do
+    the two firms add?
+
+    A.  150 CU
+    B.  138 CU
+    C.  132 CU
+    D.  120 CU
+
+17. A restaurant uses 10 fish to make 80 meals. The price of fish rises.
+    The restaurant still makes 80 meals. How might its response differ
+    between a fixed-coefficient IO model and a CGE model that allows
+    substitution?
+
+    A.  It uses fewer fish in both models.
+    B.  It uses 10 fish in IO and can use fewer fish in CGE.
+    C.  It can use fewer fish in IO and must use 10 fish in CGE.
+    D.  It must use 10 fish in both models because meal output is fixed.
+
+18. Fishing firms catch 3 more fish a day. Restaurants use 2 fewer fish a
+    day. Households buy the rest of the catch. How does the number of fish
+    available to households change?
+
+    A.  It rises by 5.
+    B.  It rises by 3.
+    C.  It rises by 1.
+    D.  It falls by 2.
+
+For **19–20**, consider two different taxes to pay for a public service.
+The government uses only one tax at a time.
+
+19. A fishing firm and a hotel each pay 20 CU a day. The government takes
+    10% of fishing wages in tax and leaves hotel wages untaxed. At these
+    wages, which employer offers more take-home pay?
+
+    A.  The fishing firm offers 2 CU more.
+    B.  Both offer the same take-home pay.
+    C.  The hotel offers 10 CU more.
+    D.  The hotel offers 2 CU more.
+
+20. The government taxes only fish bought by households. Sellers receive
+    2.50 CU per fish, and households pay an extra 0.50 CU per fish in tax.
+    A household and a restaurant each budget 30 CU for fish. How many fish
+    can each buy?
+
+    A.  The household buys 12 and the restaurant buys 10.
+    B.  Both buy 10.
+    C.  The household buys 10 and the restaurant buys 12.
+    D.  Both buy 12.
+
+{{< pagebreak >}}
+
+### Comparing two CGE results
+
+For **21–25**, use the CGE results for a village that grows vegetables and rice.
+One household receives all wages and equipment rents and buys both harvests.
+Rice costs 1 CU per unit in every column.
+
+Runs A and B start from the same benchmark and use the same change in tastes.
+The village's 100 workers can split their time between crops. Only one run
+lets farmers move the village's 100 units of equipment between crops.
+
+| Outcome | Benchmark | Run A | Run B |
+|:------------------------------------------|---------:|------:|------:|
+| Vegetable output | 40.00 | 43.05 | 50.00 |
+| Rice output | 60.00 | 56.50 | 50.00 |
+| Price per unit of vegetables (CU) | 1.00 | 1.3125 | 1.00 |
+| Workers on vegetable farms (full-time equivalents) | 40.00 | 46.61 | 50.00 |
+| Wage per worker (CU) | 0.50 | 0.56 | 0.50 |
+| Vegetable farm equipment rent (CU per unit) | 0.50 | 0.76 | 0.50 |
+| Rice farm equipment rent (CU per unit) | 0.50 | 0.44 | 0.50 |
+| Household income (CU) | 100.00 | 113.01 | 100.00 |
+
+21. Which change in spending fits both runs?
+
+    A.  The household keeps spending 40% of its income on vegetables.
+    B.  The vegetable share rises only in A because only A has a higher price.
+    C.  The vegetable share rises from 40% to about 50% in both runs.
+    D.  The share rises more in B because the household buys more vegetables.
+
+22. Which explanation fits the equipment rents in the table?
+
+    A.  In B, equipment moves to vegetable farms until both crops pay the same rent.
+    B.  In A, equipment moves to rice farms because they pay a lower rent.
+    C.  In A, free movement lets owners keep earning more on vegetable farms.
+    D.  In B, equal rents show that farmers kept all equipment in its original use.
+
+23. In Run A, how can rice farms pay a higher wage when the rice price stays at 1?
+
+    A.  They hire more workers, so each worker has more equipment.
+    B.  They sell more rice, which lets them pay each worker more.
+    C.  They receive a higher price for rice relative to vegetables.
+    D.  Fewer workers share the same equipment, so an extra worker adds more rice.
+
+24. How do vegetable sales in A compare with sales in B?
+
+    A.  Both the harvest and sales revenue are higher in A.
+    B.  The higher price in A more than offsets the smaller harvest.
+    C.  The higher price in A only partly offsets the smaller harvest.
+    D.  Revenue is equal because the household spends the same share on vegetables.
+
+25. What can you conclude about the household's standard of living in A and B?
+
+    A.  It is better off in A because its money income is higher.
+    B.  It is better off in A because it can afford more rice if it buys only rice.
+    C.  It is better off in B because it can buy A's basket and have money left over.
+    D.  It is equally well off because its spending shares are the same.
+
+{{< pagebreak >}}
+
+## Problem 2. A shift in demand for cloth
+
+A town produces cloth and bread. Its workforce is fixed at **80 workers**.
+Everyone works in one of the two industries. Workers can switch jobs, but
+looms stay in weaving shops and ovens stay in bakeries. Firms use only labor
+and equipment. The town's households buy all the output.
+
+At first, **20 weavers** make 20 meters of cloth a day and **60 bakers** make
+60 loaves of bread. A meter of cloth and a loaf of bread each cost 1 CU.
+Households earn 80 CU a day and spend 25% on cloth.
+
+A new clothing style becomes popular. Households now spend **45% of their
+income on cloth** and the rest on bread.
+
+**(a)** At the original prices and income, how many meters of cloth and how
+many loaves of bread do households want to buy? Find the shortage or surplus
+in each market before firms change production.
+
+**(b)** The table shows three ways to divide the workforce after the change in
+tastes. In each row, the cloth price lets the two industries pay the same wage.
+Bread still costs 1 CU per loaf. Quantities are daily totals, rounded to one
+decimal place.
+
+| Weavers | Price per meter (CU) | Cloth made (m) | Cloth wanted (m) | Loaves baked | Loaves wanted |
+|--:|--:|--:|--:|--:|--:|
+| 25 | 1.38 | 22.2 | 28.7 | 57.4 | 48.4 |
+| 30 | 1.86 | 24.0 | 24.0 | 54.5 | 54.5 |
+| 35 | 2.47 | 25.5 | 20.8 | 51.4 | 62.9 |
+
+For each row, find the number of bakers and calculate the cloth gap
+(meters made minus meters wanted). Which row clears both markets? Show how
+you checked the bread market.
+
+**(c)** How many workers must switch industries to reach the new equilibrium?
+Which industry gains workers, and what happens to total employment?
+
+How much more cloth do weavers produce? At the higher price, how much less
+cloth do households want than they wanted in (a)? Show how these two changes
+close the initial shortage.

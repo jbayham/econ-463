@@ -97,5 +97,45 @@
       "b": {"skill": "Use the Leontief inverse in R to estimate open-model requirements and separate direct purchases from indirect supplier orders by industry.", "slides": ["The Leontief inverse", "Read the steel column of the inverse", "Optional practice · Trace transportation’s orders", "Solve a national final-demand change in R"]},
       "c": {"skill": "Use the household-closed and open industry results to isolate induced requirements, reconcile the three effects, and interpret production across all origins.", "slides": ["Open and closed models", "Separate induced output from household income", "Read one coefficient from the actual data", "Interpret the seven-sector result"]}
     }
+  },
+  "PS4.1": {
+    "module": "07",
+    "reviewed": "385c715786bc05ab",
+    "parts": {
+      "1": {"skill": "Explain how competition for workers can reduce the net production gain from an event.", "slides": ["Why use a computable general equilibrium model?", "How much did Melbourne’s Grand Prix add to Victoria’s economy?"]},
+      "2": {"skill": "Select a same-period counterfactual for a regional investment.", "slides": ["What could a Pacific trade agreement change for Vietnam?", "What do these studies have in common?"]},
+      "3": {"skill": "Interpret the fish price in units of the other good.", "slides": ["Setup", "The market clearing price"]},
+      "4": {"skill": "Distinguish a change in tastes from a shift or rotation of the budget line.", "slides": ["Utility maximizing bundle", "The cooking show changes tastes first"]},
+      "5": {"skill": "Convert a household expenditure share, income and price into a quantity purchased.", "slides": ["The cooking show changes tastes first", "Further adjustments"]},
+      "6": {"skill": "Compare wage offers using the value of each industry's marginal product of labor.", "slides": ["Who can pay the next worker more?"]},
+      "7": {"skill": "Determine how a wage increase changes the slope and intercept of a fixed-cost line.", "slides": ["Firm's min cost", "Why does fish use more labor per boat?"]},
+      "8": {"skill": "Explain why an additional boat is more productive as employment rises with a fixed fleet.", "slides": ["Why do boat rentals rise more than wages?"]},
+      "9": {"skill": "Use the sign of a supply-minus-demand gap to bracket the market-clearing labor allocation.", "slides": ["What does one labor guess tell us?", "Where does the fish gap cross zero?"]},
+      "10": {"skill": "Infer entry into employment from net hiring across two industries and identify the labor closure.", "slides": ["How does the closure change fish production?", "Which CGE results can we compare with IO?"]},
+      "11": {"skill": "Use rental differences to predict the direction and stopping point of capital reallocation.", "slides": ["How does the closure change fish production?", "How can capital mobility improve welfare?"]},
+      "12": {"skill": "Value an output change at the benchmark price when both price and quantity change.", "slides": ["What are benchmark prices?"]},
+      "13": {"skill": "Assess purchasing power by pricing the old basket at the new prices.", "slides": ["Can the household earn less and be better off?", "Why do economists measure welfare?"]},
+      "14": {"skill": "Read compensating variation from the costs of two utility levels at the new prices.", "slides": ["How much income could the household give up (CV)?", "What is the gain at short-run prices (EV)?"]},
+      "15": {"skill": "Read equivalent variation from the costs of two utility levels at the old prices.", "slides": ["How do we calculate the cost of the same utility?", "What is the gain at short-run prices (EV)?"]},
+      "16": {"skill": "Subtract purchases between firms from combined gross sales to calculate value added.", "slides": ["Which CGE results can we compare with IO?", "What do the two industries buy from each other?"]},
+      "17": {"skill": "Compare input demand at fixed output under fixed coefficients and input substitution.", "slides": ["CGE version of the technical coefficients?"]},
+      "18": {"skill": "Calculate the change in fish available to households from changes in catch and restaurant use.", "slides": ["What has to clear when firms are buyers too?", "Who gets the extra fish after the show?"]},
+      "19": {"skill": "Compare take-home pay when a stated tax applies to only one industry's wages.", "gap": "The released slides compare wage offers before taxes. The Government Taxes slide is still in the instructor draft. The question supplies the deduction and the reader covers the fishing wage tax on pp. 14 and 20.", "slides": ["Who can pay the next worker more?", "Who bears the cost of a U.S. carbon tax?"]},
+      "20": {"skill": "Calculate how many fish two buyers can afford when only household purchases face a stated tax.", "gap": "The released slides separate household and firm uses of fish. The Government Taxes slide is still in the instructor draft. The question specifies the tax and the reader distinguishes the two purchase prices on pp. 14 and 20.", "slides": ["The cooking show changes tastes first", "What has to clear when firms are buyers too?"]},
+      "21": {"skill": "Recover the change in a household's spending share across two equilibria with different prices, quantities and incomes.", "slides": ["The cooking show changes tastes first", "Further adjustments", "How does the closure change fish production?"]},
+      "22": {"skill": "Distinguish mobile from industry-specific equipment by comparing rental rates across sectors.", "slides": ["How does the closure change fish production?", "How can capital mobility improve welfare?"]},
+      "23": {"skill": "Explain why moving workers out of a sector with fixed equipment can raise its wage offer at a constant output price.", "slides": ["Who can pay the next worker more?", "Why do boat rentals rise more than wages?", "The market clearing price"]},
+      "24": {"skill": "Use price and quantity changes to explain why a smaller harvest can earn higher sales revenue.", "slides": ["What are benchmark prices?"]},
+      "25": {"skill": "Compare welfare at common tastes by testing whether one equilibrium's income can buy the other basket at the new prices.", "slides": ["Can the household earn less and be better off?", "Why do economists measure welfare?"]}
+    }
+  },
+  "PS4.2": {
+    "module": "07",
+    "reviewed": "8692b3510a19e1d9",
+    "parts": {
+      "a": {"skill": "Apply new budget shares at the original prices and income and identify the shortage and surplus.", "slides": ["The cooking show changes tastes first", "Why does the price of fish rise?", "What does R return at the root?"]},
+      "b": {"skill": "Allocate the remaining workers, calculate supply minus demand for each trial, and verify that both goods markets clear.", "slides": ["The market clearing price", "What does one labor guess tell us?", "Where does the fish gap cross zero?", "What does R return at the root?"]},
+      "c": {"skill": "Explain how a fixed workforce shifts between industries and decompose the initial shortage into higher production and lower desired purchases.", "slides": ["Who can pay the next worker more?", "Why does the price of fish rise?", "Further adjustments", "How does the closure change fish production?"]}
+    }
   }
 }
