@@ -648,13 +648,13 @@ Capital earns more in fishing at first. Moving five units there lets firms produ
 
 As capital moves into fishing, household income falls and fish gets cheaper. Can the household still afford its **short-run basket**?
 
-| | Income $Y$ | Price $p_F$ | Fish $f$ | Other goods $o$ |
+| Equilibrium | Income $Y$ | Price $p_F$ | Fish $f$ | Other goods $o$ |
 |:------------------------|------------:|-----------:|-----------:|-------------:|
-| Short run, fixed boats | 105.114 | 1.166 | 31.552 | 68.324 |
-| Long run, mobile capital | 100.000 | 1.000 | 35.000 | 65.000 |
+| Short run ($0$), basket C | 105.114 | 1.166 | 31.552 | 68.324 |
+| Long run ($1$), basket B | 100.000 | 1.000 | 35.000 | 65.000 |
 
-At long-run prices, the short-run basket costs
-$$p_{F,\text{long}} f_{\text{short}}+p_{O,\text{long}}o_{\text{short}}
+At long-run prices $p_1$, the short-run basket C costs
+$$p_{F,1} f_0+p_{O,1}o_0
 \approx 1(31.552)+1(68.324)=99.876.$$
 
 The household can buy its old basket and have **0.124 left over**. Could it save even more by changing what it buys?
@@ -662,7 +662,7 @@ The household can buy its old basket and have **0.124 left over**. Could it save
 
 ## How much income could the household give up (CV)?
 
-At **long-run prices**, lower the budget until it just touches the indifference curve through C.
+At **long-run prices** $p_1$, lower the budget until it touches C’s indifference curve.
 
 :::::: {.columns}
 ::::: {.column width="55%"}
@@ -679,72 +679,76 @@ draw_teaching_compensation()
 :::::
 ::::: {.column width="42%"}
 
-**B** is the long-run choice of 35 fish and 65 other goods.
+At **B**, the household spends $Y_1=100$ and reaches long-run utility $U_1$.
 
-At **H**, income $Y_H=99.613$ buys the same utility as **C**, the short-run choice.
+At **H**, spending $Y_H=99.613$ gives the same utility $U_0$ as the short-run choice **C**.
 
-**Compensating variation (CV)** is the income we can take away leaving households with the same utility.
+**Compensating variation** is how much the household can give up and still reach $U_0$.
 
-$$\mathrm{CV}=Y_{\text{long}}-Y_H\approx0.387.$$
+$$\mathrm{CV}=Y_1-Y_H\approx0.387.$$
 
 :::::
 ::::::
 
 ::: {.source style="text-align: center;"}
-$\mathrm{CV}=e(p_1,U_0)-e(p_0,U_0)=e(p_1,U_0)-I_0$
+$\mathrm{CV}=e(p_1,U_1)-e(p_1,U_0)=Y_1-Y_0\frac{P_1}{P_0}$
 :::
 
 
 ## How do we calculate the cost of the same utility?
 
-Keep tastes fixed at $\alpha=0.35$. The **cost-of-living index** $P$ weights the two prices by the household’s spending shares.
+The **expenditure function** $e(p,U)$ gives the least spending needed to reach utility $U$ at prices $p$. At its chosen basket, the household spends its income.
 
-$$P=p_F^\alpha p_O^{1-\alpha}.$$
+$$e(p_0,U_0)=Y_0\qquad\text{and}\qquad e(p_1,U_1)=Y_1.$$
 
 ::: {.fragment}
-Substitute the household’s demands into utility. At the best affordable basket,
+With $\alpha=0.35$, the **cost-of-living index** is $P=p_F^\alpha p_O^{1-\alpha}$. Solve for spending.
 
-$$U^*=\left(\frac{\alpha Y}{p_F}\right)^\alpha
-\left(\frac{(1-\alpha)Y}{p_O}\right)^{1-\alpha}
-=\alpha^\alpha(1-\alpha)^{1-\alpha}\frac{Y}{P}.$$
+$$U^*=\alpha^\alpha(1-\alpha)^{1-\alpha}\frac{Y}{P}
+\quad\Longrightarrow\quad
+e(p,U)=\frac{U\,P}{\alpha^\alpha(1-\alpha)^{1-\alpha}}.$$
 :::
 
 ::: {.fragment}
-To keep utility fixed, keep $Y/P$ fixed. At long-run prices, basket H costs
+**At fixed utility, cost scales with $P$.** Here $P_0\approx1.166^{0.35}\approx1.0552$ and $P_1=1$.
 
-$$Y_H=Y_{\text{short}}\frac{P_{\text{long}}}{P_{\text{short}}}
-\approx 105.114\left(\frac{1}{1.166}\right)^{0.35}\approx 99.613.$$
-
-The old basket costs **99.876**. Changing the mix saves another **0.263**.
+$$\begin{aligned}
+e(p_1,U_0)&=e(p_0,U_0)\frac{P_1}{P_0}=Y_0\frac{P_1}{P_0}\approx 99.6128,\\[4pt]
+e(p_0,U_1)&=e(p_1,U_1)\frac{P_0}{P_1}=Y_1\frac{P_0}{P_1}\approx 105.5223.
+\end{aligned}$$
 :::
 
 
 ## What is the gain at short-run prices (EV)?
 
-**Equivalent variation (EV)** asks how much extra income the household would need at **short-run prices** to match its long-run utility.
+**Equivalent variation** asks how much extra income at **short-run prices** $p_0$ would let the household reach long-run utility $U_1$.
 
-$$\mathrm{EV}=Y_{\text{long}}\frac{P_{\text{short}}}{P_{\text{long}}}-Y_{\text{short}}
-\approx100(1.166)^{0.35}-105.1137\approx 0.409.$$
+$$\mathrm{EV}=e(p_0,U_1)-Y_0\approx105.5223-105.1137\approx0.409.$$
 
 ::: {.fragment}
-$$\mathrm{CV}=Y_{\text{long}}-Y_{\text{short}}\frac{P_{\text{long}}}{P_{\text{short}}}
-\approx100-99.613=0.387.$$
-
-Use unrounded values from [cooking-show.R, section 4](R/cooking-show.R).
+**Read across a row.** At the same prices, how much more does $U_1$ cost than $U_0$?
 
 ```{r}
 #| echo: false
 price_ratio <- after_show[["fish_price"]]^alpha_after
 short_income <- after_show[["income"]]
-round(c(EV = 100 * price_ratio - short_income,
-        CV = 100 - short_income / price_ratio), 3)
+long_income <- 100
+cost_B_at_short <- long_income * price_ratio
+cost_C_at_long <- short_income / price_ratio
 ```
 
-**EV** uses short-run prices. **CV** values the same gain at long-run prices.
+| Prices held fixed | Cost of $U_0$ (C) | Cost of $U_1$ (B) | Welfare gain |
+|:------------------|------------------:|------------------:|-------------:|
+| Short run $p_0$ | $Y_0=$ `r sprintf("%.4f", short_income)` | `r sprintf("%.4f", cost_B_at_short)` | **EV = `r sprintf("%.3f", cost_B_at_short - short_income)`** |
+| Long run $p_1$ | $Y_H=$ `r sprintf("%.4f", cost_C_at_long)` | $Y_1=$ `r sprintf("%.4f", long_income)` | **CV = `r sprintf("%.3f", long_income - cost_C_at_long)`** |
+
+Both measures are positive. The same gain costs more at short-run prices.
+
+Use unrounded values from [cooking-show.R, section 4](R/cooking-show.R).
 :::
 
 ::: {.source style="text-align: center;"}
-$\mathrm{EV}=e(p_1,U_1)-e(p_0,U_1)$
+$\mathrm{EV}=e(p_0,U_1)-e(p_0,U_0)=Y_1\frac{P_0}{P_1}-Y_0$
 :::
 
 
