@@ -176,7 +176,7 @@
 
 - title: "Module 7: Regional CGE Modeling and Model Comparison"
   dirname: modules/07-cge
-  desc: "How does a cooking show change fish prices and wages? Start on page 11 of the reader and solve the two-good CGE model in R. For slides 32–39, run section 1 of the intermediate inputs script to see what changes when the firms buy from each other."
+  desc: "How does a cooking show change fish prices and wages? Start on page 11 of the reader and solve the two-good CGE model in R. For slides 32–39, run CGE-intermediate.R to see what changes when the firms buy from each other."
   readings:
     Required reading:
       - source: hewings
@@ -191,10 +191,12 @@
       url: reader.html#two-good-economy
     - title: "Worked examples reader (PDF)"
       url: reader.pdf
-    - title: "Cooking show: solve the closed economy (R)"
-      url: R/cooking-show.R
-    - title: "Cooking show: intermediate inputs (R)"
-      url: R/cooking-show-extensions.R
+    - title: "CGE-base.R — Two-good economy"
+      url: R/CGE-base.R
+    - title: "CGE-intermediate.R — Intermediate inputs"
+      url: R/CGE-intermediate.R
+    - title: "CGE-tax.R — Taxes on fishing wages and household fish purchases"
+      url: R/CGE-tax.R
     - title: "Cooking show: lecture graphs (optional R script)"
       url: R/lecture-figures.R
 

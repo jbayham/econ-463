@@ -1,4 +1,4 @@
-# Module 7 | The cooking show, slides 8–21
+# Module 7 | Base CGE model, slides 8–22
 # Run the four sections in order. Two industries share 100 workers. One
 # household owns the labor and equipment and buys both goods each period.
 # Prices, wages and rentals are measured in units of the other good (p_O = 1).

@@ -272,7 +272,7 @@ The lump-sum tax rises from $80-20=60$ to $83-21=62$. Disposable income falls fr
 
 ## 11. Two firms share one workforce {#two-good-economy}
 
-**The lecture starts here.** A household owns 100 units of labor and all the equipment in an illustrative economy. It buys fish and one other good. In one period, workers can move between industries. The fish sector keeps its 30 units of equipment and the other industry keeps 70. Choose the other good as the price unit, so $p_O=1$. Run [cooking-show.R](R/cooking-show.R) to reproduce the closed economy on pp. 11–13.
+**The lecture starts here.** A household owns 100 units of labor and all the equipment in an illustrative economy. It buys fish and one other good. In one period, workers can move between industries. The fish sector keeps its 30 units of equipment and the other industry keeps 70. Choose the other good as the price unit, so $p_O=1$. Run [CGE-base.R](R/CGE-base.R) to reproduce the closed economy on pp. 11–13.
 
 Both firms use a constant elasticity of substitution (CES) function. Labor $L$ and capital $K$ produce value added $V$. Without intermediate purchases, gross output $Q=V$.
 
@@ -340,13 +340,13 @@ A firm hiring labor at an interior optimum offers $w=p_j \mathrm{MP}_{L,j}$. Cap
 | Other good desired | 70 | 65 | 68.32 |
 | Household income | 100 | 100 | 105.11 |
 
-**Solve it in R.** Section 3 of [cooking-show.R](R/cooking-show.R) prints the fish surplus or shortage at two labor guesses. Section 4 finds the zero and prints the three columns above. [Page 16](#follow-the-root) works through the midpoint test. Compare fish output with purchases in each column.
+**Solve it in R.** Section 3 of [CGE-base.R](R/CGE-base.R) prints the fish surplus or shortage at two labor guesses. Section 4 finds the zero and prints the three columns above. [Page 16](#follow-the-root) works through the midpoint test. Compare fish output with purchases in each column.
 
 **Read the two tangencies again.** Fish equipment stays at 30. The wage rises to 0.524 and the fish rental to 0.645. The flatter isocost touches a higher isoquant at $(33.27,30)$. On the household graph the new budget line is steeper and reaches higher on the vertical axis. At the post-show tangency C the household spends 35% of 105.11 on fish. At the new price this buys 31.55 fish. The other 65% buys 68.32 units. The goods actually fit the household budget and the production possibilities at the same prices. A change in the taste weight also changes the utility function, so comparing its numerical levels across taste regimes would require a separate welfare criterion.
 
 \newpage
 
-## 14. Add suppliers, school meals and trade {#fish-extensions}
+## 14. Add suppliers and compare two fish taxes {#fish-extensions}
 
 **Read the pre-show SAM.** Fishing buys ice from the other industry, which buys fish for meals. Keep 100 workers, 30 boats and 70 other machines. Both goods cost one. The wage and rental rates are 0.5. Read across for receipts and down for payments.
 
@@ -363,26 +363,24 @@ Fishing receives $10+30=40$ and pays $10+15+15=40$. Subtract the two intermediat
 
 Let $I_F$ be fish used by the other firm and $I_O$ other goods used by fishing. Start with $Q_F=I_F+f$ and $Q_O=I_O+o$. Repeat the show with a 35% fish spending share. Without intermediates the household buys 1.552 extra fish. With intermediates the other firm uses 0.675 fewer fish and fishing produces 2.328 more. The household gets 3.003 extra fish.
 
-**Add government.** The school buys $G=2$ fish. A lump-sum household tax $T=p_F G$ pays its bill. Disposable income $Y_d=Y-T$ gives $f=\alpha Y_d/p_F$ and $o=(1-\alpha)Y_d/p_O$, with $\alpha=0.35$. The school gets 0.6192 fish from new production, 0.1796 from reduced input use and 1.2012 from lower private purchases. Valuing the meals for pupils would require more than the change in private consumption.
+**Buy two units from Other.** Government buys $G=2$ at $p_O=1$ without borrowing. In A, only wages earned in fishing face a tax. In B, replace that tax with one on fish sold to the household. Firms still buy inputs at producer prices. Both cases must satisfy
 
-**Then add trade.** Keep the school and export $X=4$ fish. At $p_M=p_O=1$, balanced trade $p_M M=p_F X$ gives $M=p_F X$. The two goods balances become
+$$Q_F=I_F+f,\qquad Q_O=I_O+o+G,\qquad T=p_OG=2.$$
 
-$$Q_F=I_F+f+G+X,\qquad Q_O+M=I_O+o.$$
-
-| After the show | No inputs | Inputs | + School | + Trade |
+| After the show | No inputs | Inputs | A. Wages | B. Fish |
 |:------------------------------------|---------:|---------:|----------:|---------:|
-| Fish price in other goods | 1.1660 | 1.0909 | 1.1172 | 1.2062 |
-| Workers in fishing | 33.2738 | 32.7210 | 33.4732 | 35.9177 |
-| Fish produced | 31.5522 | 42.3276 | 42.9468 | 44.8910 |
-| Fish used by the other firm | 0 | 9.3248 | 9.1452 | 8.5813 |
-| Household fish purchases | 31.5522 | 33.0028 | 31.8016 | 30.3097 |
-| Other goods produced | 68.3239 | 77.9162 | 77.3303 | 75.3958 |
-| Other goods used by fishing | 0 | 11.0525 | 11.3484 | 12.3255 |
-| Imports of other goods | 0 | 0 | 0 | 4.8247 |
-| Other goods bought by households | 68.3239 | 66.8636 | 65.9818 | 67.8950 |
-| Household tax in other goods | 0 | 0 | 2.2344 | 2.4124 |
+| Fish price received by producers | 1.1660 | 1.0909 | 1.1150 | 1.0546 |
+| Fish price paid by households | 1.1660 | 1.0909 | 1.1150 | 1.1174 |
+| Workers in fishing | 33.2738 | 32.7210 | 30.7830 | 31.6580 |
+| Fish produced | 31.5522 | 42.3276 | 41.2305 | 41.4350 |
+| Fish used by the other firm | 0 | 9.3248 | 9.3419 | 9.5837 |
+| Household fish purchases | 31.5522 | 33.0028 | 31.8886 | 31.8513 |
+| Other goods produced | 68.3239 | 77.9162 | 78.9145 | 78.7368 |
+| Other goods used by fishing | 0 | 11.0525 | 10.8841 | 10.6380 |
+| Other goods bought by households | 68.3239 | 66.8636 | 66.0305 | 66.0988 |
+| Other goods bought by government | 0 | 0 | 2 | 2 |
 
-**Trace the exports.** New production supplies 1.9442 fish. The other firm releases 0.5639 and the household releases 1.4919. After inputs and school meals, domestic production leaves 34.3097 fish and 63.0703 other goods. Subtract four exports and add 4.8247 imports to reach the household’s basket. Page 20 shows both the school and trade payments in the SAM.
+**What changes?** Relative to the Inputs column, A makes fishing labor more expensive for the fleet. Fish output falls and its producer price rises. In B the household pays more for fish while producers receive less per fish. Compare the last two columns to keep the public purchase fixed. Pages 20–21 trace payments and compare welfare.
 
 \newpage
 
@@ -404,7 +402,7 @@ For each study, identify the change the researchers introduce, the markets they 
 
 ## 16. Follow the root in R {#follow-the-root}
 
-**Try a labor allocation.** Run [cooking-show.R](R/cooking-show.R) in order. In section 3, `allocation(35, alpha_after)` assigns 65 workers to the other industry, gives both employers a common wage, and pays wages and equipment rentals to the household. At the implied fish price of 1.262, firms supply 32.31 fish and the household wants 30. The fish gap is supply minus demand in fish per period.
+**Try a labor allocation.** Run [CGE-base.R](R/CGE-base.R) in order. In section 3, `allocation(35, alpha_after)` assigns 65 workers to the other industry, gives both employers a common wage, and pays wages and equipment rentals to the household. At the implied fish price of 1.262, firms supply 32.31 fish and the household wants 30. The fish gap is supply minus demand in fish per period.
 
 | Workers in fish | 30 | 32.5 | 33.75 | 35 |
 |:---|---:|---:|---:|---:|
@@ -414,7 +412,7 @@ Start with the outer guesses. Opposite signs bracket a zero of this continuous g
 
 **Read the solution.** The root, 33.2738, measures workers. Pass it to `allocation()` to recover the fish price of 1.1660, wage of 0.5242, and household income of 105.114. Both firms and household agree on 31.552 fish and 68.324 units of the other good. Use the middle column of the table on p. 13 to explain why an affordable basket can still leave a market short.
 
-**Add suppliers first.** Run section 1 of [Intermediate inputs](R/cooking-show-extensions.R). Page 19 derives `linked_firm()`. At 33 workers, `wage_gap(1, 33)` is −0.0686 and `wage_gap(2, 33)` is +0.6306. Fishing can match the other wage at a price between one and two. At each labor guess this inner price search comes before the fish balance.
+**Add suppliers first.** Run [CGE-intermediate.R](R/CGE-intermediate.R). Page 19 derives `linked_firm()`. At 33 workers, `wage_gap(1, 33)` is −0.0686 and `wage_gap(2, 33)` is +0.6306. Fishing can match the other wage at a price between one and two. At each labor guess this inner price search comes before the fish balance.
 
 ```r
 wage_equalizing_fish_price(33)  # 1.10061
@@ -425,11 +423,13 @@ input_gap(33)                   # +0.486
 
 `input_gap()` subtracts the other firm’s purchases and private demand from gross fish output. At 32.721 workers the post-show gap reaches zero. The price is 1.091. Read `input_comparison` in pairs. Without intermediate inputs, the price rises from 1 to 1.166. The other firm can now free up fish as the price rises.
 
-**Add the school.** In section 2, `school_allocation(input_labor)` holds the old allocation fixed. The bill is $2(1.0909)=2.1818$. The tax releases $0.35T/p_F=0.70$ private fish. At this guess the school wants two and the other firm still uses 9.325. Therefore `school_gap(input_labor)` gives $-1.30$. Solve again. At 33.473 workers, the bill is 2.2344.
+**A. Tax fishing wages.** In [CGE-tax.R](R/CGE-tax.R) section 2a, `trial_basket` holds prices and hiring fixed. The tax cuts fish demand by $0.35(2)/1.0909\approx0.642$ and other demand by $0.65(2)=1.30$. Government buys two other goods. The shortage is 0.70. Fishing now offers $2/32.721\approx0.0611$ less in take-home pay per worker.
 
-**Open trade.** Section 3 retains the school. At the old root `trade_gap(school_labor)` gives $-4$. At 35.918 workers, exports pay for 4.8247 imports. The school bill rises to 2.4124. Read `extension_stages` across rows. Use `fish_sources()` to explain the orders on p. 14 and `checks` to verify both markets and the budgets.
+Run `net_wage_gap()` at the old price and allocation. Inside `fish_wage_allocation()`, the price search restores equal take-home pay. Section 2b then finds where `payroll_gap()` is zero. Only 30.783 workers remain in fishing.
 
-**What if origin matters?** Domestic and imported other goods combine one for one here. At $q=D+M=10$, reducing $D$ from 5 to 2.5 requires 7.5 imports. With imperfect substitution, for example $q=2\sqrt{DM}=10$, it takes 10 imports. Page 9 applies this distinction to Vietnam.
+**B. Tax household fish purchases.** Remove the wage tax. Section 2c reuses `input_allocation()` to match gross wages. Charge the household the tax-inclusive price. At the old allocation, `consumption_gap(input_labor)` gives 1.833 surplus fish. The new root is 31.658 workers.
+
+Run sections 2d–2e. Compare `tax_outcomes` with p. 14 and `ev` with p. 21. In `checks` each residual should be close to zero.
 
 \newpage
 
@@ -450,7 +450,7 @@ Compare the short run on p. 13 with the period before the show. Both goods initi
 | Labor income at each period’s wage | +2.443 | −0.020 | +2.423 |
 | Sales at each period’s prices | +6.790 | −1.676 | +5.114 |
 
-**Why do the two fishing values differ?** Production rises from 30 to 31.552 fish. At the benchmark price the extra output is worth $1(31.552-30)=1.552$. At the new price, sales reach $1.166(31.552)\approx36.790$, up 6.790. The price increase adds $0.166(31.552)\approx5.238$ to sales. The other good’s price stays at one, so adding this price effect to the change in total real output gives $-0.124+5.238=5.114$ in additional sales. Use the unrounded values from section 4 of [cooking-show.R](R/cooking-show.R) to check the calculation.
+**Why do the two fishing values differ?** Production rises from 30 to 31.552 fish. At the benchmark price the extra output is worth $1(31.552-30)=1.552$. At the new price, sales reach $1.166(31.552)\approx36.790$, up 6.790. The price increase adds $0.166(31.552)\approx5.238$ to sales. The other good’s price stays at one, so adding this price effect to the change in total real output gives $-0.124+5.238=5.114$ in additional sales. Use the unrounded values from section 4 of [CGE-base.R](R/CGE-base.R) to check the calculation.
 
 **How can total pay rise with no extra jobs?** Every worker who enters fishing leaves the other industry. The wage rises from 0.50000 to 0.52423, so the same 100 workers earn an additional 2.423. Capital owners earn another 2.691 in rentals. The household receives both payments, raising its income from 100 to 105.114. How much that income can buy depends on prices and on what the household wants to buy.
 
@@ -495,7 +495,7 @@ $$\mathrm{CV}=e(p_1,U_1)-e(p_1,U_0)=Y_1-Y_0\frac{P_1}{P_0}\approx100-99.6128\app
 
 $$\mathrm{EV}=e(p_0,U_1)-e(p_0,U_0)=Y_1\frac{P_0}{P_1}-Y_0\approx105.5223-105.1137\approx0.409.$$
 
-Use the unrounded solution from section 4 of `cooking-show.R`. Here `price_ratio` is $P_0/P_1$.
+Use the unrounded solution from section 4 of `CGE-base.R`. Here `price_ratio` is $P_0/P_1$.
 
 ```r
 price_ratio <- after_show[["fish_price"]]^alpha_after
@@ -512,7 +512,7 @@ round(c(EV = 100 * price_ratio - short_income,
 
 ## 19. How does a firm choose intermediate inputs? {#ces-inputs}
 
-In [section 1 of the extensions script](R/cooking-show-extensions.R), `output()` gives $V(L,K)=2LK/(L+K)$ from p. 11. The firm combines $V$ with a purchased input $Z$. Fishing buys supplies ($Z=I_O$). The other industry buys fish ($Z=I_F$). The weights are $a$ and $1-a$, and $A$ scales output.
+In [CGE-intermediate.R](R/CGE-intermediate.R), `output()` gives $V(L,K)=2LK/(L+K)$ from p. 11. The firm combines $V$ with a purchased input $Z$. Fishing buys supplies ($Z=I_O$). The other industry buys fish ($Z=I_F$). The weights are $a$ and $1-a$, and $A$ scales output.
 
 $$Q(V,Z)=A\left[aV^{\rho_Q}+(1-a)Z^{\rho_Q}\right]^{1/\rho_Q},\qquad \rho_Q=1-1/\sigma_Q.$$
 
@@ -546,37 +546,73 @@ Each unit of $V$ earns $v$ after input costs. Because the firm chooses $Z$ optim
 
 \newpage
 
-## 20. Follow the school and foreign payments {#school-trade-sams}
+## 20. Who pays for the government purchase? {#government-tax-sams}
 
-**Read the same accounts as on page 14.** Each row records receipts and each column records payments per period. Value each transaction at the prices for that equilibrium, in units of the other good. HH is the household, Gov. is government and ROW is the rest of the world.
+**Separate the two budgets.** The government buys two units of Other. It fixes $G=2$ and lets the tax rate adjust so $T=p_O G=2$. The tax base determines how the payment enters the household’s budget.
 
-**How does the school pay for two fish?** Read down the HH column to the government row. The household pays a tax of $2p_F=2(1.1172)\approx 2.234$. Now read down the government column. The school spends the entire tax on fish.
+**A. Tax wages earned in fishing.** Add wages and rents to get $Y=w_F L_F+w_O L_O+30r_F+70r_O$. The household keeps $Y_d=Y-T$. The two jobs must pay the same wage after tax.
+
+$$T=\tau_L w_F L_F=2,\qquad (1-\tau_L)w_F=w_O
+\quad\Longrightarrow\quad w_F-w_O=\frac{2}{L_F}.$$
+
+Fishing pays $0.56256$ per worker. Its payroll is 17.317, so $\tau_L=2/17.317\approx11.55\%$. A worker keeps about 0.49759 in either job. Only the fishing payroll faces the tax.
+
+**Read the SAM.** Rows receive payments and columns make payments in units of Other per period. HH is the household and Gov. is government. Follow the tax from Labor to Government and then to Other.
 
 | Account | Fishing | Other | Labor | Capital | HH | Gov. | Total |
 |:----------|-------:|-------:|-------:|-------:|-------:|-------:|-------:|
-| Fishing | 0 | 10.217 |  |  | 35.529 | **2.234** | 47.980 |
-| Other | 11.348 | 0 |  |  | 65.982 |  | 77.330 |
-| Labor | 17.314 | 34.410 |  |  |  |  | 51.724 |
-| Capital | 19.318 | 32.703 |  |  |  |  | 52.021 |
-| HH |  |  | 51.724 | 52.021 |  |  | 103.745 |
-| Gov. |  |  |  |  | **2.234** |  | 2.234 |
-| Total | 47.980 | 77.330 | 51.724 | 52.021 | 103.745 | 2.234 |  |
+| Fishing | 0 | 10.416 |  |  | 35.555 |  | 45.971 |
+| Other | 10.884 | 0 |  |  | 66.030 | **2.000** | 78.915 |
+| Labor | 17.317 | 34.442 |  |  |  |  | 51.759 |
+| Capital | 17.769 | 34.057 |  |  |  |  | 51.826 |
+| HH |  |  | 49.759 | 51.826 |  |  | 101.585 |
+| Gov. |  |  | **2.000** |  |  |  | 2.000 |
+| Total | 45.971 | 78.915 | 51.759 | 51.826 | 101.585 | 2.000 |  |
 
-Wages and rents give the household $51.724+52.021=103.745$. After tax it spends $103.745-2.234=101.511$ on private consumption. Why does the other industry pay 10.217 for only 9.145 fish? Multiply the quantity by the fish price.
+**B. Tax household fish purchases.** Remove the wage tax. Firms pay a common wage again. Only the household pays $p_F^c=(1+\tau_C)p_F$ for fish. The household spends $0.35Y$ on fish including tax, so the fleet receives $p_F f=0.35Y-2$ from the household. The other firm buys inputs at $p_F$.
 
-**What changes when the foreign buyer orders four fish?** Read down ROW. Export earnings of $4p_F=4(1.2062)\approx 4.825$ pay for 4.825 imports at a price of one. The school still buys two fish, so its bill rises to 2.412.
+$$\tau_C=\frac{2}{0.35Y-2}\approx5.95\%,\qquad f=\frac{0.35Y}{p_F^c},\qquad o=0.65Y.$$
 
-| Account | Fishing | Other | Labor | Capital | HH | Gov. | ROW | Total |
-|:----------|-------:|-------:|-------:|-------:|-------:|-------:|-------:|-------:|
-| Fishing | 0 | 10.351 |  |  | 36.559 | 2.412 | **4.825** | 54.146 |
-| Other | 12.325 | 0 |  |  | 63.070 |  |  | 75.396 |
-| Labor | 19.033 | 33.958 |  |  |  |  |  | 52.991 |
-| Capital | 22.788 | 31.087 |  |  |  |  |  | 53.875 |
-| HH |  |  | 52.991 | 53.875 |  |  |  | 106.866 |
-| Gov. |  |  |  |  | 2.412 |  |  | 2.412 |
-| ROW |  |  |  |  | **4.825** |  |  | 4.825 |
-| Total | 54.146 | 75.396 | 52.991 | 53.875 | 106.866 | 2.412 | 4.825 |  |
+| Account | Fishing | Other | Labor | Capital | HH | Gov. | Total |
+|:----------|-------:|-------:|-------:|-------:|-------:|-------:|-------:|
+| Fishing | 0 | 10.107 |  |  | 33.592 |  | 43.699 |
+| Other | 10.638 | 0 |  |  | 66.099 | **2.000** | 78.737 |
+| Labor | 16.086 | 34.726 |  |  |  |  | 50.812 |
+| Capital | 16.975 | 33.903 |  |  |  |  | 50.879 |
+| HH |  |  | 50.812 | 50.879 |  |  | 101.691 |
+| Gov. |  |  |  |  | **2.000** |  | 2.000 |
+| Total | 43.699 | 78.737 | 50.812 | 50.879 | 101.691 | 2.000 |  |
 
-Domestic and imported units of the other good are interchangeable. For these accounts, we assign all imports to the household. Its purchases of the other good total $63.070+4.825=67.895$. Fishing buys its supplies domestically.
+**Check in R.** Apply `sam_totals()` to `fish_wage_sam` and `consumption_sam`. In B the household pays 33.592 to Fishing and two to Government. Subtracting two from income as well as using the consumer price would count the tax twice.
 
-**Check the accounts in R.** Run `sam_totals(school_sam)` and `sam_totals(trade_sam)` in [the extensions script](R/cooking-show-extensions.R). Each account’s receipts equal its payments before rounding. Rounded entries can differ from the printed total by 0.001.
+\newpage
+
+## 21. Which tax does the household prefer? {#fish-tax-welfare}
+
+Both policies fund the same two units of Other and employ all 100 workers. They affect different decisions. Use $A$ for the fishing wage tax and $B$ for the tax on household fish purchases.
+
+**Where do people work?** In A, the fishing firm pays more per worker than the other firm. Workers compare earnings after tax. At 30.783 fishing workers, the difference between the gross wages is $2/30.783\approx0.065$. In B both employers pay 0.50812 and fishing hires 31.658 workers.
+
+**What does the household buy?** In B, hold income fixed at 101.6905 and take the producer price of 1.05464 as given. At that price the household could buy $0.35(101.6905)/1.05464\approx33.75$ fish. With tax, the price rises to 1.11743 and the same fish budget buys 31.85. These two choices isolate the price effect. Comparing the actual policies requires solving for income and both prices under each one.
+
+| Per period | A. Fishing wages | B. Household fish |
+|:------------------------------|-------------:|-------------:|
+| Gross factor income $Y$ | 103.5854 | 101.6905 |
+| Budget at consumer prices $Y_d$ | 101.5854 | 101.6905 |
+| Producer price $p_F$ | 1.114972 | 1.054642 |
+| Consumer price $p_F^c$ | 1.114972 | 1.117434 |
+| Fish consumed $f$ | 31.8886 | 31.8513 |
+| Other goods consumed $o$ | 66.0305 | 66.0988 |
+
+**Use the same prices to value both utility levels.** Revisit p. 18. At A’s prices, how much income would the household need to reach B’s utility? In A the wage tax comes out of income. In B the household receives all its income and pays the tax through the fish price. Both calculations use the household’s price index $P=(p_F^c)^{0.35}$.
+
+$$\begin{aligned}
+e(p_A,U_A)&=Y_{d,A}\approx101.5854,\\
+e(p_A,U_B)&=Y_{d,B}\frac{P_A}{P_B}
+\approx101.6905\left(\frac{1.114972}{1.117434}\right)^{0.35}\approx101.6120,\\
+\mathrm{EV}_{A\to B}&=e(p_A,U_B)-e(p_A,U_A)\approx+0.0266.
+\end{aligned}$$
+
+**Interpret the sign.** Switching to B gives the household a gain worth 0.0266 units of Other per period at A’s prices. In section 2e, `ev_from_baskets` checks the result directly using $U=f^{0.35}o^{0.65}$. The household gives up a little fish and gains enough of the other good to prefer the new basket.
+
+**Would this ranking always hold?** Try changing `gov_other` from two to one in [CGE-tax.R](R/CGE-tax.R). Rerun section 2 and compare employment, tax rates and EV. A different technology or different preferences could change the size or the ranking of the effects.

@@ -1,7 +1,7 @@
 # Module 7 diagrams for the cooking-show example.
-# Run cooking-show.R, then source this file and try draw_teaching_firm().
-# For slides 35 and 36, run section 1 of cooking-show-extensions.R first,
-# then call draw_input_demand() and draw_wage_bids().
+# Run CGE-base.R, then source this file and try draw_teaching_firm().
+# For slides 35 and 36, run CGE-intermediate.R before draw_input_demand() and draw_wage_bids().
+# For slides 44–54, run CGE-tax.R before drawing the tax diagrams.
 # New trials are conditional on the prices and quantities named on each slide.
 # Use the same line styles in print and on the projector.
 micro_axes <- function(xlim, ylim, xlab, ylab, xticks, yticks) {
@@ -27,9 +27,11 @@ show_teaching_sam <- function(payments, digits = 3) {
     cells[i, j] <- paste0('<span class="input-payment"><strong>', cells[i, j], '</strong></span>')
   }
   if (nrow(payments) > 5) {
-    # Highlight the two payments involving the newly added account.
+    # Follow the new account, whichever factor is paying the tax.
     k <- nrow(payments)
-    for (pos in list(c(1, k), c(k, 5))) {
+    transfers <- which(payments != 0 & (row(payments) == k | col(payments) == k), arr.ind = TRUE)
+    for (index in seq_len(nrow(transfers))) {
+      pos <- transfers[index, ]
       i <- pos[1]
       j <- pos[2]
       cells[i, j] <- paste0('<span class="new-payment"><strong>', cells[i, j], '</strong></span>')
@@ -40,8 +42,7 @@ show_teaching_sam <- function(payments, digits = 3) {
                align = c("l", rep("r", ncol(cells))), escape = FALSE)
 }
 
-# Two-sector diagrams. Source cooking-show.R for the benchmark and taste shock.
-# The intermediate, school and trade diagrams also use cooking-show-extensions.R.
+# Two-sector diagrams. Source CGE-base.R for the benchmark and taste shock.
 # Draw every tangent from the same prices and bundles used in the R exercise.
 cooking_axes <- function(xlim, ylim, xlab, ylab) {
   par(mar = c(3.2, 3.65, .45, .4), mgp = c(1.95, .48, 0), tcl = -.24,
@@ -219,18 +220,6 @@ draw_teaching_boat_rental <- function() {
   text(fish_capital + .3, rents + .02, c("A", "C"), adj = 0, font = 2)
 }
 
-draw_origin_choices <- function() {
-  cooking_axes(c(0, 11), c(0, 11), "Domestic units", "Imported units")
-  # Two technologies scaled to give 10 usable units at (5, 5).
-  domestic <- seq(2.2, 10.7, length.out = 250)
-  segments(0, 10, 10, 0, lwd = 3, col = "#176b87")
-  lines(domestic, 25 / domestic, lwd = 3, lty = 2, col = "#a04d26")
-  points(5, 5, pch = 19)
-  text(5, 5, "(5, 5)", pos = 2, offset = .65)
-  text(7.7, 3.8, "CES example", pos = 4, col = "#914522", cex = .95)
-  text(6.4, 1.5, "One for one", col = "#176b87", cex = .95)
-}
-
 draw_input_demand <- function() {
   # Hold the other firm's gross output at 80 and its output price at one.
   p <- seq(.66, 1.58, length.out = 250)
@@ -268,77 +257,86 @@ draw_wage_bids <- function() {
   text(1.235, .455, "Other industry", col = "#a04d26", font = 2)
 }
 
-draw_school_budget <- function() {
+draw_tax_budget <- function() {
   price <- with_inputs[["fish_price"]]
   income <- with_inputs[["income"]]
-  tax <- at_input_prices[["tax"]]
-  cooking_axes(c(30.6, 34.7), c(63.7, 68.7), "Household fish purchases", "Other goods purchased")
+  tax <- trial_rate * old_payroll
+  cooking_axes(c(30.6, 34.7), c(63.7, 68.7), "Fish", "Other")
   abline(a = income, b = -price, col = "#176b87", lwd = 2.7)
   abline(a = income - tax, b = -price, col = "#a04d26", lty = 2, lwd = 2.7)
   before <- with_inputs[c("fish_home", "other_home")]
-  taxed <- at_input_prices[c("fish_home", "other_home")]
+  taxed <- trial_basket
   arrows(before[1], before[2], taxed[1], taxed[2], length = .09, lwd = 1.6)
   points(c(before[1], taxed[1]), c(before[2], taxed[2]), pch = 19)
-  text(before[1] + .42, before[2] + .31, "Before tax", col = "#176b87")
-  text(taxed[1] - .41, taxed[2] - .34, "With tax", col = "#a04d26")
+  text(before[1], before[2] + .65, "Budget line before tax", adj = 0, col = "#176b87")
+  text(taxed[1], taxed[2] - .65, "Budget line with tax", adj = 1, col = "#a04d26")
 }
 
-draw_teaching_school <- function() {
-  cases <- extension_stages[, c("with_inputs", "with_school")]
-  uses <- cases[c("fish_home", "fish_input", "school"), , drop = FALSE]
-  colors <- c("#176b87", "#a04d26", "#596a49")
-  par(mar = c(3.4, 4.7, 1.4, 1), mgp = c(1.95, .48, 0), tcl = -.22,
-      family = "sans", las = 1, fg = "#374c58", col.axis = "#263e4b")
-  y <- as.numeric(barplot(uses, horiz = TRUE, space = .8, axes = FALSE,
-                          col = colors, border = "white", xlim = c(0, 45), ylim = c(.55, 4.55),
-                          names.arg = c("Inputs", "+ School"), xlab = "Fish per period"))
-  axis(1, at = seq(0, 45, 5))
-  for (i in seq_len(ncol(uses))) {
-    positive <- uses[, i] > 0
-    centers <- cumsum(uses[, i]) - uses[, i]/2
-    labels <- c(sprintf("%.2f", uses[1:2, i]), "2")
-    text(centers[positive], y[i], labels[positive], col = "white", font = 2, cex = .95)
-  }
-  legend("topleft", horiz = TRUE, bty = "n", cex = .93,
-         fill = colors, legend = c("Household", "Other firm", "School"))
+# Section 2b. Hold the solved price and tax rate fixed to isolate labor choice.
+# More fishing workers means fewer workers in Other, so its wage offer rises.
+draw_fishing_wages <- function() {
+  s <- with_fish_wage_tax
+  labor <- seq(26, 37, length.out = 200)
+  offers <- vapply(labor, function(L) {
+    firms <- firms_at(s[["fish_price"]], L)
+    c(firms$fish[["wage"]], firms$other[["wage"]])
+  }, numeric(2))
+  take_home <- (1 - s[["fish_wage_rate"]]) * offers[1, ]
+  root <- s[["fish_labor"]]
+  gross <- s[["fish_wage"]]
+  net <- s[["other_wage"]]
+  micro_axes(range(labor), c(.39, .69), "Workers in fishing", "Wage per worker",
+             c(26, 28, round(root, 2), 34, 37), c(.40, round(net, 3), round(gross, 3), .66))
+  segments(root, .39, root, net, col = "#778895", lty = 3)
+  segments(26, c(net, gross), root, c(net, gross), col = "#778895", lty = 3)
+  lines(labor, offers[1, ], lwd = 2.6, col = "#176b87")
+  lines(labor, take_home, lwd = 2.8, lty = 2, col = "#a04d26")
+  lines(labor, offers[2, ], lwd = 2.6, col = "#384b5b")
+  segments(root, net, root, gross, col = "#a04d26", lwd = 4)
+  points(c(root, root), c(gross, net), pch = 19, col = c("#176b87", "#384b5b"))
+  text(27.8, .652, "Fishing, gross", col = "#176b87", font = 2, cex = .92)
+  text(35.5, .562, "Other", col = "#384b5b", font = 2, cex = .92)
+  text(34.3, .407, "Fishing, after tax", col = "#a04d26", font = 2, cex = .92)
+  text(root - .18, (net + gross)/2, "Tax", adj = 1, col = "#a04d26", font = 2)
 }
 
-draw_teaching_trade <- function() {
-  # Net domestic frontier for private use after intermediate and school demand.
-  # At each allocation choose intermediates that maximize net output value.
-  net <- function(s) c(s[["fish_output"]] - s[["fish_input"]] - s[["school"]],
-                       s[["other_output"]] - s[["other_input"]])
-  labor <- seq(28, 41, length.out = 180)
-  frontier <- vapply(labor, function(L) net(school_allocation(L)), numeric(2))
-  a <- net(with_trade)
-  b <- with_trade[c("fish_home", "other_home")]
-  cooking_axes(c(28, 36.5), c(60, 71), "Fish per period", "Other goods per period")
-  lines(frontier[1, ], frontier[2, ], col = "#176b87", lwd = 3)
-  arrows(a[1], a[2], b[1], a[2], length = .09, col = "#a04d26", lwd = 2)
-  arrows(b[1], a[2], b[1], b[2], length = .09, col = "#a04d26", lwd = 2)
-  points(c(a[1], b[1]), c(a[2], b[2]), pch = c(19, 17))
-  text(a[1] + .2, a[2] + .48, "A", font = 2)
-  text(b[1], b[2], "B", pos = 3, font = 2)
-  text((a[1] + b[1])/2, a[2], "4 fish out", pos = 1, col = "#a04d26")
-  text(b[1], (a[2] + b[2])/2, sprintf("%.3f in", with_trade[["imports"]]),
-       pos = 2, col = "#a04d26")
-  text(34.5, 68.4, "Net domestic", col = "#176b87")
-  text(34.5, 67.5, "frontier", col = "#176b87")
+# Section 2c. Compare the same money income at the two prices. The point
+# without sales tax is a household choice at fixed prices, not another CGE run.
+draw_fish_consumption <- function() {
+  s <- with_consumption_tax
+  income <- s[["income"]]
+  producer <- s[["fish_price"]]
+  buyer <- s[["consumer_price"]]
+  before <- purchases(alpha_after, income, producer)
+  after <- purchases(alpha_after, income, buyer)
+  micro_axes(c(0, 44), c(51, 106), "Fish purchased", "Other goods purchased",
+             c(0, 10, 20, 30, 40), c(55, 65, 75, 85, 95, round(income, 2)))
+  abline(a = income, b = -producer, lwd = 2.7, lty = 2, col = "#176b87")
+  abline(a = income, b = -buyer, lwd = 2.7, col = "#a04d26")
+  points(0, income, pch = 19, xpd = NA)
+  points(c(before[1], after[1]), c(before[2], after[2]), pch = 19,
+         col = c("#176b87", "#a04d26"))
+  text(before[1] + .65, before[2] + 2.7, sprintf("%.2f fish", before[1]),
+       adj = 0, col = "#176b87", font = 2, cex = .9)
+  text(after[1] - .65, after[2] - 2.7, sprintf("%.2f fish", after[1]),
+       adj = 1, col = "#a04d26", font = 2, cex = .9)
+  legend("topright", c("At the producer price", "Including the tax"),
+         col = c("#176b87", "#a04d26"), lty = c(2, 1), lwd = 2.7, cex = .88, bty = "n")
 }
 
 draw_extension_roots <- function() {
-  labor <- seq(31.5, 37, length.out = 180)
+  labor <- seq(29.5, 34, length.out = 180)
   inputs <- vapply(labor, input_gap, numeric(1))
-  school <- vapply(labor, school_gap, numeric(1))
-  trade <- vapply(labor, trade_gap, numeric(1))
-  colors <- c("#176b87", "#a04d26", "#455661")
-  cooking_axes(range(labor), c(-8.5, 8.5), "Workers allocated to fishing", "Fish supply minus all purchases")
+  payroll <- vapply(labor, payroll_gap, numeric(1))
+  consumption <- vapply(labor, consumption_gap, numeric(1))
+  colors <- c("#455661", "#a04d26", "#176b87")
+  cooking_axes(range(labor), c(-6.4, 6.7), "Workers in fishing", "Fish supply minus all purchases")
   abline(h = 0, col = "#8b969c")
-  lines(labor, inputs, lwd = 3, col = colors[1])
-  lines(labor, school, lwd = 3, lty = 2, col = colors[2])
-  lines(labor, trade, lwd = 3, lty = 4, col = colors[3])
-  roots <- extension_stages["fish_labor", c("with_inputs", "with_school", "with_trade")]
-  points(roots, rep(0, 3), pch = 19, col = colors)
-  legend("topleft", sprintf("%s   %.2f", c("Inputs", "+ School", "+ Trade"), roots),
-         lty = c(1, 2, 4), col = colors, lwd = 3, bty = "n", cex = .88)
+  lines(labor, inputs, lwd = 2.7, lty = 3, col = colors[1])
+  lines(labor, payroll, lwd = 2.7, col = colors[2])
+  lines(labor, consumption, lwd = 2.7, lty = 2, col = colors[3])
+  roots <- c(input_labor, fish_wage_root, consumption_root)
+  points(roots, rep(0, 3), pch = 19, col = colors, cex = 1.1)
+  legend("topleft", sprintf("%s   %.2f", c("Inputs only", "A. Fishing wages", "B. Fish purchases"), roots),
+         lty = c(3, 1, 2), col = colors, lwd = 2.7, bty = "n", cex = .88)
 }

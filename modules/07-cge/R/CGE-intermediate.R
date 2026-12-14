@@ -1,7 +1,9 @@
-# Module 7 | Extend the cooking-show economy one step at a time.
-# Run cooking-show.R first, or start here in the R, module or course directory.
-# Keep 100 mobile workers, 30 boats, 70 other machines, and p_O = 1.
-source("https://jbayham.github.io/econ-463/modules/07-cge/R/cooking-show.R")
+# Module 7 | Intermediate inputs, slides 32–39
+# Start here to load the base model from the course site.
+# If you already ran CGE-base.R, keep that solution and your parameter choices.
+if (!exists("after_show", inherits = FALSE)) {
+  source("https://jbayham.github.io/econ-463/modules/07-cge/R/CGE-base.R", local = TRUE, echo = TRUE)
+}
 
 # 1. Intermediate inputs: each industry buys from the other ----
 # 1a. Rebuild the BEFORE-show benchmark at prices of one.
@@ -126,7 +128,7 @@ input_labor <- uniroot(input_gap, labor_range, tol = 1e-11)$root
 with_inputs <- input_allocation(input_labor)
 
 # Slide 39. Compare the same change in tastes under each technology.
-# In cooking-show.R neither firm buys inputs. Add zero purchases for the
+# In CGE-base.R neither firm buys intermediate inputs. Add zero purchases for the
 # table and match rows by name because the two scripts list prices differently.
 no_input_column <- function(s) {
   s <- c(s, fish_input = 0, other_input = 0)
@@ -140,130 +142,21 @@ print(round(input_comparison, 4))
 
 # 1f. Turn a solved allocation into payments at its own prices.
 # The row names the recipient. The column names the payer.
-payment_sam <- function(s) {
+payment_sam <- function(s, wages = s[["wage"]]) {
   accounts <- rownames(benchmark_sam)
-  if ("school" %in% names(s) && s[["school"]] > 0) accounts <- c(accounts, "Government")
-  if ("exports" %in% names(s) && s[["exports"]] > 0) accounts <- c(accounts, "Rest of world")
   m <- matrix(0, length(accounts), length(accounts), dimnames = list(accounts, accounts))
   p <- s[["fish_price"]]
   m["Fishing", "Other"] <- p * s[["fish_input"]]
   m["Other", "Fishing"] <- s[["other_input"]]
-  m["Labor", c("Fishing", "Other")] <- s[["wage"]] * s[c("fish_labor", "other_labor")]
+  # Both industries pay the same wage in this model.
+  m["Labor", c("Fishing", "Other")] <- wages * s[c("fish_labor", "other_labor")]
   m["Capital", "Fishing"] <- s[["fish_rent"]] * fish_capital
   m["Capital", "Other"] <- s[["other_rent"]] * other_capital
   m["Household", c("Labor", "Capital")] <- rowSums(m[c("Labor", "Capital"), ])
   m["Fishing", "Household"] <- p * s[["fish_home"]]
   m["Other", "Household"] <- s[["other_home"]]
-  if ("Government" %in% accounts) {
-    m["Government", "Household"] <- s[["tax"]]
-    m["Fishing", "Government"] <- p * s[["school"]]
-  }
-  if ("Rest of world" %in% accounts) {
-    # Assign imports to households and keep only domestic sales in the Other row.
-    m["Other", "Household"] <- s[["other_home"]] - s[["imports"]]
-    m["Fishing", "Rest of world"] <- p * s[["exports"]]
-    m["Rest of world", "Household"] <- s[["imports"]]
-  }
   m
 }
 stopifnot(max(abs(payment_sam(input_benchmark) - benchmark_sam)) < 1e-8)
 inputs_sam <- payment_sam(with_inputs)
 print(round(sam_totals(inputs_sam), 3), na.print = "")
-
-
-
-
-
-###################################################################
-
-# 2. Government: the school buys two fish before trade opens ----
-# Begin at the new post-show equilibrium. A lump-sum household tax covers
-# the full cost of those fish. Reprice the order at EVERY labor guess.
-school_order <- 2
-school_allocation <- function(fish_labor) {
-  s <- input_allocation(fish_labor)
-  s[["school"]] <- school_order
-  s[["tax"]] <- s[["fish_price"]] * school_order
-  disposable <- s[["income"]] - s[["tax"]]
-  s[c("fish_home", "other_home")] <- purchases(alpha_after, disposable, s[["fish_price"]])
-  s
-}
-school_gap <- function(fish_labor) {
-  s <- school_allocation(fish_labor)
-  s[["fish_output"]] - s[["fish_input"]] - s[["fish_home"]] - s[["school"]]
-}
-
-# Freeze the price first. The tax releases 0.35 * 2 = 0.70 private fish.
-at_input_prices <- school_allocation(input_labor)
-print(round(at_input_prices[c("fish_price", "tax", "fish_home")], 4))
-print(school_gap(input_labor))  # -1.30 fish, since the school wants two
-
-# Now let the wage, price and intermediate purchases adjust together.
-school_labor <- uniroot(school_gap, labor_range, tol = 1e-11)$root
-with_school <- school_allocation(school_labor)
-print(round(with_school, 4))
-school_sam <- payment_sam(with_school)
-print(round(sam_totals(school_sam), 3), na.print = "")
-
-# 3. Trade: keep the school and add a foreign order for four fish ----
-# All receipts buy imports of the other good at price one. There is no
-# borrowing. Imported and domestic other goods are perfect substitutes.
-fish_exports <- 4
-trade_allocation <- function(fish_labor) {
-  s <- school_allocation(fish_labor)
-  s[["exports"]] <- fish_exports
-  s[["imports"]] <- s[["fish_price"]] * fish_exports
-  s
-}
-trade_gap <- function(fish_labor) {
-  school_gap(fish_labor) - fish_exports
-}
-print(trade_gap(school_labor))  # -4 fish, before any further adjustment
-trade_labor <- uniroot(trade_gap, labor_range, tol = 1e-11)$root
-with_trade <- trade_allocation(trade_labor)
-trade_sam <- payment_sam(with_trade)
-print(round(sam_totals(trade_sam), 3), na.print = "")
-
-# Only the comparison table and checks need zeros for flows introduced later.
-for_comparison <- function(s) {
-  flows <- c("school", "tax", "exports", "imports")
-  s[setdiff(flows, names(s))] <- 0
-  s
-}
-
-# Read across each row. Where did the fish for each new buyer come from?
-extension_stages <- cbind(no_inputs = for_comparison(no_input_column(after_show)),
-                          with_inputs = for_comparison(with_inputs),
-                          with_school = for_comparison(with_school),
-                          with_trade)
-print(round(extension_stages, 4))
-fish_sources <- function(old, new) {
-  c(extra_output = new[["fish_output"]] - old[["fish_output"]],
-    released_by_firm = old[["fish_input"]] - new[["fish_input"]],
-    released_by_household = old[["fish_home"]] - new[["fish_home"]])
-}
-print(round(cbind(school = fish_sources(with_inputs, with_school),
-                  exports = fish_sources(with_school, with_trade)), 4))
-
-# Audit each equilibrium. Check BOTH markets even though only fish was solved.
-account_gaps <- function(s) {
-  s <- for_comparison(s)
-  p <- s[["fish_price"]]
-  c(fish = s[["fish_output"]] - s[["fish_input"]] - s[["fish_home"]] -
-           s[["school"]] - s[["exports"]],
-    other = s[["other_output"]] + s[["imports"]] - s[["other_input"]] - s[["other_home"]],
-    household = s[["income"]] - s[["tax"]] - p * s[["fish_home"]] - s[["other_home"]],
-    school = s[["tax"]] - p * s[["school"]],
-    trade = p * s[["exports"]] - s[["imports"]],
-    fishing = p * s[["fish_output"]] - s[["other_input"]] -
-              s[["wage"]] * s[["fish_labor"]] - s[["fish_rent"]] * fish_capital,
-    other_firm = s[["other_output"]] - p * s[["fish_input"]] -
-                 s[["wage"]] * s[["other_labor"]] - s[["other_rent"]] * other_capital)
-}
-checks <- cbind(input_benchmark = account_gaps(input_benchmark),
-                apply(extension_stages, 2, account_gaps))
-print(round(checks, 9))
-stopifnot(max(abs(checks)) < 1e-8)
-
-# Optional graphs in RStudio. Source lecture-figures.R from this same folder,
-# then run draw_input_demand(), draw_wage_bids() or draw_extension_roots().

@@ -1649,13 +1649,13 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 </div>
 <div class="fragment">
 <p><strong>Clear both markets.</strong> Adjust <span class="math inline">\(L_F\)</span> until <span class="math inline">\(Q_F-f=0\)</span>. Check that <span class="math inline">\(Q_O-o=0\)</span> too.</p>
-<p>In <a href="R/cooking-show.R">cooking-show.R</a>, try 30 fish workers in section 3. Solve in section 4.</p>
+<p>In <a href="R/CGE-base.R">CGE-base.R</a>, try 30 fish workers in section 3. Solve in section 4.</p>
 </div>
 
 </section>
 <section id="what-does-one-labor-guess-tell-us" class="slide level2">
 <h2>What does one labor guess tell us?</h2>
-<p>In <a href="R/cooking-show.R">cooking-show.R, section 3</a>, run <code>allocation(35, alpha_after)</code>. With <span class="math inline">\(L_F=35\)</span> and <span class="math inline">\(L_O=65\)</span>, what fish price lets both firms pay the same wage? The <strong>fish gap</strong> is <span class="math inline">\(Q_F-f\)</span>.</p>
+<p>In <a href="R/CGE-base.R">CGE-base.R, section 3</a>, run <code>allocation(35, alpha_after)</code>. With <span class="math inline">\(L_F=35\)</span> and <span class="math inline">\(L_O=65\)</span>, what fish price lets both firms pay the same wage? The <strong>fish gap</strong> is <span class="math inline">\(Q_F-f\)</span>.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table>
@@ -2091,7 +2091,7 @@ e(p_0,U_1)&amp;=e(p_1,U_1)\frac{P_0}{P_1}=Y_1\frac{P_0}{P_1}\approx 105.5223.
 </tbody>
 </table>
 <p>Both measures are positive. The same gain costs more at short-run prices.</p>
-<p>Use unrounded values from <a href="R/cooking-show.R">cooking-show.R, section 4</a>.</p>
+<p>Use unrounded values from <a href="R/CGE-base.R">CGE-base.R, section 4</a>.</p>
 </div>
 <div class="source" style="text-align: center;">
 <p><span class="math inline">\(\mathrm{EV}=e(p_0,U_1)-e(p_0,U_0)=Y_1\frac{P_0}{P_1}-Y_0\)</span></p>
@@ -2265,7 +2265,7 @@ Q(V,Z)=A\left[\frac{a}{V}+\frac{1-a}{Z}\right]^{-1}.\]</span></p>
 <p>The other firm’s wage offer falls because it must pay more for its input.</p>
 </div>
 </div>
-<p>In <a href="R/cooking-show-extensions.R">R, section 1c</a>, <code>wage_equalizing_fish_price(33)</code> gives <strong>1.101</strong>. Both firms offer <strong>0.515</strong>.</p>
+<p>In <a href="R/CGE-intermediate.R">R, section 1c</a>, <code>wage_equalizing_fish_price(33)</code> gives <strong>1.101</strong>. Both firms offer <strong>0.515</strong>.</p>
 
 </section>
 <section id="what-has-to-clear-when-firms-are-buyers-too" class="slide level2">
@@ -2285,7 +2285,7 @@ Q(V,Z)=A\left[\frac{a}{V}+\frac{1-a}{Z}\right]^{-1}.\]</span></p>
 </section>
 <section id="find-the-two-crossings-in-r" class="slide level2">
 <h2>Find the two crossings in R</h2>
-<p>In <a href="R/cooking-show-extensions.R">sections 1c–1e</a>, a <strong>price search</strong> inside <code>input_allocation()</code> equalizes wage offers at each labor guess. The <strong>labor search</strong> sets the fish gap <span class="math inline">\(Q_F-I_F-f\)</span> to zero.</p>
+<p>In <a href="R/CGE-intermediate.R">sections 1c–1e</a>, a <strong>price search</strong> inside <code>input_allocation()</code> equalizes wage offers at each labor guess. The <strong>labor search</strong> sets the fish gap <span class="math inline">\(Q_F-I_F-f\)</span> to zero.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a>input_gap <span class="ot">&lt;-</span> <span class="cf">function</span>(fish_labor, <span class="at">alpha =</span> alpha_after) {</span>
 <span id="cb2-2"><a href="#cb2-2"></a>  s <span class="ot">&lt;-</span> <span class="fu">input_allocation</span>(fish_labor, alpha)</span>

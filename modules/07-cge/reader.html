@@ -3061,13 +3061,14 @@ vertical-align: -.125em;
   </ul></li>
   <li><a href="#a-cooking-show-changes-the-desired-basket" id="toc-a-cooking-show-changes-the-desired-basket" class="nav-link" data-scroll-target="#a-cooking-show-changes-the-desired-basket">12. A cooking show changes the desired basket</a></li>
   <li><a href="#solve-for-a-common-wage-and-a-clearing-fish-price" id="toc-solve-for-a-common-wage-and-a-clearing-fish-price" class="nav-link" data-scroll-target="#solve-for-a-common-wage-and-a-clearing-fish-price">13. Solve for a common wage and a clearing fish price</a></li>
-  <li><a href="#fish-extensions" id="toc-fish-extensions" class="nav-link" data-scroll-target="#fish-extensions">14. Add suppliers, school meals and trade</a></li>
+  <li><a href="#fish-extensions" id="toc-fish-extensions" class="nav-link" data-scroll-target="#fish-extensions">14. Add suppliers and compare two fish taxes</a></li>
   <li><a href="#cge-applications" id="toc-cge-applications" class="nav-link" data-scroll-target="#cge-applications">15. Five questions economists have answered with CGE</a></li>
   <li><a href="#follow-the-root" id="toc-follow-the-root" class="nav-link" data-scroll-target="#follow-the-root">16. Follow the root in R</a></li>
   <li><a href="#cge-outcomes" id="toc-cge-outcomes" class="nav-link" data-scroll-target="#cge-outcomes">17. Which outcomes can we compare with IO?</a></li>
   <li><a href="#household-welfare" id="toc-household-welfare" class="nav-link" data-scroll-target="#household-welfare">18. What is a gain in household welfare worth?</a></li>
   <li><a href="#ces-inputs" id="toc-ces-inputs" class="nav-link" data-scroll-target="#ces-inputs">19. How does a firm choose intermediate inputs?</a></li>
-  <li><a href="#school-trade-sams" id="toc-school-trade-sams" class="nav-link" data-scroll-target="#school-trade-sams">20. Follow the school and foreign payments</a></li>
+  <li><a href="#government-tax-sams" id="toc-government-tax-sams" class="nav-link" data-scroll-target="#government-tax-sams">20. Who pays for the government purchase?</a></li>
+  <li><a href="#fish-tax-welfare" id="toc-fish-tax-welfare" class="nav-link" data-scroll-target="#fish-tax-welfare">21. Which tax does the household prefer?</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="reader.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
 </div>
@@ -3498,7 +3499,7 @@ vertical-align: -.125em;
 </section>
 <section id="two-good-economy" class="level2">
 <h2 class="anchored" data-anchor-id="two-good-economy">11. Two firms share one workforce</h2>
-<p><strong>The lecture starts here.</strong> A household owns 100 units of labor and all the equipment in an illustrative economy. It buys fish and one other good. In one period, workers can move between industries. The fish sector keeps its 30 units of equipment and the other industry keeps 70. Choose the other good as the price unit, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>O</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_O=1</annotation></semantics></math>. Run <a href="R/cooking-show.R">cooking-show.R</a> to reproduce the closed economy on pp. 11–13.</p>
+<p><strong>The lecture starts here.</strong> A household owns 100 units of labor and all the equipment in an illustrative economy. It buys fish and one other good. In one period, workers can move between industries. The fish sector keeps its 30 units of equipment and the other industry keeps 70. Choose the other good as the price unit, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>O</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_O=1</annotation></semantics></math>. Run <a href="R/CGE-base.R">CGE-base.R</a> to reproduce the closed economy on pp. 11–13.</p>
 <p>Both firms use a constant elasticity of substitution (CES) function. Labor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> and capital <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> produce value added <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>. Without intermediate purchases, gross output <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">Q=V</annotation></semantics></math>.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>,</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>θ</mi><msup><mi>L</mi><msub><mi>ρ</mi><mi>V</mi></msub></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>K</mi><msub><mi>ρ</mi><mi>V</mi></msub></msup><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mn>1</mn><mi>/</mi><msub><mi>ρ</mi><mi>V</mi></msub></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ρ</mi><mi>V</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><msub><mi>σ</mi><mi>V</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">V(L,K)=\left[\theta L^{\rho_V}+(1-\theta)K^{\rho_V}\right]^{1/\rho_V},
 \qquad \rho_V=1-1/\sigma_V.</annotation></semantics></math></p>
@@ -3625,11 +3626,11 @@ vertical-align: -.125em;
 </tr>
 </tbody>
 </table>
-<p><strong>Solve it in R.</strong> Section 3 of <a href="R/cooking-show.R">cooking-show.R</a> prints the fish surplus or shortage at two labor guesses. Section 4 finds the zero and prints the three columns above. <a href="#follow-the-root">Page 16</a> works through the midpoint test. Compare fish output with purchases in each column.</p>
+<p><strong>Solve it in R.</strong> Section 3 of <a href="R/CGE-base.R">CGE-base.R</a> prints the fish surplus or shortage at two labor guesses. Section 4 finds the zero and prints the three columns above. <a href="#follow-the-root">Page 16</a> works through the midpoint test. Compare fish output with purchases in each column.</p>
 <p><strong>Read the two tangencies again.</strong> Fish equipment stays at 30. The wage rises to 0.524 and the fish rental to 0.645. The flatter isocost touches a higher isoquant at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>33.27</mn><mo>,</mo><mn>30</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(33.27,30)</annotation></semantics></math>. On the household graph the new budget line is steeper and reaches higher on the vertical axis. At the post-show tangency C the household spends 35% of 105.11 on fish. At the new price this buys 31.55 fish. The other 65% buys 68.32 units. The goods actually fit the household budget and the production possibilities at the same prices. A change in the taste weight also changes the utility function, so comparing its numerical levels across taste regimes would require a separate welfare criterion.</p>
 </section>
 <section id="fish-extensions" class="level2">
-<h2 class="anchored" data-anchor-id="fish-extensions">14. Add suppliers, school meals and trade</h2>
+<h2 class="anchored" data-anchor-id="fish-extensions">14. Add suppliers and compare two fish taxes</h2>
 <p><strong>Read the pre-show SAM.</strong> Fishing buys ice from the other industry, which buys fish for meals. Keep 100 workers, 30 boats and 70 other machines. Both goods cost one. The wage and rental rates are 0.5. Read across for receipts and down for payments.</p>
 <table class="table">
 <thead>
@@ -3702,9 +3703,8 @@ vertical-align: -.125em;
 </table>
 <p>Fishing receives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>+</mo><mn>30</mn><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">10+30=40</annotation></semantics></math> and pays <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>+</mo><mn>15</mn><mo>+</mo><mn>15</mn><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">10+15+15=40</annotation></semantics></math>. Subtract the two intermediate purchases from gross sales to get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>120</mn><mo>−</mo><mn>20</mn><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">120-20=100</annotation></semantics></math> in wages and rents. Page 19 uses the two cost shares to fit the CES functions.</p>
 <p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>F</mi></msub><annotation encoding="application/x-tex">I_F</annotation></semantics></math> be fish used by the other firm and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>O</mi></msub><annotation encoding="application/x-tex">I_O</annotation></semantics></math> other goods used by fishing. Start with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>F</mi></msub><mo>=</mo><msub><mi>I</mi><mi>F</mi></msub><mo>+</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">Q_F=I_F+f</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>O</mi></msub><mo>=</mo><msub><mi>I</mi><mi>O</mi></msub><mo>+</mo><mi>o</mi></mrow><annotation encoding="application/x-tex">Q_O=I_O+o</annotation></semantics></math>. Repeat the show with a 35% fish spending share. Without intermediates the household buys 1.552 extra fish. With intermediates the other firm uses 0.675 fewer fish and fishing produces 2.328 more. The household gets 3.003 extra fish.</p>
-<p><strong>Add government.</strong> The school buys <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">G=2</annotation></semantics></math> fish. A lump-sum household tax <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msub><mi>p</mi><mi>F</mi></msub><mi>G</mi></mrow><annotation encoding="application/x-tex">T=p_F G</annotation></semantics></math> pays its bill. Disposable income <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>d</mi></msub><mo>=</mo><mi>Y</mi><mo>−</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">Y_d=Y-T</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>α</mi><msub><mi>Y</mi><mi>d</mi></msub><mi>/</mi><msub><mi>p</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">f=\alpha Y_d/p_F</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>Y</mi><mi>d</mi></msub><mi>/</mi><msub><mi>p</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex">o=(1-\alpha)Y_d/p_O</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.35</mn></mrow><annotation encoding="application/x-tex">\alpha=0.35</annotation></semantics></math>. The school gets 0.6192 fish from new production, 0.1796 from reduced input use and 1.2012 from lower private purchases. Valuing the meals for pupils would require more than the change in private consumption.</p>
-<p><strong>Then add trade.</strong> Keep the school and export <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">X=4</annotation></semantics></math> fish. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>M</mi></msub><mo>=</mo><msub><mi>p</mi><mi>O</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_M=p_O=1</annotation></semantics></math>, balanced trade <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>M</mi></msub><mi>M</mi><mo>=</mo><msub><mi>p</mi><mi>F</mi></msub><mi>X</mi></mrow><annotation encoding="application/x-tex">p_M M=p_F X</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msub><mi>p</mi><mi>F</mi></msub><mi>X</mi></mrow><annotation encoding="application/x-tex">M=p_F X</annotation></semantics></math>. The two goods balances become</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>F</mi></msub><mo>=</mo><msub><mi>I</mi><mi>F</mi></msub><mo>+</mo><mi>f</mi><mo>+</mo><mi>G</mi><mo>+</mo><mi>X</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mi>O</mi></msub><mo>+</mo><mi>M</mi><mo>=</mo><msub><mi>I</mi><mi>O</mi></msub><mo>+</mo><mi>o</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">Q_F=I_F+f+G+X,\qquad Q_O+M=I_O+o.</annotation></semantics></math></p>
+<p><strong>Buy two units from Other.</strong> Government buys <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">G=2</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>O</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_O=1</annotation></semantics></math> without borrowing. In A, only wages earned in fishing face a tax. In B, replace that tax with one on fish sold to the household. Firms still buy inputs at producer prices. Both cases must satisfy</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>F</mi></msub><mo>=</mo><msub><mi>I</mi><mi>F</mi></msub><mo>+</mo><mi>f</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mi>O</mi></msub><mo>=</mo><msub><mi>I</mi><mi>O</mi></msub><mo>+</mo><mi>o</mi><mo>+</mo><mi>G</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo>=</mo><msub><mi>p</mi><mi>O</mi></msub><mi>G</mi><mo>=</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">Q_F=I_F+f,\qquad Q_O=I_O+o+G,\qquad T=p_OG=2.</annotation></semantics></math></p>
 <table class="table">
 <colgroup>
 <col style="width: 47%">
@@ -3718,84 +3718,84 @@ vertical-align: -.125em;
 <th style="text-align: left;">After the show</th>
 <th style="text-align: right;">No inputs</th>
 <th style="text-align: right;">Inputs</th>
-<th style="text-align: right;">+ School</th>
-<th style="text-align: right;">+ Trade</th>
+<th style="text-align: right;">A. Wages</th>
+<th style="text-align: right;">B. Fish</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Fish price in other goods</td>
+<td style="text-align: left;">Fish price received by producers</td>
 <td style="text-align: right;">1.1660</td>
 <td style="text-align: right;">1.0909</td>
-<td style="text-align: right;">1.1172</td>
-<td style="text-align: right;">1.2062</td>
+<td style="text-align: right;">1.1150</td>
+<td style="text-align: right;">1.0546</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">Fish price paid by households</td>
+<td style="text-align: right;">1.1660</td>
+<td style="text-align: right;">1.0909</td>
+<td style="text-align: right;">1.1150</td>
+<td style="text-align: right;">1.1174</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Workers in fishing</td>
 <td style="text-align: right;">33.2738</td>
 <td style="text-align: right;">32.7210</td>
-<td style="text-align: right;">33.4732</td>
-<td style="text-align: right;">35.9177</td>
+<td style="text-align: right;">30.7830</td>
+<td style="text-align: right;">31.6580</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Fish produced</td>
 <td style="text-align: right;">31.5522</td>
 <td style="text-align: right;">42.3276</td>
-<td style="text-align: right;">42.9468</td>
-<td style="text-align: right;">44.8910</td>
+<td style="text-align: right;">41.2305</td>
+<td style="text-align: right;">41.4350</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Fish used by the other firm</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">9.3248</td>
-<td style="text-align: right;">9.1452</td>
-<td style="text-align: right;">8.5813</td>
+<td style="text-align: right;">9.3419</td>
+<td style="text-align: right;">9.5837</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Household fish purchases</td>
 <td style="text-align: right;">31.5522</td>
 <td style="text-align: right;">33.0028</td>
-<td style="text-align: right;">31.8016</td>
-<td style="text-align: right;">30.3097</td>
+<td style="text-align: right;">31.8886</td>
+<td style="text-align: right;">31.8513</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Other goods produced</td>
 <td style="text-align: right;">68.3239</td>
 <td style="text-align: right;">77.9162</td>
-<td style="text-align: right;">77.3303</td>
-<td style="text-align: right;">75.3958</td>
+<td style="text-align: right;">78.9145</td>
+<td style="text-align: right;">78.7368</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Other goods used by fishing</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">11.0525</td>
-<td style="text-align: right;">11.3484</td>
-<td style="text-align: right;">12.3255</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Imports of other goods</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">4.8247</td>
+<td style="text-align: right;">10.8841</td>
+<td style="text-align: right;">10.6380</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Other goods bought by households</td>
 <td style="text-align: right;">68.3239</td>
 <td style="text-align: right;">66.8636</td>
-<td style="text-align: right;">65.9818</td>
-<td style="text-align: right;">67.8950</td>
+<td style="text-align: right;">66.0305</td>
+<td style="text-align: right;">66.0988</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Household tax in other goods</td>
+<td style="text-align: left;">Other goods bought by government</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">2.2344</td>
-<td style="text-align: right;">2.4124</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Trace the exports.</strong> New production supplies 1.9442 fish. The other firm releases 0.5639 and the household releases 1.4919. After inputs and school meals, domestic production leaves 34.3097 fish and 63.0703 other goods. Subtract four exports and add 4.8247 imports to reach the household’s basket. Page 20 shows both the school and trade payments in the SAM.</p>
+<p><strong>What changes?</strong> Relative to the Inputs column, A makes fishing labor more expensive for the fleet. Fish output falls and its producer price rises. In B the household pays more for fish while producers receive less per fish. Compare the last two columns to keep the public purchase fixed. Pages 20–21 trace payments and compare welfare.</p>
 </section>
 <section id="cge-applications" class="level2">
 <h2 class="anchored" data-anchor-id="cge-applications">15. Five questions economists have answered with CGE</h2>
@@ -3808,7 +3808,7 @@ vertical-align: -.125em;
 </section>
 <section id="follow-the-root" class="level2">
 <h2 class="anchored" data-anchor-id="follow-the-root">16. Follow the root in R</h2>
-<p><strong>Try a labor allocation.</strong> Run <a href="R/cooking-show.R">cooking-show.R</a> in order. In section 3, <code>allocation(35, alpha_after)</code> assigns 65 workers to the other industry, gives both employers a common wage, and pays wages and equipment rentals to the household. At the implied fish price of 1.262, firms supply 32.31 fish and the household wants 30. The fish gap is supply minus demand in fish per period.</p>
+<p><strong>Try a labor allocation.</strong> Run <a href="R/CGE-base.R">CGE-base.R</a> in order. In section 3, <code>allocation(35, alpha_after)</code> assigns 65 workers to the other industry, gives both employers a common wage, and pays wages and equipment rentals to the household. At the implied fish price of 1.262, firms supply 32.31 fish and the household wants 30. The fish gap is supply minus demand in fish per period.</p>
 <table class="table">
 <thead>
 <tr class="header">
@@ -3831,15 +3831,16 @@ vertical-align: -.125em;
 </table>
 <p>Start with the outer guesses. Opposite signs bracket a zero of this continuous gap. At the midpoint, 32.5, the sign is negative. Keep [32.5, 35]. Try its midpoint, 33.75. The positive sign narrows the bracket to [32.5, 33.75]. Section 4 uses <code>uniroot()</code> on the full feasible interval. After the script finishes, run <code>plot_fish_gap()</code> to see the crossing.</p>
 <p><strong>Read the solution.</strong> The root, 33.2738, measures workers. Pass it to <code>allocation()</code> to recover the fish price of 1.1660, wage of 0.5242, and household income of 105.114. Both firms and household agree on 31.552 fish and 68.324 units of the other good. Use the middle column of the table on p. 13 to explain why an affordable basket can still leave a market short.</p>
-<p><strong>Add suppliers first.</strong> Run section 1 of <a href="R/cooking-show-extensions.R">Intermediate inputs</a>. Page 19 derives <code>linked_firm()</code>. At 33 workers, <code>wage_gap(1, 33)</code> is −0.0686 and <code>wage_gap(2, 33)</code> is +0.6306. Fishing can match the other wage at a price between one and two. At each labor guess this inner price search comes before the fish balance.</p>
+<p><strong>Add suppliers first.</strong> Run <a href="R/CGE-intermediate.R">CGE-intermediate.R</a>. Page 19 derives <code>linked_firm()</code>. At 33 workers, <code>wage_gap(1, 33)</code> is −0.0686 and <code>wage_gap(2, 33)</code> is +0.6306. Fishing can match the other wage at a price between one and two. At each labor guess this inner price search comes before the fish balance.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wage_equalizing_fish_price</span>(<span class="dv">33</span>)  <span class="co"># 1.10061</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">input_gap</span>(<span class="dv">30</span>, alpha_before)     <span class="co"># 0 at the new benchmark</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">input_gap</span>(<span class="dv">30</span>)                   <span class="co"># -5 after the show</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">input_gap</span>(<span class="dv">33</span>)                   <span class="co"># +0.486</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><code>input_gap()</code> subtracts the other firm’s purchases and private demand from gross fish output. At 32.721 workers the post-show gap reaches zero. The price is 1.091. Read <code>input_comparison</code> in pairs. Without intermediate inputs, the price rises from 1 to 1.166. The other firm can now free up fish as the price rises.</p>
-<p><strong>Add the school.</strong> In section 2, <code>school_allocation(input_labor)</code> holds the old allocation fixed. The bill is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.0909</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2.1818</mn></mrow><annotation encoding="application/x-tex">2(1.0909)=2.1818</annotation></semantics></math>. The tax releases <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.35</mn><mi>T</mi><mi>/</mi><msub><mi>p</mi><mi>F</mi></msub><mo>=</mo><mn>0.70</mn></mrow><annotation encoding="application/x-tex">0.35T/p_F=0.70</annotation></semantics></math> private fish. At this guess the school wants two and the other firm still uses 9.325. Therefore <code>school_gap(input_labor)</code> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1.30</mn></mrow><annotation encoding="application/x-tex">-1.30</annotation></semantics></math>. Solve again. At 33.473 workers, the bill is 2.2344.</p>
-<p><strong>Open trade.</strong> Section 3 retains the school. At the old root <code>trade_gap(school_labor)</code> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math>. At 35.918 workers, exports pay for 4.8247 imports. The school bill rises to 2.4124. Read <code>extension_stages</code> across rows. Use <code>fish_sources()</code> to explain the orders on p. 14 and <code>checks</code> to verify both markets and the budgets.</p>
-<p><strong>What if origin matters?</strong> Domestic and imported other goods combine one for one here. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>D</mi><mo>+</mo><mi>M</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">q=D+M=10</annotation></semantics></math>, reducing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> from 5 to 2.5 requires 7.5 imports. With imperfect substitution, for example <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>2</mn><msqrt><mrow><mi>D</mi><mi>M</mi></mrow></msqrt><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">q=2\sqrt{DM}=10</annotation></semantics></math>, it takes 10 imports. Page 9 applies this distinction to Vietnam.</p>
+<p><strong>A. Tax fishing wages.</strong> In <a href="R/CGE-tax.R">CGE-tax.R</a> section 2a, <code>trial_basket</code> holds prices and hiring fixed. The tax cuts fish demand by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.35</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>1.0909</mn><mo>≈</mo><mn>0.642</mn></mrow><annotation encoding="application/x-tex">0.35(2)/1.0909\approx0.642</annotation></semantics></math> and other demand by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.65</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1.30</mn></mrow><annotation encoding="application/x-tex">0.65(2)=1.30</annotation></semantics></math>. Government buys two other goods. The shortage is 0.70. Fishing now offers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>32.721</mn><mo>≈</mo><mn>0.0611</mn></mrow><annotation encoding="application/x-tex">2/32.721\approx0.0611</annotation></semantics></math> less in take-home pay per worker.</p>
+<p>Run <code>net_wage_gap()</code> at the old price and allocation. Inside <code>fish_wage_allocation()</code>, the price search restores equal take-home pay. Section 2b then finds where <code>payroll_gap()</code> is zero. Only 30.783 workers remain in fishing.</p>
+<p><strong>B. Tax household fish purchases.</strong> Remove the wage tax. Section 2c reuses <code>input_allocation()</code> to match gross wages. Charge the household the tax-inclusive price. At the old allocation, <code>consumption_gap(input_labor)</code> gives 1.833 surplus fish. The new root is 31.658 workers.</p>
+<p>Run sections 2d–2e. Compare <code>tax_outcomes</code> with p. 14 and <code>ev</code> with p. 21. In <code>checks</code> each residual should be close to zero.</p>
 </section>
 <section id="cge-outcomes" class="level2">
 <h2 class="anchored" data-anchor-id="cge-outcomes">17. Which outcomes can we compare with IO?</h2>
@@ -3889,7 +3890,7 @@ vertical-align: -.125em;
 </tr>
 </tbody>
 </table>
-<p><strong>Why do the two fishing values differ?</strong> Production rises from 30 to 31.552 fish. At the benchmark price the extra output is worth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>31.552</mn><mo>−</mo><mn>30</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1.552</mn></mrow><annotation encoding="application/x-tex">1(31.552-30)=1.552</annotation></semantics></math>. At the new price, sales reach <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.166</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>31.552</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>36.790</mn></mrow><annotation encoding="application/x-tex">1.166(31.552)\approx36.790</annotation></semantics></math>, up 6.790. The price increase adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.166</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>31.552</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>5.238</mn></mrow><annotation encoding="application/x-tex">0.166(31.552)\approx5.238</annotation></semantics></math> to sales. The other good’s price stays at one, so adding this price effect to the change in total real output gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.124</mn><mo>+</mo><mn>5.238</mn><mo>=</mo><mn>5.114</mn></mrow><annotation encoding="application/x-tex">-0.124+5.238=5.114</annotation></semantics></math> in additional sales. Use the unrounded values from section 4 of <a href="R/cooking-show.R">cooking-show.R</a> to check the calculation.</p>
+<p><strong>Why do the two fishing values differ?</strong> Production rises from 30 to 31.552 fish. At the benchmark price the extra output is worth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>31.552</mn><mo>−</mo><mn>30</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1.552</mn></mrow><annotation encoding="application/x-tex">1(31.552-30)=1.552</annotation></semantics></math>. At the new price, sales reach <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.166</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>31.552</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>36.790</mn></mrow><annotation encoding="application/x-tex">1.166(31.552)\approx36.790</annotation></semantics></math>, up 6.790. The price increase adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.166</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>31.552</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>5.238</mn></mrow><annotation encoding="application/x-tex">0.166(31.552)\approx5.238</annotation></semantics></math> to sales. The other good’s price stays at one, so adding this price effect to the change in total real output gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.124</mn><mo>+</mo><mn>5.238</mn><mo>=</mo><mn>5.114</mn></mrow><annotation encoding="application/x-tex">-0.124+5.238=5.114</annotation></semantics></math> in additional sales. Use the unrounded values from section 4 of <a href="R/CGE-base.R">CGE-base.R</a> to check the calculation.</p>
 <p><strong>How can total pay rise with no extra jobs?</strong> Every worker who enters fishing leaves the other industry. The wage rises from 0.50000 to 0.52423, so the same 100 workers earn an additional 2.423. Capital owners earn another 2.691 in rentals. The household receives both payments, raising its income from 100 to 105.114. How much that income can buy depends on prices and on what the household wants to buy.</p>
 <p><strong>What if more workers enter?</strong> In the short run the common wage is 0.524 and each boat earns 0.645 per period. Now replace the fixed workforce with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>F</mi></msub><mo>+</mo><msub><mi>L</mi><mi>O</mi></msub><mo>=</mo><mn>100</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mi>/</mi><mn>0.5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L_F+L_O=100(w/0.5)</annotation></semantics></math>. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0.51203</mn></mrow><annotation encoding="application/x-tex">w=0.51203</annotation></semantics></math>, firms hire 102.41 workers in total. Fishing employs 34.061 of them on the same 30 boats. The extra workers raise each boat’s marginal product. At the new fish price, the rental rate rises to</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>F</mi></msub><mo>=</mo><msub><mi>p</mi><mi>F</mi></msub><mspace width="0.167em"></mspace><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>L</mi><mi>F</mi></msub><mrow><msub><mi>L</mi><mi>F</mi></msub><mo>+</mo><msub><mi>K</mi><mi>F</mi></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≈</mo><mn>1.16738</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>34.061</mn><mn>64.061</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≈</mo><mn>0.660</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r_F=p_F\,2\left(\frac{L_F}{L_F+K_F}\right)^2
@@ -3915,7 +3916,7 @@ e(p_1,U_0)=Y_0\frac{P_1}{P_0}\approx99.6128.</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">V</mi></mrow><mo>=</mo><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><msub><mi>U</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><msub><mi>U</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>Y</mi><mn>1</mn></msub><mo>−</mo><msub><mi>Y</mi><mn>0</mn></msub><mfrac><msub><mi>P</mi><mn>1</mn></msub><msub><mi>P</mi><mn>0</mn></msub></mfrac><mo>≈</mo><mn>100</mn><mo>−</mo><mn>99.6128</mn><mo>≈</mo><mn>0.387</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm{CV}=e(p_1,U_1)-e(p_1,U_0)=Y_1-Y_0\frac{P_1}{P_0}\approx100-99.6128\approx0.387.</annotation></semantics></math></p>
 <p><strong>Equivalent variation (EV).</strong> At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>0</mn></msub><annotation encoding="application/x-tex">p_0</annotation></semantics></math>, how much extra income would buy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mn>1</mn></msub><annotation encoding="application/x-tex">U_1</annotation></semantics></math>?</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">V</mi></mrow><mo>=</mo><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>,</mo><msub><mi>U</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>,</mo><msub><mi>U</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>Y</mi><mn>1</mn></msub><mfrac><msub><mi>P</mi><mn>0</mn></msub><msub><mi>P</mi><mn>1</mn></msub></mfrac><mo>−</mo><msub><mi>Y</mi><mn>0</mn></msub><mo>≈</mo><mn>105.5223</mn><mo>−</mo><mn>105.1137</mn><mo>≈</mo><mn>0.409</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm{EV}=e(p_0,U_1)-e(p_0,U_0)=Y_1\frac{P_0}{P_1}-Y_0\approx105.5223-105.1137\approx0.409.</annotation></semantics></math></p>
-<p>Use the unrounded solution from section 4 of <code>cooking-show.R</code>. Here <code>price_ratio</code> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mi>/</mi><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_0/P_1</annotation></semantics></math>.</p>
+<p>Use the unrounded solution from section 4 of <code>CGE-base.R</code>. Here <code>price_ratio</code> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mi>/</mi><msub><mi>P</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_0/P_1</annotation></semantics></math>.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>price_ratio <span class="ot">&lt;-</span> after_show[[<span class="st">&quot;fish_price&quot;</span>]]<span class="sc">^</span>alpha_after</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>short_income <span class="ot">&lt;-</span> after_show[[<span class="st">&quot;income&quot;</span>]]</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">EV =</span> <span class="dv">100</span> <span class="sc">*</span> price_ratio <span class="sc">-</span> short_income,</span>
@@ -3925,7 +3926,7 @@ e(p_1,U_0)=Y_0\frac{P_1}{P_0}\approx99.6128.</annotation></semantics></math></p>
 </section>
 <section id="ces-inputs" class="level2">
 <h2 class="anchored" data-anchor-id="ces-inputs">19. How does a firm choose intermediate inputs?</h2>
-<p>In <a href="R/cooking-show-extensions.R">section 1 of the extensions script</a>, <code>output()</code> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>,</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>L</mi><mi>K</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(L,K)=2LK/(L+K)</annotation></semantics></math> from p. 11. The firm combines <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> with a purchased input <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>. Fishing buys supplies (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msub><mi>I</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex">Z=I_O</annotation></semantics></math>). The other industry buys fish (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msub><mi>I</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">Z=I_F</annotation></semantics></math>). The weights are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">1-a</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> scales output.</p>
+<p>In <a href="R/CGE-intermediate.R">CGE-intermediate.R</a>, <code>output()</code> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>,</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>L</mi><mi>K</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(L,K)=2LK/(L+K)</annotation></semantics></math> from p. 11. The firm combines <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> with a purchased input <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>. Fishing buys supplies (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msub><mi>I</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex">Z=I_O</annotation></semantics></math>). The other industry buys fish (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msub><mi>I</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">Z=I_F</annotation></semantics></math>). The weights are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">1-a</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> scales output.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>A</mi><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><msup><mi>V</mi><msub><mi>ρ</mi><mi>Q</mi></msub></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>Z</mi><msub><mi>ρ</mi><mi>Q</mi></msub></msup><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mn>1</mn><mi>/</mi><msub><mi>ρ</mi><mi>Q</mi></msub></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ρ</mi><mi>Q</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><msub><mi>σ</mi><mi>Q</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">Q(V,Z)=A\left[aV^{\rho_Q}+(1-a)Z^{\rho_Q}\right]^{1/\rho_Q},\qquad \rho_Q=1-1/\sigma_Q.</annotation></semantics></math></p>
 <p><strong>Match the SAM.</strong> Set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>Q</mi></msub><mo>=</mo><msub><mi>σ</mi><mi>V</mi></msub><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\sigma_Q=\sigma_V=0.5</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>Q</mi></msub><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho_Q=-1</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> be the benchmark cost share of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>. At unit prices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>Q</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">V_0=(1-b)Q_0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>0</mn></msub><mo>=</mo><mi>b</mi><msub><mi>Q</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">Z_0=bQ_0</annotation></semantics></math>. Write the CES relative to the benchmark and substitute.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>Q</mi><msub><mi>Q</mi><mn>0</mn></msub></mfrac><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><msub><mi>V</mi><mn>0</mn></msub><mi>V</mi></mfrac><mo>+</mo><mi>b</mi><mfrac><msub><mi>Z</mi><mn>0</mn></msub><mi>Z</mi></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mfrac><mn>1</mn><mi>Q</mi></mfrac><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>V</mi></mfrac><mo>+</mo><mfrac><msup><mi>b</mi><mn>2</mn></msup><mi>Z</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{Q}{Q_0}=\left[(1-b)\frac{V_0}{V}+b\frac{Z_0}{Z}\right]^{-1}
@@ -3944,10 +3945,14 @@ v=\frac{pQ-p_Z Z}{V}.</annotation></semantics></math></p>
 <p><strong>Close the model.</strong> A higher fish price raises fishing revenue and the other firm’s input cost. At each labor guess, find the price where the wage offers agree. Add wages and rents to obtain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>F</mi></msub><msub><mi>Q</mi><mi>F</mi></msub><mo>−</mo><msub><mi>p</mi><mi>O</mi></msub><msub><mi>I</mi><mi>O</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>O</mi></msub><msub><mi>Q</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>F</mi></msub><msub><mi>I</mi><mi>F</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y=(p_F Q_F-p_O I_O)+(p_O Q_O-p_F I_F)</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>O</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p_O=1</annotation></semantics></math>. Page 16 shows how to clear the fish market. Check the other market separately.</p>
 <p><strong>Compare the Vietnam example on p. 1.</strong> Each industry needs a fixed quantity of each intermediate composite per unit of output. In the second run only the food processor can change the mix of domestic and imported agricultural inputs.</p>
 </section>
-<section id="school-trade-sams" class="level2">
-<h2 class="anchored" data-anchor-id="school-trade-sams">20. Follow the school and foreign payments</h2>
-<p><strong>Read the same accounts as on page 14.</strong> Each row records receipts and each column records payments per period. Value each transaction at the prices for that equilibrium, in units of the other good. HH is the household, Gov. is government and ROW is the rest of the world.</p>
-<p><strong>How does the school pay for two fish?</strong> Read down the HH column to the government row. The household pays a tax of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>p</mi><mi>F</mi></msub><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.1172</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>2.234</mn></mrow><annotation encoding="application/x-tex">2p_F=2(1.1172)\approx 2.234</annotation></semantics></math>. Now read down the government column. The school spends the entire tax on fish.</p>
+<section id="government-tax-sams" class="level2">
+<h2 class="anchored" data-anchor-id="government-tax-sams">20. Who pays for the government purchase?</h2>
+<p><strong>Separate the two budgets.</strong> The government buys two units of Other. It fixes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">G=2</annotation></semantics></math> and lets the tax rate adjust so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msub><mi>p</mi><mi>O</mi></msub><mi>G</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">T=p_O G=2</annotation></semantics></math>. The tax base determines how the payment enters the household’s budget.</p>
+<p><strong>A. Tax wages earned in fishing.</strong> Add wages and rents to get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><msub><mi>w</mi><mi>F</mi></msub><msub><mi>L</mi><mi>F</mi></msub><mo>+</mo><msub><mi>w</mi><mi>O</mi></msub><msub><mi>L</mi><mi>O</mi></msub><mo>+</mo><mn>30</mn><msub><mi>r</mi><mi>F</mi></msub><mo>+</mo><mn>70</mn><msub><mi>r</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex">Y=w_F L_F+w_O L_O+30r_F+70r_O</annotation></semantics></math>. The household keeps <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>d</mi></msub><mo>=</mo><mi>Y</mi><mo>−</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">Y_d=Y-T</annotation></semantics></math>. The two jobs must pay the same wage after tax.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msub><mi>τ</mi><mi>L</mi></msub><msub><mi>w</mi><mi>F</mi></msub><msub><mi>L</mi><mi>F</mi></msub><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>τ</mi><mi>L</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>w</mi><mi>F</mi></msub><mo>=</mo><msub><mi>w</mi><mi>O</mi></msub><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msub><mi>w</mi><mi>F</mi></msub><mo>−</mo><msub><mi>w</mi><mi>O</mi></msub><mo>=</mo><mfrac><mn>2</mn><msub><mi>L</mi><mi>F</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">T=\tau_L w_F L_F=2,\qquad (1-\tau_L)w_F=w_O
+\quad\Longrightarrow\quad w_F-w_O=\frac{2}{L_F}.</annotation></semantics></math></p>
+<p>Fishing pays <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.56256</mn><annotation encoding="application/x-tex">0.56256</annotation></semantics></math> per worker. Its payroll is 17.317, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>L</mi></msub><mo>=</mo><mn>2</mn><mi>/</mi><mn>17.317</mn><mo>≈</mo><mn>11.55</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\tau_L=2/17.317\approx11.55\%</annotation></semantics></math>. A worker keeps about 0.49759 in either job. Only the fishing payroll faces the tax.</p>
+<p><strong>Read the SAM.</strong> Rows receive payments and columns make payments in units of Other per period. HH is the household and Gov. is government. Follow the tax from Labor to Government and then to Other.</p>
 <table class="table">
 <colgroup>
 <col style="width: 16%">
@@ -3975,88 +3980,87 @@ v=\frac{pQ-p_Z Z}{V}.</annotation></semantics></math></p>
 <tr class="odd">
 <td style="text-align: left;">Fishing</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">10.217</td>
+<td style="text-align: right;">10.416</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">35.529</td>
-<td style="text-align: right;"><strong>2.234</strong></td>
-<td style="text-align: right;">47.980</td>
+<td style="text-align: right;">35.555</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">45.971</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">11.348</td>
+<td style="text-align: right;">10.884</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">65.982</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">77.330</td>
+<td style="text-align: right;">66.030</td>
+<td style="text-align: right;"><strong>2.000</strong></td>
+<td style="text-align: right;">78.915</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Labor</td>
-<td style="text-align: right;">17.314</td>
-<td style="text-align: right;">34.410</td>
+<td style="text-align: right;">17.317</td>
+<td style="text-align: right;">34.442</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">51.724</td>
+<td style="text-align: right;">51.759</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Capital</td>
-<td style="text-align: right;">19.318</td>
-<td style="text-align: right;">32.703</td>
+<td style="text-align: right;">17.769</td>
+<td style="text-align: right;">34.057</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">52.021</td>
+<td style="text-align: right;">51.826</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">HH</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">51.724</td>
-<td style="text-align: right;">52.021</td>
+<td style="text-align: right;">49.759</td>
+<td style="text-align: right;">51.826</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">103.745</td>
+<td style="text-align: right;">101.585</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Gov.</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>2.000</strong></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>2.234</strong></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">2.234</td>
+<td style="text-align: right;">2.000</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Total</td>
-<td style="text-align: right;">47.980</td>
-<td style="text-align: right;">77.330</td>
-<td style="text-align: right;">51.724</td>
-<td style="text-align: right;">52.021</td>
-<td style="text-align: right;">103.745</td>
-<td style="text-align: right;">2.234</td>
+<td style="text-align: right;">45.971</td>
+<td style="text-align: right;">78.915</td>
+<td style="text-align: right;">51.759</td>
+<td style="text-align: right;">51.826</td>
+<td style="text-align: right;">101.585</td>
+<td style="text-align: right;">2.000</td>
 <td style="text-align: right;"></td>
 </tr>
 </tbody>
 </table>
-<p>Wages and rents give the household <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>51.724</mn><mo>+</mo><mn>52.021</mn><mo>=</mo><mn>103.745</mn></mrow><annotation encoding="application/x-tex">51.724+52.021=103.745</annotation></semantics></math>. After tax it spends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>103.745</mn><mo>−</mo><mn>2.234</mn><mo>=</mo><mn>101.511</mn></mrow><annotation encoding="application/x-tex">103.745-2.234=101.511</annotation></semantics></math> on private consumption. Why does the other industry pay 10.217 for only 9.145 fish? Multiply the quantity by the fish price.</p>
-<p><strong>What changes when the foreign buyer orders four fish?</strong> Read down ROW. Export earnings of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msub><mi>p</mi><mi>F</mi></msub><mo>=</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.2062</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>4.825</mn></mrow><annotation encoding="application/x-tex">4p_F=4(1.2062)\approx 4.825</annotation></semantics></math> pay for 4.825 imports at a price of one. The school still buys two fish, so its bill rises to 2.412.</p>
+<p><strong>B. Tax household fish purchases.</strong> Remove the wage tax. Firms pay a common wage again. Only the household pays <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mi>F</mi><mi>c</mi></msubsup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>τ</mi><mi>C</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>p</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">p_F^c=(1+\tau_C)p_F</annotation></semantics></math> for fish. The household spends <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.35</mn><mi>Y</mi></mrow><annotation encoding="application/x-tex">0.35Y</annotation></semantics></math> on fish including tax, so the fleet receives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>F</mi></msub><mi>f</mi><mo>=</mo><mn>0.35</mn><mi>Y</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p_F f=0.35Y-2</annotation></semantics></math> from the household. The other firm buys inputs at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>F</mi></msub><annotation encoding="application/x-tex">p_F</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>2</mn><mrow><mn>0.35</mn><mi>Y</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo>≈</mo><mn>5.95</mn><mi>%</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mo>=</mo><mfrac><mrow><mn>0.35</mn><mi>Y</mi></mrow><msubsup><mi>p</mi><mi>F</mi><mi>c</mi></msubsup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>o</mi><mo>=</mo><mn>0.65</mn><mi>Y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\tau_C=\frac{2}{0.35Y-2}\approx5.95\%,\qquad f=\frac{0.35Y}{p_F^c},\qquad o=0.65Y.</annotation></semantics></math></p>
 <table class="table">
 <colgroup>
-<col style="width: 14%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
+<col style="width: 16%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -4067,7 +4071,6 @@ v=\frac{pQ-p_Z Z}{V}.</annotation></semantics></math></p>
 <th style="text-align: right;">Capital</th>
 <th style="text-align: right;">HH</th>
 <th style="text-align: right;">Gov.</th>
-<th style="text-align: right;">ROW</th>
 <th style="text-align: right;">Total</th>
 </tr>
 </thead>
@@ -4075,57 +4078,52 @@ v=\frac{pQ-p_Z Z}{V}.</annotation></semantics></math></p>
 <tr class="odd">
 <td style="text-align: left;">Fishing</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">10.351</td>
+<td style="text-align: right;">10.107</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">36.559</td>
-<td style="text-align: right;">2.412</td>
-<td style="text-align: right;"><strong>4.825</strong></td>
-<td style="text-align: right;">54.146</td>
+<td style="text-align: right;">33.592</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">43.699</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">12.325</td>
+<td style="text-align: right;">10.638</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">63.070</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">75.396</td>
+<td style="text-align: right;">66.099</td>
+<td style="text-align: right;"><strong>2.000</strong></td>
+<td style="text-align: right;">78.737</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Labor</td>
-<td style="text-align: right;">19.033</td>
-<td style="text-align: right;">33.958</td>
+<td style="text-align: right;">16.086</td>
+<td style="text-align: right;">34.726</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">52.991</td>
+<td style="text-align: right;">50.812</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Capital</td>
-<td style="text-align: right;">22.788</td>
-<td style="text-align: right;">31.087</td>
+<td style="text-align: right;">16.975</td>
+<td style="text-align: right;">33.903</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">53.875</td>
+<td style="text-align: right;">50.879</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">HH</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">52.991</td>
-<td style="text-align: right;">53.875</td>
+<td style="text-align: right;">50.812</td>
+<td style="text-align: right;">50.879</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">106.866</td>
+<td style="text-align: right;">101.691</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Gov.</td>
@@ -4133,37 +4131,79 @@ v=\frac{pQ-p_Z Z}{V}.</annotation></semantics></math></p>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">2.412</td>
+<td style="text-align: right;"><strong>2.000</strong></td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">2.412</td>
+<td style="text-align: right;">2.000</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">ROW</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"><strong>4.825</strong></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">4.825</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">Total</td>
-<td style="text-align: right;">54.146</td>
-<td style="text-align: right;">75.396</td>
-<td style="text-align: right;">52.991</td>
-<td style="text-align: right;">53.875</td>
-<td style="text-align: right;">106.866</td>
-<td style="text-align: right;">2.412</td>
-<td style="text-align: right;">4.825</td>
+<td style="text-align: right;">43.699</td>
+<td style="text-align: right;">78.737</td>
+<td style="text-align: right;">50.812</td>
+<td style="text-align: right;">50.879</td>
+<td style="text-align: right;">101.691</td>
+<td style="text-align: right;">2.000</td>
 <td style="text-align: right;"></td>
 </tr>
 </tbody>
 </table>
-<p>Domestic and imported units of the other good are interchangeable. For these accounts, we assign all imports to the household. Its purchases of the other good total <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>63.070</mn><mo>+</mo><mn>4.825</mn><mo>=</mo><mn>67.895</mn></mrow><annotation encoding="application/x-tex">63.070+4.825=67.895</annotation></semantics></math>. Fishing buys its supplies domestically.</p>
-<p><strong>Check the accounts in R.</strong> Run <code>sam_totals(school_sam)</code> and <code>sam_totals(trade_sam)</code> in <a href="R/cooking-show-extensions.R">the extensions script</a>. Each account’s receipts equal its payments before rounding. Rounded entries can differ from the printed total by 0.001.</p>
+<p><strong>Check in R.</strong> Apply <code>sam_totals()</code> to <code>fish_wage_sam</code> and <code>consumption_sam</code>. In B the household pays 33.592 to Fishing and two to Government. Subtracting two from income as well as using the consumer price would count the tax twice.</p>
+</section>
+<section id="fish-tax-welfare" class="level2">
+<h2 class="anchored" data-anchor-id="fish-tax-welfare">21. Which tax does the household prefer?</h2>
+<p>Both policies fund the same two units of Other and employ all 100 workers. They affect different decisions. Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> for the fishing wage tax and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> for the tax on household fish purchases.</p>
+<p><strong>Where do people work?</strong> In A, the fishing firm pays more per worker than the other firm. Workers compare earnings after tax. At 30.783 fishing workers, the difference between the gross wages is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>30.783</mn><mo>≈</mo><mn>0.065</mn></mrow><annotation encoding="application/x-tex">2/30.783\approx0.065</annotation></semantics></math>. In B both employers pay 0.50812 and fishing hires 31.658 workers.</p>
+<p><strong>What does the household buy?</strong> In B, hold income fixed at 101.6905 and take the producer price of 1.05464 as given. At that price the household could buy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.35</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>101.6905</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>1.05464</mn><mo>≈</mo><mn>33.75</mn></mrow><annotation encoding="application/x-tex">0.35(101.6905)/1.05464\approx33.75</annotation></semantics></math> fish. With tax, the price rises to 1.11743 and the same fish budget buys 31.85. These two choices isolate the price effect. Comparing the actual policies requires solving for income and both prices under each one.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Per period</th>
+<th style="text-align: right;">A. Fishing wages</th>
+<th style="text-align: right;">B. Household fish</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Gross factor income <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math></td>
+<td style="text-align: right;">103.5854</td>
+<td style="text-align: right;">101.6905</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Budget at consumer prices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>d</mi></msub><annotation encoding="application/x-tex">Y_d</annotation></semantics></math></td>
+<td style="text-align: right;">101.5854</td>
+<td style="text-align: right;">101.6905</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Producer price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>F</mi></msub><annotation encoding="application/x-tex">p_F</annotation></semantics></math></td>
+<td style="text-align: right;">1.114972</td>
+<td style="text-align: right;">1.054642</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Consumer price <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>p</mi><mi>F</mi><mi>c</mi></msubsup><annotation encoding="application/x-tex">p_F^c</annotation></semantics></math></td>
+<td style="text-align: right;">1.114972</td>
+<td style="text-align: right;">1.117434</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fish consumed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></td>
+<td style="text-align: right;">31.8886</td>
+<td style="text-align: right;">31.8513</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other goods consumed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math></td>
+<td style="text-align: right;">66.0305</td>
+<td style="text-align: right;">66.0988</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Use the same prices to value both utility levels.</strong> Revisit p. 18. At A’s prices, how much income would the household need to reach B’s utility? In A the wage tax comes out of income. In B the household receives all its income and pays the tax through the fish price. Both calculations use the household’s price index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>p</mi><mi>F</mi><mi>c</mi></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mn>0.35</mn></msup></mrow><annotation encoding="application/x-tex">P=(p_F^c)^{0.35}</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>A</mi></msub><mo>,</mo><msub><mi>U</mi><mi>A</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>Y</mi><mrow><mi>d</mi><mo>,</mo><mi>A</mi></mrow></msub><mo>≈</mo><mn>101.5854</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>A</mi></msub><mo>,</mo><msub><mi>U</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>Y</mi><mrow><mi>d</mi><mo>,</mo><mi>B</mi></mrow></msub><mfrac><msub><mi>P</mi><mi>A</mi></msub><msub><mi>P</mi><mi>B</mi></msub></mfrac><mo>≈</mo><mn>101.6905</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1.114972</mn><mn>1.117434</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>0.35</mn></msup><mo>≈</mo><mn>101.6120</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">V</mi></mrow><mrow><mi>A</mi><mo>→</mo><mi>B</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>A</mi></msub><mo>,</mo><msub><mi>U</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>A</mi></msub><mo>,</mo><msub><mi>U</mi><mi>A</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mo>+</mo><mn>0.0266</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+e(p_A,U_A)&amp;=Y_{d,A}\approx101.5854,\\
+e(p_A,U_B)&amp;=Y_{d,B}\frac{P_A}{P_B}
+\approx101.6905\left(\frac{1.114972}{1.117434}\right)^{0.35}\approx101.6120,\\
+\mathrm{EV}_{A\to B}&amp;=e(p_A,U_B)-e(p_A,U_A)\approx+0.0266.
+\end{aligned}</annotation></semantics></math></p>
+<p><strong>Interpret the sign.</strong> Switching to B gives the household a gain worth 0.0266 units of Other per period at A’s prices. In section 2e, <code>ev_from_baskets</code> checks the result directly using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><msup><mi>f</mi><mn>0.35</mn></msup><msup><mi>o</mi><mn>0.65</mn></msup></mrow><annotation encoding="application/x-tex">U=f^{0.35}o^{0.65}</annotation></semantics></math>. The household gives up a little fish and gains enough of the other good to prefer the new basket.</p>
+<p><strong>Would this ranking always hold?</strong> Try changing <code>gov_other</code> from two to one in <a href="R/CGE-tax.R">CGE-tax.R</a>. Rerun section 2 and compare employment, tax rates and EV. A different technology or different preferences could change the size or the ranking of the effects.</p>
 </section>
 
 </main>

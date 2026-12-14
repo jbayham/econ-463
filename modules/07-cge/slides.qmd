@@ -201,7 +201,7 @@ We measure prices in units of the other good, so $p_O=1$ throughout. A cooking s
 
 ```{r}
 #| include: false
-invisible(capture.output(source("R/cooking-show.R", local = TRUE)))
+invisible(capture.output(source("R/CGE-base.R", local = TRUE)))
 source("R/lecture-figures.R", local = TRUE)
 ```
 
@@ -504,13 +504,13 @@ $$Y=100w+30r_F+70r_O,\quad f=\frac{\alpha Y}{p_F},\quad o=\frac{(1-\alpha)Y}{p_O
 ::: {.fragment}
 **Clear both markets.** Adjust $L_F$ until $Q_F-f=0$. Check that $Q_O-o=0$ too.
 
-In [cooking-show.R](R/cooking-show.R), try 30 fish workers in section 3. Solve in section 4.
+In [CGE-base.R](R/CGE-base.R), try 30 fish workers in section 3. Solve in section 4.
 :::
 
 
 ## What does one labor guess tell us?
 
-In [cooking-show.R, section 3](R/cooking-show.R), run `allocation(35, alpha_after)`. With $L_F=35$ and $L_O=65$, what fish price lets both firms pay the same wage? The **fish gap** is $Q_F-f$.
+In [CGE-base.R, section 3](R/CGE-base.R), run `allocation(35, alpha_after)`. With $L_F=35$ and $L_O=65$, what fish price lets both firms pay the same wage? The **fish gap** is $Q_F-f$.
 
 ```{r}
 #| label: root-trial-table
@@ -744,7 +744,7 @@ cost_C_at_long <- short_income / price_ratio
 
 Both measures are positive. The same gain costs more at short-run prices.
 
-Use unrounded values from [cooking-show.R, section 4](R/cooking-show.R).
+Use unrounded values from [CGE-base.R, section 4](R/CGE-base.R).
 :::
 
 ::: {.source style="text-align: center;"}
@@ -778,7 +778,7 @@ If fish becomes more expensive, how might the other firm’s response affect how
 
 ```{r}
 #| include: false
-invisible(capture.output(source("R/cooking-show-extensions.R", local = TRUE)))
+invisible(capture.output(source("R/CGE-intermediate.R", local = TRUE)))
 ```
 
 The **pre-show social accounting matrix (SAM)** records fishing’s ice purchases and the other firm’s fish purchases. Both goods cost one. Wages and rentals are 0.5.
@@ -875,7 +875,7 @@ The other firm’s wage offer falls because it must pay more for its input.
 :::::
 ::::::
 
-In [R, section 1c](R/cooking-show-extensions.R), `wage_equalizing_fish_price(33)` gives **1.101**. Both firms offer **0.515**.
+In [R, section 1c](R/CGE-intermediate.R), `wage_equalizing_fish_price(33)` gives **1.101**. Both firms offer **0.515**.
 
 
 ## What has to clear when firms are buyers too?
@@ -900,7 +900,7 @@ At the old prices, the fish gap is $Q_F-I_F-f=40-10-35=-5$. **Five fish are miss
 
 ## Find the two crossings in R
 
-In [sections 1c–1e](R/cooking-show-extensions.R), a **price search** inside `input_allocation()` equalizes wage offers at each labor guess. The **labor search** sets the fish gap $Q_F-I_F-f$ to zero.
+In [sections 1c–1e](R/CGE-intermediate.R), a **price search** inside `input_allocation()` equalizes wage offers at each labor guess. The **labor search** sets the fish gap $Q_F-I_F-f$ to zero.
 
 ```{r}
 #| echo: true
