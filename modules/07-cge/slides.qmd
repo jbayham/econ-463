@@ -629,7 +629,7 @@ Use **+1.552** for the IO comparison. It holds the price fixed.
 
 
 
-## Why can capital mobility improve welfare?
+## How can capital mobility improve welfare?
 
 The cooking show changed tastes. Keep $\alpha=0.35$ in both the **short run** and the **long run**. What does the household gain when capital can move?
 
@@ -660,7 +660,7 @@ $$p_{F,\text{long}} f_{\text{short}}+p_{O,\text{long}}o_{\text{short}}
 The household can buy its old basket and have **0.124 left over**. Could it save even more by changing what it buys?
 
 
-## How much income could the household give up?
+## How much income could the household give up (CV)?
 
 At **long-run prices**, lower the budget until it just touches the indifference curve through C.
 
@@ -683,12 +683,16 @@ draw_teaching_compensation()
 
 At **H**, income $Y_H=99.613$ buys the same utility as **C**, the short-run choice.
 
-**Compensating variation (CV)** is the income we can take away.
+**Compensating variation (CV)** is the income we can take away leaving households with the same utility.
 
 $$\mathrm{CV}=Y_{\text{long}}-Y_H\approx0.387.$$
 
 :::::
 ::::::
+
+::: {.source style="text-align: center;"}
+$\mathrm{CV}=e(p_1,U_0)-e(p_0,U_0)=e(p_1,U_0)-I_0$
+:::
 
 
 ## How do we calculate the cost of the same utility?
@@ -715,7 +719,7 @@ The old basket costs **99.876**. Changing the mix saves another **0.263**.
 :::
 
 
-## What is the gain at short-run prices?
+## What is the gain at short-run prices (EV)?
 
 **Equivalent variation (EV)** asks how much extra income the household would need at **short-run prices** to match its long-run utility.
 
@@ -729,7 +733,7 @@ $$\mathrm{CV}=Y_{\text{long}}-Y_{\text{short}}\frac{P_{\text{long}}}{P_{\text{sh
 Use unrounded values from [cooking-show.R, section 4](R/cooking-show.R).
 
 ```{r}
-#| echo: true
+#| echo: false
 price_ratio <- after_show[["fish_price"]]^alpha_after
 short_income <- after_show[["income"]]
 round(c(EV = 100 * price_ratio - short_income,
@@ -737,6 +741,10 @@ round(c(EV = 100 * price_ratio - short_income,
 ```
 
 **EV** uses short-run prices. **CV** values the same gain at long-run prices.
+:::
+
+::: {.source style="text-align: center;"}
+$\mathrm{EV}=e(p_1,U_1)-e(p_0,U_1)$
 :::
 
 

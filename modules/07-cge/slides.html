@@ -1930,8 +1930,8 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 <p>Use <strong>+1.552</strong> for the IO comparison. It holds the price fixed.</p>
 
 </section>
-<section id="why-can-capital-mobility-improve-welfare" class="slide level2">
-<h2>Why can capital mobility improve welfare?</h2>
+<section id="how-can-capital-mobility-improve-welfare" class="slide level2">
+<h2>How can capital mobility improve welfare?</h2>
 <p>The cooking show changed tastes. Keep <span class="math inline">\(\alpha=0.35\)</span> in both the <strong>short run</strong> and the <strong>long run</strong>. What does the household gain when capital can move?</p>
 <table>
 <colgroup>
@@ -2013,8 +2013,8 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 <p>The household can buy its old basket and have <strong>0.124 left over</strong>. Could it save even more by changing what it buys?</p>
 
 </section>
-<section id="how-much-income-could-the-household-give-up" class="slide level2">
-<h2>How much income could the household give up?</h2>
+<section id="how-much-income-could-the-household-give-up-cv" class="slide level2">
+<h2>How much income could the household give up (CV)?</h2>
 <p>At <strong>long-run prices</strong>, lower the budget until it just touches the indifference curve through C.</p>
 <div class="columns">
 <div class="column" style="width:55%;">
@@ -2026,9 +2026,12 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 </div><div class="column" style="width:42%;">
 <p><strong>B</strong> is the long-run choice of 35 fish and 65 other goods.</p>
 <p>At <strong>H</strong>, income <span class="math inline">\(Y_H=99.613\)</span> buys the same utility as <strong>C</strong>, the short-run choice.</p>
-<p><strong>Compensating variation (CV)</strong> is the income we can take away.</p>
+<p><strong>Compensating variation (CV)</strong> is the income we can take away leaving households with the same utility.</p>
 <p><span class="math display">\[\mathrm{CV}=Y_{\text{long}}-Y_H\approx0.387.\]</span></p>
 </div>
+</div>
+<div class="source" style="text-align: center;">
+<p><span class="math inline">\(\mathrm{CV}=e(p_1,U_0)-e(p_0,U_0)=e(p_1,U_0)-I_0\)</span></p>
 </div>
 
 </section>
@@ -2050,8 +2053,8 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 </div>
 
 </section>
-<section id="what-is-the-gain-at-short-run-prices" class="slide level2">
-<h2>What is the gain at short-run prices?</h2>
+<section id="what-is-the-gain-at-short-run-prices-ev" class="slide level2">
+<h2>What is the gain at short-run prices (EV)?</h2>
 <p><strong>Equivalent variation (EV)</strong> asks how much extra income the household would need at <strong>short-run prices</strong> to match its long-run utility.</p>
 <p><span class="math display">\[\mathrm{EV}=Y_{\text{long}}\frac{P_{\text{short}}}{P_{\text{long}}}-Y_{\text{short}}
 \approx100(1.166)^{0.35}-105.1137\approx 0.409.\]</span></p>
@@ -2060,16 +2063,15 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 \approx100-99.613=0.387.\]</span></p>
 <p>Use unrounded values from <a href="R/cooking-show.R">cooking-show.R, section 4</a>.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a>price_ratio <span class="ot">&lt;-</span> after_show[[<span class="st">&quot;fish_price&quot;</span>]]<span class="sc">^</span>alpha_after</span>
-<span id="cb2-2"><a href="#cb2-2"></a>short_income <span class="ot">&lt;-</span> after_show[[<span class="st">&quot;income&quot;</span>]]</span>
-<span id="cb2-3"><a href="#cb2-3"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">EV =</span> <span class="dv">100</span> <span class="sc">*</span> price_ratio <span class="sc">-</span> short_income,</span>
-<span id="cb2-4"><a href="#cb2-4"></a>        <span class="at">CV =</span> <span class="dv">100</span> <span class="sc">-</span> short_income <span class="sc">/</span> price_ratio), <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   EV    CV 
 0.409 0.387 </code></pre>
 </div>
 </div>
 <p><strong>EV</strong> uses short-run prices. <strong>CV</strong> values the same gain at long-run prices.</p>
+</div>
+<div class="source" style="text-align: center;">
+<p><span class="math inline">\(\mathrm{EV}=e(p_1,U_1)-e(p_0,U_1)\)</span></p>
 </div>
 
 </section>
@@ -2262,23 +2264,23 @@ Q(V,Z)=A\left[\frac{a}{V}+\frac{1-a}{Z}\right]^{-1}.\]</span></p>
 <h2>Find the two crossings in R</h2>
 <p>In <a href="R/cooking-show-extensions.R">sections 1c–1e</a>, a <strong>price search</strong> inside <code>input_allocation()</code> equalizes wage offers at each labor guess. The <strong>labor search</strong> sets the fish gap <span class="math inline">\(Q_F-I_F-f\)</span> to zero.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a>input_gap <span class="ot">&lt;-</span> <span class="cf">function</span>(fish_labor, <span class="at">alpha =</span> alpha_after) {</span>
-<span id="cb4-2"><a href="#cb4-2"></a>  s <span class="ot">&lt;-</span> <span class="fu">input_allocation</span>(fish_labor, alpha)</span>
-<span id="cb4-3"><a href="#cb4-3"></a>  s[[<span class="st">&quot;fish_output&quot;</span>]] <span class="sc">-</span> s[[<span class="st">&quot;fish_input&quot;</span>]] <span class="sc">-</span> s[[<span class="st">&quot;fish_home&quot;</span>]]</span>
-<span id="cb4-4"><a href="#cb4-4"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a>input_gap <span class="ot">&lt;-</span> <span class="cf">function</span>(fish_labor, <span class="at">alpha =</span> alpha_after) {</span>
+<span id="cb3-2"><a href="#cb3-2"></a>  s <span class="ot">&lt;-</span> <span class="fu">input_allocation</span>(fish_labor, alpha)</span>
+<span id="cb3-3"><a href="#cb3-3"></a>  s[[<span class="st">&quot;fish_output&quot;</span>]] <span class="sc">-</span> s[[<span class="st">&quot;fish_input&quot;</span>]] <span class="sc">-</span> s[[<span class="st">&quot;fish_home&quot;</span>]]</span>
+<span id="cb3-4"><a href="#cb3-4"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">before =</span> <span class="fu">input_gap</span>(<span class="dv">30</span>, alpha_before), <span class="at">after =</span> <span class="fu">input_gap</span>(<span class="dv">30</span>),</span>
-<span id="cb5-2"><a href="#cb5-2"></a>        <span class="at">trial =</span> <span class="fu">input_gap</span>(<span class="dv">33</span>)), <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">before =</span> <span class="fu">input_gap</span>(<span class="dv">30</span>, alpha_before), <span class="at">after =</span> <span class="fu">input_gap</span>(<span class="dv">30</span>),</span>
+<span id="cb4-2"><a href="#cb4-2"></a>        <span class="at">trial =</span> <span class="fu">input_gap</span>(<span class="dv">33</span>)), <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>before  after  trial 
  0.000 -5.000  0.486 </code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a>input_labor <span class="ot">&lt;-</span> <span class="fu">uniroot</span>(input_gap, labor_range, <span class="at">tol =</span> <span class="fl">1e-11</span>)<span class="sc">$</span>root</span>
-<span id="cb7-2"><a href="#cb7-2"></a>with_inputs <span class="ot">&lt;-</span> <span class="fu">input_allocation</span>(input_labor)</span>
-<span id="cb7-3"><a href="#cb7-3"></a><span class="fu">round</span>(input_labor, <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1"></a>input_labor <span class="ot">&lt;-</span> <span class="fu">uniroot</span>(input_gap, labor_range, <span class="at">tol =</span> <span class="fl">1e-11</span>)<span class="sc">$</span>root</span>
+<span id="cb6-2"><a href="#cb6-2"></a>with_inputs <span class="ot">&lt;-</span> <span class="fu">input_allocation</span>(input_labor)</span>
+<span id="cb6-3"><a href="#cb6-3"></a><span class="fu">round</span>(input_labor, <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 32.721</code></pre>
 </div>

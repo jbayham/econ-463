@@ -22,7 +22,8 @@ sam_totals <- function(payments) {
   spending <- colSums(payments)
   stopifnot(identical(names(receipts), names(spending)),
             max(abs(receipts - spending)) < 1e-8)
-  rbind(cbind(payments, Total = receipts), Total = c(spending, NA_real_))
+  rbind(cbind(payments, Total = receipts),
+        Total = c(spending, NA_real_))
 }
 print(sam_totals(benchmark_sam), na.print = "")
 # These are benchmark cost shares. Input quantities can change with prices.
@@ -32,15 +33,16 @@ b_other <- benchmark_sam["Fishing", "Other"] / sum(benchmark_sam[, "Other"])    
 # 1b. Start with one firm. V is the old labor-capital CES composite.
 # A second CES combines V with Z, purchases from the other industry.
 # Both elasticities are 0.5. Reader p. 19 derives the two ratios below.
-gross_output <- function(V, Z, b) 1 / ((1 - b)^2 / V + b^2 / Z)
-print(c(fish = gross_output(30, 10, b_fish),
-        other = gross_output(70, 10, b_other)))
+# Substitute Z/Q into 1/Q = (1 - b)^2 / V + b^2 / Z to get Q/V in linked_firm().
 
 # Technical coefficients analog
 input_ratio <- function(price, input_price, b) b * sqrt(price / input_price)
 print(input_ratio(price = 1, input_price = c(1, 1.21), b = b_other))
 
-#Given the workers and equipment available to this firm, and the prices it faces, how much should it produce, how many intermediate inputs should it purchase, and what can it afford to pay its workers and capital owners?
+#Given the workers and equipment available to this firm, and the prices it faces,
+#how much should it produce,
+#how many intermediate inputs should it purchase, and
+#what can it afford to pay its workers and capital owners?
 linked_firm <- function(labor, capital, price, input_price, b) {
   V <- output(labor, capital)
   z_per_q <- input_ratio(price, input_price, b)  # p * MP_Z = input price
@@ -167,6 +169,12 @@ payment_sam <- function(s) {
 stopifnot(max(abs(payment_sam(input_benchmark) - benchmark_sam)) < 1e-8)
 inputs_sam <- payment_sam(with_inputs)
 print(round(sam_totals(inputs_sam), 3), na.print = "")
+
+
+
+
+
+###################################################################
 
 # 2. Government: the school buys two fish before trade opens ----
 # Begin at the new post-show equilibrium. A lump-sum household tax covers
