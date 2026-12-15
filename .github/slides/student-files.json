@@ -15,6 +15,10 @@
     "slides.html": "1c0d871ee56289ed9f464d84d8b11b90a422a9a0faf189b6e728f75ff9ba8149",
     "slides.qmd": "3d4bb84aef35f6c49cb9b682a259397f7c39a4b79145d2cad156089a5765a041"
   },
+  "03-ps1-review": {
+    "slides.html": "90224f0e6e16b05904cd6fd438183f397e535fc6a4fa3f83d0091a278538f7cf",
+    "slides.qmd": "9f3c2ca892daaf7384fc596a961ffe263f961c0ab195be0f3d33db39940afb77"
+  },
   "04-spatial-equilibrium": {
     "slides.html": "cdb01ae54710e9e63ceac45988f63ef8772778db78d50296ca2fca4866bdc82b",
     "slides.qmd": "0ce0f035e3d658d76e2bb70abc375ca485edf779d22a7462745460b594d12fa5"
@@ -32,7 +36,7 @@
     "slides.qmd": "591c81ffccbf8405851afad9e40e818fa2699a707d8829a87f6ee7cb4c6708ec"
   },
   "07-cge": {
-    "slides.html": "30c7e7268e9e0fff7c5841b219406ca46654909c71320bf0dd6928a43ed3b7e5",
-    "slides.qmd": "bd9cd4075fe6c6a6908652d696d3b72393f379416cf4f7207597eb821b838b04"
+    "slides.html": "9a9667001096e116e90c5be864abe69e8ed64dc2f4e2889cdf6b8904a80e5b1f",
+    "slides.qmd": "254f4ee6113b59e683f62a0079a9aefc38303f9d50b582f26f8709d23ce07b30"
   }
 }

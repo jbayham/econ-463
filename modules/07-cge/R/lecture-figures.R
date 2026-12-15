@@ -1,7 +1,7 @@
 # Module 7 diagrams for the cooking-show example.
 # Run CGE-base.R, then source this file and try draw_teaching_firm().
 # For slides 35 and 36, run CGE-intermediate.R before draw_input_demand() and draw_wage_bids().
-# For the tax diagrams on slides 44–52, run CGE-tax.R first.
+# For the tax diagrams, run CGE-tax.R first.
 # New trials are conditional on the prices and quantities named on each slide.
 # Use the same line styles in print and on the projector.
 micro_axes <- function(xlim, ylim, xlab, ylab, xticks, yticks) {
@@ -14,6 +14,107 @@ micro_axes <- function(xlim, ylim, xlab, ylab, xticks, yticks) {
   mtext(ylab, side = 2, line = 3.15, las = 0)
   box(bty = "l")
 }
+
+# For each employment level, first reproduce the allocation in the lecture
+# script. For the second curve, allow different wage offers and clear goods.
+market_trials <- function(model) {
+  labor_root <- switch(model, base = after_show, inputs = with_inputs,
+                       A = with_fish_wage_tax, B = with_consumption_tax)[["fish_labor"]]
+  labor <- sort(unique(c(seq(29, 37, by = .05), labor_root)))
+  G <- if (model %in% c("A", "B")) gov_other else 0
+
+  # Offer wages and buy inputs at a given producer price. Net supply is
+  # what remains for households and government after intermediate use.
+  at_price <- function(p, L) {
+    if (model == "base") {
+      netF <- output(L, fish_capital)
+      netO <- output(workers - L, other_capital)
+      wF <- p * mp_labor(L, fish_capital)
+      wO <- mp_labor(workers - L, other_capital)
+    } else {
+      firms <- firm_outcomes_at_price(p, L)
+      netF <- firms$fish[["gross"]] - firms$other[["input"]]
+      netO <- firms$other[["gross"]] - firms$fish[["input"]]
+      wF <- firms$fish[["wage"]]
+      wO <- firms$other[["wage"]]
+    }
+    # Zero profit gives income even when the wages differ. Count the tax
+    # once, either in disposable income (A) or in the buyer's price (B).
+    Y <- p * netF + netO
+    rate <- switch(model, A = G / (wF * L), B = G / (alpha_after * Y - G), 0)
+    net_wage <- if (model == "A") wF - G / L else wF
+    budget <- if (model == "A") Y - G else Y
+    buyer <- if (model == "B") (1 + rate) * p else p
+    home <- purchases(alpha_after, budget, buyer)
+    f <- home[["fish"]]
+    o <- home[["other"]]
+    stopifnot(abs(p * (netF - f) + netO - o - G) < 1e-8,
+              abs((wF - net_wage) * L + (buyer - p) * f - G) < 1e-8)
+    list(p = p, wF = net_wage, wO = wO, netF = netF, netO = netO,
+         f = f, other = o + G, rate = rate, buyer = buyer)
+  }
+
+  lapply(labor, function(L) {
+    s <- switch(model, base = allocation(L, alpha_after), inputs = input_allocation(L),
+                A = fish_wage_allocation(L), B = consumption_allocation(L))
+    wages <- at_price(s[["fish_price"]], L)
+    if (model == "base") {
+      pG <- alpha_after / (1 - alpha_after) * wages$netO / wages$netF
+    } else {
+      # Both firms respond to the price, so recompute their purchases
+      # inside this search as well as inside the usual wage search.
+      fish_gap_at <- function(p) {
+        d <- at_price(p, L)
+        d$netF - d$f
+      }
+      pG <- uniroot(fish_gap_at, c(.55, 1.9), tol = 1e-12)$root
+    }
+    goods <- at_price(pG, L)
+    stopifnot(abs(wages$wF - wages$wO) < 1e-8,
+              abs(wages$f - s[["fish_home"]]) < 1e-8,
+              abs(wages$other - G - s[["other_home"]]) < 1e-8,
+              abs(goods$netF - goods$f) < 1e-8, abs(goods$netO - goods$other) < 1e-8,
+              (abs(wages$p - goods$p) < 1e-8) == (L == labor_root))
+    list(L = L, wages = wages, goods = goods)
+  })
+}
+
+# Embed the R trials for offline use. Every graph has its own slider.
+show_equilibrium <- function(model) {
+  cases <- if (model == "tax") c("A", "B") else model
+  data <- jsonlite::toJSON(setNames(lapply(cases, market_trials), cases),
+                           digits = 10, auto_unbox = TRUE)
+  widget <- readLines("assets/equilibrium.html", warn = FALSE, encoding = "UTF-8")
+  widget <- gsub("@@MODEL@@", model, widget, fixed = TRUE)
+  prefix <- if (model == "base") "" else paste0(model, "-")
+  widget <- gsub("@@PREFIX@@", prefix, widget, fixed = TRUE)
+  base <- model == "base"
+  tax <- model == "tax"
+  prior <- ""
+  if (!base) {
+    previous <- if (tax) with_inputs else after_show
+    prior <- sprintf("<strong>%s, %.3f workers fish at a price of %.3f.</strong>",
+                     if (tax) "Without tax" else "Without purchased inputs",
+                     previous[["fish_labor"]], previous[["fish_price"]])
+  }
+  wage <- '<span class="math inline">\\(w_F-w_O\\)</span>'
+  if (tax) {
+    wage <- paste0('<span class="case-a math inline">\\(w_F^{\\mathrm{net}}-w_O\\)</span>',
+                   '<span class="case-b">', wage, '</span>')
+  }
+  labels <- list(AXIS = if (tax) "Producer price in units of Other" else "Fish price in units of Other",
+                 PRICE = if (tax) "Producer price" else "Fish price",
+                 LABELY = if (base) 304 else 241, REF = if (base) "" else " (8)",
+                 WAGE = wage, PRIOR = prior,
+                 FISH = if (base) "Q_F-f" else "Q_F-I_F-f",
+                 OTHER = if (base) "Q_O-o" else if (tax) "Q_O-I_O-(o+G)" else "Q_O-I_O-o")
+  for (key in names(labels)) {
+    widget <- sub(paste0("@@", key, "@@"), labels[[key]], widget, fixed = TRUE)
+  }
+  cat("\n```{=html}", sub("@@TRIALS@@", data, widget, fixed = TRUE), "```\n", sep = "\n")
+}
+
+show_base_equilibrium <- function() show_equilibrium("base")
 
 # Display the solved SAM in the same account order at each stage. The first
 # two rows and columns are industries. Keep their diagonal zeros visible.
@@ -258,11 +359,11 @@ draw_wage_bids <- function() {
   # One labor guess. The price is both fishing revenue and a cost for O.
   price <- seq(.87, 1.33, length.out = 130)
   wages <- vapply(price, function(p) {
-    firms <- firms_at(p, 33)
+    firms <- firm_outcomes_at_price(p, 33)
     c(firms$fish[["wage"]], firms$other[["wage"]])
   }, numeric(2))
   p <- wage_equalizing_fish_price(33)
-  w <- firms_at(p, 33)$fish[["wage"]]
+  w <- firm_outcomes_at_price(p, 33)$fish[["wage"]]
   micro_axes(range(price), c(.34, .70), "Trial fish price", "Wage offer",
              c(.9, 1, round(p, 3), 1.2, 1.3), c(.35, .43, round(w, 3), .6, .69))
   segments(p, .34, p, w, col = "#819098", lty = 3)
@@ -295,7 +396,7 @@ draw_fishing_wages <- function() {
   s <- with_fish_wage_tax
   labor <- seq(26, 37, length.out = 200)
   offers <- vapply(labor, function(L) {
-    firms <- firms_at(s[["fish_price"]], L)
+    firms <- firm_outcomes_at_price(s[["fish_price"]], L)
     c(firms$fish[["wage"]], firms$other[["wage"]])
   }, numeric(2))
   take_home <- (1 - s[["fish_wage_rate"]]) * offers[1, ]
@@ -317,7 +418,7 @@ draw_fishing_wages <- function() {
   text(root - .18, (net + gross)/2, "Tax", adj = 1, col = "#a04d26", font = 2)
 }
 
-# Slide 49. Hold case B income and the producer price fixed throughout.
+# Household budget lines. Hold case B income and the producer price fixed throughout.
 # Reveal the budget, the original choice, the tax, then the new choice.
 draw_fish_consumption <- function(stage = "after") {
   stage <- match.arg(stage, c("budget", "before", "tax", "after"))
@@ -377,16 +478,76 @@ draw_fish_consumption <- function(stage = "after") {
   points(f, o, pch = 21, bg = "#152f3b", col = "white", cex = 1.45, lwd = 1.5)
 }
 
+# Slide 69. Hold consumer prices at A and find the cheapest way to reach U_B.
+# The actual budget increase is about 0.026% of A's income. Enlarge the
+# spacing for the sketch only. Both intercept labels use the solved budgets.
+draw_tax_ev <- function(stage = "equivalent") {
+  stage <- match.arg(stage, c("start", "target", "equivalent"))
+  p <- tax_outcomes["consumer_price", "fishing_wages"]
+  A <- purchases(alpha_after, budget_A, p)
+  H <- purchases(alpha_after, equivalent_income, p)
+  stopifnot(abs(H[["fish"]]^alpha_after * H[["other"]]^(1 - alpha_after) -
+                  utility[["household_fish"]]) < 1e-8)
+
+  # At the same prices, scaling both goods preserves the tangency.
+  scale_H <- (budget_A + sign(ev) * .22 * budget_A) / equivalent_income
+  H_plot <- H * scale_H
+  intercept <- equivalent_income * scale_H
+  xmax <- budget_A / p
+  ymax <- budget_A
+  blue <- "#176b87"
+  rust <- "#a04d26"
+  ink <- "#182c3a"
+  par(mar = c(0, 0, 0, 0), family = "sans", xaxs = "i", yaxs = "i", cex = 1.23)
+  plot.new()
+  plot.window(xlim = c(-.355, 1.39) * xmax, ylim = c(-.15, 1.46) * ymax)
+  segments(0, 0, 1.34 * xmax, 0, col = ink, lwd = 1.7)
+  segments(0, 0, 0, 1.34 * ymax, col = ink, lwd = 1.7)
+  text(0, 1.41 * ymax, "Other", col = ink, font = 2)
+  text(.67 * xmax, -.09 * ymax, "Fish", col = ink, font = 2)
+
+  # With Other priced at one, each vertical intercept measures expenditure.
+  budget_line <- function(height, amount, color) {
+    segments(0, height, height / p, 0, lwd = 2.6, lty = 2, col = color)
+    points(0, height, pch = 16, cex = .85, col = color)
+    text(-.12 * xmax, height, sprintf("%.4f", amount), adj = 1, col = color, font = 2)
+  }
+  indifference <- function(bundle, label, color) {
+    fish <- seq(.04, 1.24, length.out = 800) * xmax
+    other <- bundle[["other"]] * (bundle[["fish"]] / fish)^(alpha_after / (1 - alpha_after))
+    keep <- other < 1.31 * ymax
+    lines(fish[keep], other[keep], col = color, lwd = 3)
+    text(1.31 * xmax, tail(other, 1), label, col = color, cex = 1.18)
+  }
+  budget_line(budget_A, budget_A, blue)
+  indifference(A, expression(italic(U)[A]), blue)
+  points(A[1], A[2], pch = 21, bg = blue, col = "white", lwd = 1.5, cex = 1.5)
+  text(A[1] - .025 * xmax, A[2] - .094 * ymax, "A", col = blue, font = 2, cex = 1.12)
+  if (stage == "equivalent") budget_line(intercept, equivalent_income, rust)
+  if (stage != "start") indifference(H_plot, expression(italic(U)[B]), rust)
+  if (stage == "equivalent") {
+    points(H_plot[1], H_plot[2], pch = 21, bg = rust, col = "white", lwd = 1.5, cex = 1.5)
+    text(H_plot[1] + .025 * xmax, H_plot[2] + .098 * ymax, "H", col = rust, font = 2, cex = 1.12)
+    segments(-.085 * xmax, c(budget_A, intercept), 0, c(budget_A, intercept),
+             col = ink, lty = 3)
+    arrows(-.064 * xmax, budget_A, -.064 * xmax, intercept, length = .075,
+           angle = 25, code = 3, col = ink, lwd = 2)
+    text(-.203 * xmax, (budget_A + intercept) / 2, "EV", font = 2, col = ink)
+  }
+  legend("topright", c("Indifference curves", "Budget lines"), lty = c(1, 2),
+         lwd = c(3, 2.6), col = ink, text.col = ink, bty = "n", cex = .95)
+}
+
 draw_extension_roots <- function() {
   labor <- seq(29.5, 34, length.out = 180)
-  inputs <- vapply(labor, input_gap, numeric(1))
-  payroll <- vapply(labor, payroll_gap, numeric(1))
+  inputs <- vapply(labor, fish_gap_with_inputs, numeric(1))
+  wage_tax <- vapply(labor, fish_gap_wage_tax, numeric(1))
   consumption <- vapply(labor, consumption_gap, numeric(1))
   colors <- c("#455661", "#a04d26", "#176b87")
   cooking_axes(range(labor), c(-6.4, 6.7), "Workers in fishing", "Fish supply minus all purchases")
   abline(h = 0, col = "#8b969c")
   lines(labor, inputs, lwd = 2.7, lty = 3, col = colors[1])
-  lines(labor, payroll, lwd = 2.7, col = colors[2])
+  lines(labor, wage_tax, lwd = 2.7, col = colors[2])
   lines(labor, consumption, lwd = 2.7, lty = 2, col = colors[3])
   roots <- c(input_labor, fish_wage_root, consumption_root)
   points(roots, rep(0, 3), pch = 19, col = colors, cex = 1.1)

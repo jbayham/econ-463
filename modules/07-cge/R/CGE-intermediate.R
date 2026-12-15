@@ -1,4 +1,4 @@
-# Module 7 | Intermediate inputs, slides 32–39
+# Module 7 | Intermediate inputs, slides 32–39 and 56–58
 # Start here to load the base model from the course site.
 # If you already ran CGE-base.R, keep that solution and your parameter choices.
 if (!exists("after_show", inherits = FALSE)) {
@@ -63,13 +63,14 @@ print(linked_firm(30, 30, 1, 1, b_fish))  # 40 sold, 10 bought, wage = rent = 0.
 
 # 1c. At a trial labor allocation, find the fish price that equalizes wages.
 # The same price is revenue for fishing and a cost for the other industry.
-firms_at <- function(p, fish_labor) {
+# At this fish price and labor split, calculate each firm's output, input, wage and rent.
+firm_outcomes_at_price <- function(p, fish_labor) {
   list(fish = linked_firm(fish_labor, fish_capital, p, 1, b_fish),
        other = linked_firm(workers - fish_labor, other_capital, 1, p, b_other))
 }
 
 wage_gap <- function(p, fish_labor) {
-  firms <- firms_at(p, fish_labor)
+  firms <- firm_outcomes_at_price(p, fish_labor)
   firms$fish[["wage"]] - firms$other[["wage"]]
 }
 print(c(at_one = wage_gap(1, 33), at_two = wage_gap(2, 33)))
@@ -84,7 +85,7 @@ print(wage_equalizing_fish_price(33))
 # Names ending in _input say WHAT is bought. fish_input is fish used by the other firm.
 input_allocation <- function(fish_labor, alpha = alpha_after) {
   p <- wage_equalizing_fish_price(fish_labor)  # Solve again at each labor guess.
-  firms <- firms_at(p, fish_labor)
+  firms <- firm_outcomes_at_price(p, fish_labor)
   fish_firm <- firms$fish
   other_firm <- firms$other
   wage <- fish_firm[["wage"]]
@@ -101,21 +102,24 @@ input_allocation <- function(fish_labor, alpha = alpha_after) {
     fish_input = other_firm[["input"]], other_input = fish_firm[["input"]],
     fish_home = basket[["fish"]], other_home = basket[["other"]])
 }
-input_gap <- function(fish_labor, alpha = alpha_after) {
+
+# Fish supply minus purchases by Other and the household. A negative gap means a shortage.
+fish_gap_with_inputs <- function(fish_labor, alpha = alpha_after) {
   s <- input_allocation(fish_labor, alpha)
   s[["fish_output"]] - s[["fish_input"]] - s[["fish_home"]]
 }
 
 # At 33 workers wage offers match, but is all the fish sold?
 print(round(input_allocation(33)[c("fish_output", "fish_input", "fish_home")], 3))
-print(round(input_gap(33), 3))
+print(round(fish_gap_with_inputs(33), 3))
 
 # 1e. Find the labor allocation that clears fish. The inner price search
 # above runs at EVERY labor guess. Both brackets cover all the exercises.
 labor_range <- c(20, 50)
-print(c(low = input_gap(20), high = input_gap(50)))
+print(c(low = fish_gap_with_inputs(20), high = fish_gap_with_inputs(50)))
 #first run on the alpha = .3 before the increased preference for fish
-benchmark_labor <- uniroot(input_gap, labor_range, alpha = alpha_before, tol = 1e-11)$root
+benchmark_labor <- uniroot(fish_gap_with_inputs, labor_range,
+                           alpha = alpha_before, tol = 1e-11)$root
 input_benchmark <- input_allocation(benchmark_labor, alpha_before)
 print(round(input_benchmark, 4))
 stopifnot(max(abs(input_benchmark[c("fish_labor", "fish_price", "income",
@@ -123,8 +127,8 @@ stopifnot(max(abs(input_benchmark[c("fish_labor", "fish_price", "income",
           c(30, 1, 100, 40, 80, 10, 10, 30, 70))) < 1e-8)
 
 # At unchanged prices the show still creates a shortage of five fish.
-print(input_gap(30,alpha = alpha_after))
-input_labor <- uniroot(input_gap, labor_range, tol = 1e-11)$root
+print(fish_gap_with_inputs(30, alpha = alpha_after))
+input_labor <- uniroot(fish_gap_with_inputs, labor_range, tol = 1e-11)$root
 with_inputs <- input_allocation(input_labor)
 
 # Slide 39. Compare the same change in tastes under each technology.

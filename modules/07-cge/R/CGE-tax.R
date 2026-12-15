@@ -1,4 +1,4 @@
-# Module 7 | Two fish taxes, slides 40–55
+# Module 7 | Two fish taxes, slides 40–47 and 59–70
 # Work through sections 2a and 2b in order. Replace each numbered stop(...)
 # with your R expression. Run the whole function definition after editing it.
 # Sourcing stops at the first unfinished task. Fill it in and rerun the section.
@@ -29,7 +29,7 @@ print(round(c(fishing_payroll = old_payroll,
 # Workers compare take-home wages. The tax per fishing worker is
 # tau * w_F = G / L_F because tau * w_F * L_F = G.
 net_wage_gap <- function(p, fish_labor) {
-  firms <- firms_at(p, fish_labor)  # Each firm bids for labor at this price.
+  firms <- firm_outcomes_at_price(p, fish_labor)  # Each firm bids for labor at this price.
   fish_take_home <- firms$fish[["wage"]] - gov_other / fish_labor
   # 1. Return the difference in take-home pay. Only fishing wages are taxed.
   # Use the same sign as wage_gap() in section 1c. A positive gap favors fishing.
@@ -41,7 +41,7 @@ print(net_wage_gap(with_inputs[["fish_price"]], input_labor))
 fish_wage_allocation <- function(fish_labor) {
   # Inner search: what producer price makes net wage offers equal?
   p <- uniroot(net_wage_gap, c(0.25, 4), fish_labor = fish_labor, tol = 1e-12)$root
-  firms <- firms_at(p, fish_labor)
+  firms <- firm_outcomes_at_price(p, fish_labor)
   fish_wage <- firms$fish[["wage"]]
   other_wage <- firms$other[["wage"]]
   other_labor <- workers - fish_labor
@@ -90,13 +90,15 @@ fish_market_gap <- function(s) {
   stop("TODO 5: fish market gap")
 }
 
-payroll_gap <- function(fish_labor) {
+# At each employment guess, match take-home pay, then count unsold fish.
+fish_gap_wage_tax <- function(fish_labor) {
   s <- fish_wage_allocation(fish_labor)
   fish_market_gap(s)
 }
 
 # Check that the two ends of the search interval give opposite signs.
-print(c(low = payroll_gap(labor_range[1]), high = payroll_gap(labor_range[2])))
+print(c(low = fish_gap_wage_tax(labor_range[1]),
+        high = fish_gap_wage_tax(labor_range[2])))
 
 # 6. Which function takes a guess for fishing employment and returns the
 # fish gap under the wage tax? Pass its name to uniroot without parentheses.
@@ -178,7 +180,7 @@ print(round(tax_outcomes, 5))
 price_index <- tax_outcomes["consumer_price", ]^alpha_after
 budget_A <- tax_outcomes["private_budget", "fishing_wages"]
 
-# Slide 54. Start with no tax, after the show and with intermediate inputs.
+# Slide 68. Start with no tax, after the show and with intermediate inputs.
 # How much income at those prices would give the household A's utility?
 budget_no_tax <- with_inputs[["income"]]
 index_no_tax <- with_inputs[["fish_price"]]^alpha_after
@@ -188,7 +190,7 @@ print(round(c(budget_no_tax = budget_no_tax, cost_A_at_no_tax_prices = cost_A_at
               EV_no_tax_to_A = ev_no_tax_to_A), 6))
 # Government purchases rise from zero to two. Utility covers private goods only.
 
-# Slide 55. Start with A. Both taxes now fund the same public purchase.
+# Slides 69–70. Start with A. Both taxes now fund the same public purchase.
 budget_B <- tax_outcomes["private_budget", "household_fish"]
 equivalent_income <- budget_B * price_index[["fishing_wages"]] / price_index[["household_fish"]]
 ev <- equivalent_income - budget_A

@@ -1,0 +1,206 @@
+<style>
+#@@MODEL@@-ge {font:26px/1.28 Arial,sans-serif;color:#182c3a;font-variant-numeric:tabular-nums}
+#@@MODEL@@-ge .ge-main {display:grid;grid-template-columns:710px 1fr;gap:36px;align-items:start}
+#@@MODEL@@-ge .ge-main > svg {width:710px;height:430px;display:block;overflow:visible;font:23px Arial,sans-serif;fill:#182c3a}
+#@@MODEL@@-ge .ge-options {display:flex;gap:12px;margin:9px 0 16px}
+#@@MODEL@@-ge button {font:600 24px Arial,sans-serif;padding:10px 17px;cursor:pointer;
+  background:#fff;border:2px solid #78909c;color:#123d51;border-radius:5px}
+#@@MODEL@@-ge button[aria-pressed=true] {color:white;background:#123d51;border-color:#123d51}
+#@@MODEL@@-ge button:focus-visible, #@@MODEL@@-ge input:focus-visible {outline:3px solid #c05a13;outline-offset:3px}
+#@@MODEL@@-ge .ge-options button {flex:1}
+#@@MODEL@@-ge .ge-summary {display:flex;justify-content:space-between;font-weight:bold;color:#123d51}
+#@@MODEL@@-ge table {width:100%;margin:13px 0;font-size:25px;table-layout:fixed}
+#@@MODEL@@-ge table :is(th,td) {padding:9px 3px;text-align:right;vertical-align:middle;white-space:nowrap}
+#@@MODEL@@-ge table tr > :first-child {width:25%}
+#@@MODEL@@-ge table tr > :last-child {width:18%}
+#@@MODEL@@-ge table :is(th,td):first-child {text-align:left}
+#@@MODEL@@-ge tbody th {font-weight:normal}
+#@@MODEL@@-ge thead th {color:#123d51;font-size:23px}
+#@@MODEL@@-ge td:last-child {font-weight:bold}
+#@@MODEL@@-ge .ge-result {padding:0;font-size:26px;line-height:1.3}
+#@@MODEL@@-ge .ge-controls {display:flex;align-items:center;gap:14px;border-top:1px solid #a4b7c0;padding:14px 0 0;margin-top:10px}
+#@@MODEL@@-ge label {font-weight:600;width:273px;color:#123d51}
+#@@MODEL@@-ge input {min-width:150px;flex:1;margin:0 18px 0 0;height:36px;accent-color:#176b87;cursor:pointer}
+#@@MODEL@@-ge output {font:inherit}
+#@@MODEL@@-ge:not(#base-ge) table {font-size:23px}
+#@@MODEL@@-ge:not(#base-ge) table tr > :first-child {width:42%}
+#@@MODEL@@-ge:not(#base-ge) table tr > :last-child {width:17%}
+#@@MODEL@@-ge .ge-tax-info {font-size:23px;margin:5px 0 10px;color:#123d51;font-weight:600}
+#@@MODEL@@-ge .ge-tax-info:empty {display:none}
+#@@MODEL@@-ge .ge-footer {display:flex;justify-content:space-between;font-size:20px;color:#52616b;margin-top:11px}
+#@@MODEL@@-ge .ge-footer strong {color:#123d51}
+</style>
+<div id="@@MODEL@@-ge">
+  <div class="ge-main">
+    <svg viewBox="0 0 710 430" role="img" aria-labelledby="@@PREFIX@@ge-plot-title @@PREFIX@@ge-plot-desc">
+      <title id="@@PREFIX@@ge-plot-title">Fish price and fishing employment after the cooking show</title>
+      <desc id="@@PREFIX@@ge-plot-desc">The price that matches wages rises with fishing employment. The price that clears goods markets falls. Their crossing is the equilibrium.</desc>
+      <text x="0" y="26" font-weight="bold">@@AXIS@@</text>
+      <g id="@@PREFIX@@ge-axes"></g>
+      <path id="@@PREFIX@@ge-wages" stroke="#176b87" stroke-width="4.5" fill="none"/>
+      <path id="@@PREFIX@@ge-goods" stroke="#ac501c" stroke-width="4.5" stroke-dasharray="13 7" fill="none"/>
+      <text x="374" y="422" text-anchor="middle">Workers in Fishing</text>
+      <path id="@@PREFIX@@ge-guide" stroke="#52616b" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+      <g stroke="white" stroke-width="5" paint-order="stroke" text-anchor="end" font-weight="bold">
+        <text x="683" y="46" fill="#176b87" id="@@PREFIX@@ge-wages-label">Equal wages</text>
+        <text x="683" y="@@LABELY@@" fill="#9e4210">Goods clear@@REF@@</text>
+      </g>
+      <g id="@@PREFIX@@ge-intersection">
+        <path d="M0 -38 V-10" stroke="#405563" stroke-width="1.6"/>
+        <rect x="-69" y="-72" width="138" height="30" fill="white"/>
+        <text y="-49" text-anchor="middle" font-weight="bold">Equilibrium</text>
+        <circle r="7" fill="#182c3a" stroke="#fff" stroke-width="2"/>
+      </g>
+      <circle id="@@PREFIX@@ge-alt" r="7" fill="#fff" stroke-width="3"/>
+      <circle id="@@PREFIX@@ge-point" r="10" stroke="#fff" stroke-width="3"/>
+    </svg>
+    <div>
+      <div class="ge-options" role="group" aria-label="Choose the condition to satisfy first">
+        <button type="button" data-ge-mode="wages" aria-pressed="true">Match wages</button>
+        <button type="button" data-ge-mode="goods" aria-pressed="false">Clear goods</button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="ge-summary"><span>@@PRICE@@ <output id="@@PREFIX@@ge-p"></output></span><span>Other workers <output id="@@PREFIX@@ge-lo"></output></span></div>
+<table aria-label="Wage offers in Fishing minus Other and output minus purchases in each goods market">
+          <thead><tr><th>Condition</th><th>Calculation</th><th>Gap</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">@@WAGE@@</th><td id="@@PREFIX@@ge-w-calc"></td><td id="@@PREFIX@@ge-w-gap"></td></tr>
+            <tr><th scope="row"><span class="math inline">\(@@FISH@@\)</span></th><td id="@@PREFIX@@ge-f-calc"></td><td id="@@PREFIX@@ge-f-gap"></td></tr>
+            <tr><th scope="row"><span class="math inline">\(@@OTHER@@\)</span></th><td id="@@PREFIX@@ge-o-calc"></td><td id="@@PREFIX@@ge-o-gap"></td></tr>
+          </tbody>
+        </table>
+        <div class="ge-tax-info" id="@@PREFIX@@ge-tax-info"></div>
+        <div class="ge-result" id="@@PREFIX@@ge-result"></div>
+      </div>
+    </div>
+  </div>
+  <div class="ge-controls">
+    <label for="@@PREFIX@@ge-labor">Fish workers <output id="@@PREFIX@@ge-lf" for="@@PREFIX@@ge-labor"></output></label>
+    <input id="@@PREFIX@@ge-labor" type="range" min="0" step="1" aria-label="Workers in Fishing">
+    <button type="button" data-ge-labor="30">30 workers</button>
+    <button type="button" data-ge-labor="35">35 workers</button>
+    <button type="button" data-ge-labor="root">Equilibrium</button>
+  </div>
+  <div class="ge-footer"><span>The filled dot marks the selected price. The gaps use unrounded values.</span>@@PRIOR@@</div>
+</div>
+<script>
+(() => {
+  const models = @@TRIALS@@;
+  const base = !!models.base;
+  let trials, equilibrium, tax;
+  const root = document.getElementById("@@MODEL@@-ge");
+  const get = id => root.querySelector("#@@PREFIX@@ge-" + id);
+  const slider = get("labor");
+  const modes = Array.from(root.querySelectorAll("[data-ge-mode]"));
+  const x = L => 65 + (L - 29) * 78;
+  const y = p => 355 - (p - 0.9) * 570;
+  const setText = (id, value) => { get(id).textContent = value; };
+  const ink = {wages: "#176b87", goods: "#ac501c"};
+  let mode = "wages";
+
+  function mark(tag, attributes, text) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [name,value] of Object.entries(attributes)) el.setAttribute(name,value);
+    if (text !== undefined) el.textContent = text;
+    get("axes").append(el);
+  }
+  for (let k = 9; k <= 14; k++) {
+    const row = y(k/10);
+    mark("path", {d:"M65 " + row + " H689",stroke:"#d3dfe4","stroke-width":1.2});
+    mark("text", {x:53,y:row+7,"text-anchor":"end"}, (k/10).toFixed(1));
+  }
+  mark("path", {d:"M65 54 V355 H689",fill:"none",stroke:"#405563","stroke-width":2});
+  for (let L = 29; L <= 37; L++) {
+    mark("path", {d:"M" + x(L) + " 355 v7",stroke:"#405563","stroke-width":2});
+    mark("text", {x:x(L),y:386,"text-anchor":"middle"}, L);
+  }
+  function selectModel(name) {
+    const old = trials ? (slider.valueAsNumber === equilibrium ? "root" : trials[slider.valueAsNumber].L) : (base ? 30 : 35);
+    trials = models[name];
+    tax = models.A ? name : null;
+    equilibrium = trials.findIndex(d => Math.abs(d.wages.p - d.goods.p) < 1e-8);
+    for (const id of ["wages", "goods"]) {
+      get(id).setAttribute("d", "M" + trials.map(d => x(d.L) + "," + y(d[id].p)).join(" L"));
+    }
+    const solution = trials[equilibrium];
+    get("intersection").setAttribute("transform","translate(" + x(solution.L) + "," + y(solution.wages.p) + ")");
+    setText("wages-label", (tax === "A" ? "Equal net wages" : "Equal wages") + (base ? "" : " (7)"));
+    if (!base) get("wages-label").setAttribute("y", tax === "A" ? 80 : 124);
+    slider.max = trials.length - 1;
+    choose(old);
+  }
+
+  function balance(id, a, b) {
+    const gap = a - b;
+    setText(id + "-calc", a.toFixed(3) + " − " + b.toFixed(3));
+    setText(id + "-gap", Math.abs(gap) < 1e-8 ? "0.000" : (gap > 0 ? "+" : "−") + Math.abs(gap).toFixed(3));
+  }
+  function update() {
+    const d = trials[slider.valueAsNumber];
+    const equal = mode === "wages";
+    const solved = slider.valueAsNumber === equilibrium;
+    const state = d[mode];
+    const price = state.p;
+    const X = x(d.L), Y = y(price);
+    for (const b of modes) b.setAttribute("aria-pressed", String(b.dataset.geMode === mode));
+    get("guide").setAttribute("d", "M65 " + Y + " H" + X + " V355");
+    get("point").setAttribute("cx", X);
+    get("point").setAttribute("cy", Y);
+    get("point").setAttribute("fill", solved ? "#182c3a" : ink[mode]);
+    get("alt").setAttribute("cx", X);
+    get("alt").setAttribute("cy", y(equal ? d.goods.p : d.wages.p));
+    get("alt").setAttribute("stroke", equal ? ink.goods : ink.wages);
+    get("alt").setAttribute("visibility", solved ? "hidden" : "visible");
+    setText("lf", d.L.toFixed(3));
+    slider.setAttribute("aria-valuetext", d.L.toFixed(3) + " fishing workers");
+    setText("lo", (100 - d.L).toFixed(3));
+    setText("p", price.toFixed(3));
+    balance("w", state.wF, state.wO);
+    balance("f", state.netF, state.f);
+    balance("o", state.netO, state.other);
+    if (tax) {
+      setText("tax-info", (tax === "A" ? "Wage tax " : "Fish tax ") + (state.rate * 100).toFixed(2) +
+        "% · Household price " + state.buyer.toFixed(3));
+    }
+    const fish = state.netF - state.f;
+    const wage = state.wF - state.wO;
+    const matched = tax === "A" ? "Take-home pay matches. " : "Wages match. ";
+    let message;
+    if (solved) message = base ? "Both jobs pay the same wage. The household buys exactly what each firm produces."
+      : matched + "Both goods markets clear." + (tax ? " Tax revenue pays for two units of Other." : "");
+    else if (equal) message = matched + (fish < 0
+      ? (base ? "The household wants " : "Buyers want ") + Number(Math.abs(fish).toFixed(3)) + " more fish than the fleet catches."
+      : "The fleet has " + Number(fish.toFixed(3)) + " fish left over.");
+    else message = "Both goods sell. Workers earn " + Math.abs(wage).toFixed(3) +
+      " more" + (tax === "A" ? " after tax" : "") + " in " + (wage > 0 ? "Fishing." : "Other.");
+    setText("result", message);
+  }
+  function choose(value) {
+    slider.value = value === "root" ? equilibrium : trials.findIndex(d => d.L === Number(value));
+    update();
+  }
+  slider.addEventListener("input", update);
+  for (const b of modes) b.addEventListener("click", () => { mode = b.dataset.geMode; update(); });
+  for (const b of root.querySelectorAll("[data-ge-labor]")) b.addEventListener("click", () => choose(b.dataset.geLabor));
+  root.addEventListener("keydown", e => {
+    if (e.target === slider || e.key === " " || e.key === "Enter") e.stopPropagation();
+  });
+  slider.addEventListener("touchstart", e => e.stopPropagation(), {passive:true});
+  slider.addEventListener("touchmove", e => e.stopPropagation(), {passive:true});
+  if (models.A) {
+    const buttons = document.querySelectorAll("[data-fish-tax]");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const next = button.dataset.fishTax;
+        document.documentElement.classList.toggle("tax-on-purchases", next === "B");
+        for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.fishTax === next));
+        selectModel(next);
+      });
+      button.addEventListener("keydown", e => {
+        if (e.key === " " || e.key === "Enter") e.stopPropagation();
+      });
+    }
+  }
+  selectModel(Object.keys(models)[0]);
+})();
+</script>

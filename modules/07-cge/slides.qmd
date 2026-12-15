@@ -38,6 +38,37 @@ format:
         .reveal .input-comparison th[colspan]:last-child { border-left:2px solid #94adb6; }
         .reveal .input-comparison tbody tr:last-child { background:#e5f3f3; }
         .reveal .ledger table tr > :first-child { font-weight:600; }
+        .reveal :is(#the-big-picture,#agenda) table :is(th,td) { padding:.35em .35em; }
+        .reveal .base-system table :is(th,td) { padding:.29em .4em; }
+        .reveal .base-steps { font-size:.74em; font-variant-numeric:tabular-nums; }
+        .reveal .base-steps .step > p { display:grid; grid-template-columns:29% 46% 25%; align-items:center; margin:0; padding:.38em 0; border-bottom:1px solid #94adb6; }
+        .reveal .base-steps .trial { text-align:right; }
+        .reveal .base-steps .step-head > p { color:#123d51; font-weight:bold; border-bottom:2px solid #254657; }
+        .reveal .base-steps .refs { font-weight:bold; }
+        .reveal .wage-line { color:#176b87; }
+        .reveal .goods-line { color:#9e4210; }
+        .reveal .extended-system table { font-size:.7em; }
+        .reveal .extended-system table :is(th,td) { padding:.2em .4em; vertical-align:middle; }
+        .reveal .extended-system table :first-child:is(th,td) { width:29%; }
+        .reveal .extended-steps .step > p { padding:.29em .35em; }
+        .reveal .extended-steps .step { font-size:.96em; }
+        .reveal .extended-system tr:has(.changed), .reveal .extended-steps .changed,
+        html:not(.tax-on-purchases) .reveal :is(tr:has(.changed-a),.step.changed-a),
+        .reveal .change-key {
+          background:#fff0d9; box-shadow:inset 4px 0 #c57526;
+        }
+        .reveal .change-key { padding:.07em .35em; }
+        .reveal .model-cue { font-size:.82em; margin:.28em 0; }
+        .reveal .model-cue p { margin:.32em 0; }
+        .reveal #tax-ev-graph .cell-output-display :is(p,img) { display:block; margin:0; }
+        .reveal #tax-ev-graph .source, .reveal #tax-ev-graph .source p { margin:.25em 0; }
+        .reveal .tax-switch { display:flex; align-items:center; gap:14px; margin:.35em 0; }
+        .reveal .tax-switch p { margin:0; font-size:26px; }
+        .reveal .tax-switch button { font:600 24px Arial,sans-serif; padding:9px 16px; cursor:pointer;
+          background:white; border:2px solid #78909c; border-radius:5px; color:#123d51; }
+        .reveal .tax-switch button[aria-pressed=true] { background:#123d51; color:white; border-color:#123d51; }
+        .reveal .tax-switch button:focus-visible { outline:3px solid #c05a13; outline-offset:3px; }
+        html:not(.tax-on-purchases) .reveal .case-b, html.tax-on-purchases .reveal .case-a { display:none !important; }
         .reveal .teaching-sam table { font-size:.79em; margin:.35em 0; }
         .reveal .teaching-sam :is(th,td) { padding:.15em .33em; vertical-align:middle; }
         .reveal .teaching-sam tr > :is(:first-child,:last-child),
@@ -912,7 +943,7 @@ In [sections 1c–1e](R/CGE-intermediate.R), a **price search** inside `input_al
 ```{r}
 #| echo: true
 #| output: false
-input_gap <- function(fish_labor, alpha = alpha_after) {
+fish_gap_with_inputs <- function(fish_labor, alpha = alpha_after) {
   s <- input_allocation(fish_labor, alpha)
   s[["fish_output"]] - s[["fish_input"]] - s[["fish_home"]]
 }
@@ -920,13 +951,14 @@ input_gap <- function(fish_labor, alpha = alpha_after) {
 
 ```{r}
 #| echo: true
-round(c(before = input_gap(30, alpha_before), after = input_gap(30),
-        trial = input_gap(33)), 3)
+round(c(before = fish_gap_with_inputs(30, alpha_before),
+        after  = fish_gap_with_inputs(30),
+        trial  = fish_gap_with_inputs(33)), 3)
 ```
 
 ```{r}
 #| echo: true
-input_labor <- uniroot(input_gap, labor_range, tol = 1e-11)$root
+input_labor <- uniroot(fish_gap_with_inputs, labor_range, tol = 1e-11)$root
 with_inputs <- input_allocation(input_labor)
 round(input_labor, 3)
 ```
@@ -1127,6 +1159,323 @@ show_teaching_sam(fish_wage_sam, compare = TRUE)
 ::::::
 
 Fish output falls from **42.328 to 41.231**. A higher price limits the revenue loss to **0.205**. Labor pays **2** in tax, which the government spends on Other.
+
+
+# Taking a step back
+
+## Agenda
+
+Questions after class made me realize I haven't spent enough time on the big picture
+
+What is the code doing? How is it solving the model?
+
+Base model (no intermediate inputs)
+
+Base + intermediate inputs
+
+Base + intermediate inputs + government
+
+## The big picture
+
+Computable General Equilibrium represents the economy as an interconnected system of equations
+
+Firms have objectives
+
+Households have objectives
+
+Markets must clear: factors of production, final goods
+
+
+## Markets and equilibrium conditions
+
+**Labor market.** All 100 workers have jobs. Workers can switch industries, so both jobs must offer the same wage.
+
+$$L_F+L_O=100,\qquad w_F-w_O=0.$$
+
+::: {.fragment}
+**Fish market.** The household wants exactly the fleet’s catch at eq prices
+
+$$Q_F(p_f^*)=f(p_f^*)$$
+:::
+
+::: {.fragment}
+**Other goods market.** The household wants exactly what Other produces at eq prices
+
+$$Q_O(p_o^*)=o(p_o^*)$$
+:::
+
+
+
+
+## Solution concept
+
+**Closure.** Try $L_F=35$. Full employment leaves $L_O=65$. Workers can move, but the two firms keep their 30 and 70 units of equipment.
+
+::: {.fragment}
+**First-order conditions.** Firms use prices and marginal products to set wage offers and rentals. The household spends 35% of its income on fish.
+:::
+
+::: {.fragment}
+**Market clearing conditions.** Factor markets and output markets must clear. Quantity supplied and demanded for labor, capital and final goods equal at certain prices
+:::
+
+
+## Full model
+
+Let $j$ stand for Fishing or Other. After the show, $\alpha=0.35$.
+
+::: {.ledger .base-system}
+| Economic condition | Base model |
+|:-------------------------------|:--------------------------------------------------|
+| 1. Closure and price unit | $L_F+L_O=100,\quad K_F=30,\quad K_O=70,\quad p_O=1$ |
+| 2. Production | $Q_j=V(L_j,K_j)=2L_jK_j/(L_j+K_j)$ |
+| 3. Profit maximization | $w_j=p_j\,\mathrm{MP}_{L,j},\quad r_j=p_j\,\mathrm{MP}_{K,j}$ |
+| 4. Household income | $Y=w_FL_F+w_OL_O+r_FK_F+r_OK_O$ |
+| 5. Household budget | $p_F f+p_O o=Y$ |
+| 6. Utility maximization | $f=\alpha Y/p_F,\quad o=(1-\alpha)Y/p_O$ |
+| [7. Labor mobility]{.wage-line} | $w_F=w_O$ |
+| [8. Goods markets]{.goods-line} | $Q_F=f,\quad Q_O=o$ |
+:::
+
+With constant returns and competition, firms earn zero profit. All revenue goes to the household as wages and rentals, so $Y=p_FQ_F+Q_O$.
+
+
+## Consolidate the model conditions {#consolidated-model}
+
+In [CGE-base.R](R/CGE-base.R), follow `allocation(35, alpha_after)` through one trial.
+
+:::: {.base-steps}
+::: {.step .step-head}
+[Full model conditions]{.refs} [Calculation in R]{.formula} [Trial with $L_F=35$]{.trial}
+:::
+
+::: {.step}
+[(1, 2) Closure and output]{.refs} [$L_O=100-L_F,\quad Q_j=V(L_j,K_j)$]{.formula} [$L_O=65,\ Q_F=32.31$]{.trial}
+:::
+
+::: {.step .fragment}
+[(1, 3, 7) Match wages]{.refs .wage-line} [$w=\mathrm{MP}_{L,O},\quad p_F=w/\mathrm{MP}_{L,F}$]{.formula} [$w=0.538,\ p_F=1.262$]{.trial}
+:::
+
+::: {.step .fragment}
+[(1, 3, 4) Rentals and income]{.refs} [$r_j=p_j\mathrm{MP}_{K,j},\quad Y=100w+30r_F+70r_O$]{.formula} [$Y=108.18$]{.trial}
+:::
+
+::: {.step .fragment}
+[(5, 6) Household choice]{.refs} [`purchases()` gives $f=0.35Y/p_F,\ o=0.65Y$]{.formula} [$f=30.00,\ o=70.32$]{.trial}
+:::
+
+::: {.step .fragment}
+[(8) Test the fish market]{.refs .goods-line} [`fish_gap()` returns $Q_F-f$]{.formula} [$32.31-30.00=+2.31$]{.trial}
+:::
+::::
+
+::: {.fragment}
+`uniroot()` varies $L_F$ until $Q_F=f$ **(8)**. R checks $Q_O=o$ **(8)** and the budget **(5)**.
+:::
+
+::: {.fragment}
+[**Goods clear (4, 6, 8).**]{.goods-line} For the graph, substitute $Y=p_FQ_F+Q_O$ into $p_F f=\alpha Y$.
+
+$$p_F Q_F=\alpha(p_F Q_F+Q_O)
+\quad\Longrightarrow\quad p_F=\frac{\alpha}{1-\alpha}\frac{Q_O}{Q_F}.$$
+:::
+
+
+## Graphical solution
+
+Move workers into Fishing. Where do wages match and both goods markets clear?
+
+```{r}
+#| label: base-market-crossing
+#| output: asis
+show_base_equilibrium()
+```
+
+
+## Full model with intermediate inputs {#inputs-full}
+
+::: {.model-cue}
+[Shaded rows]{.change-key} show what changes when Fishing buys ice ($I_O$) and Other buys fish ($I_F$).
+:::
+
+::: {.ledger .base-system .extended-system}
+| Economic condition | Base model with intermediate inputs |
+|:-------------------------------|:--------------------------------------------------|
+| 1. Closure and price unit | $L_F+L_O=100,\quad K_F=30,\quad K_O=70,\quad p_O=1$ |
+| [2. Production]{.changed} | $V_j=2L_jK_j/(L_j+K_j),\quad Q_j=A_j[a_j/V_j+(1-a_j)/Z_j]^{-1}$ |
+| [3. Profit maximization]{.changed} | $v_j=(p_jQ_j-p_{Z,j}Z_j)/V_j,\quad w_j=v_j\mathrm{MP}_{L,j},\quad r_j=v_j\mathrm{MP}_{K,j}$ |
+| 4. Household income | $Y=w_FL_F+w_OL_O+r_FK_F+r_OK_O$ |
+| 5. Household budget | $p_F f+p_O o=Y$ |
+| 6. Utility maximization | $f=\alpha Y/p_F,\quad o=(1-\alpha)Y/p_O$ |
+| [7. Labor mobility]{.wage-line} | $w_F=w_O$ |
+| [8. Goods markets]{.goods-line .changed} | $Q_F=I_F+f,\quad Q_O=I_O+o$ |
+| [9. Input demand]{.changed} | $Z_j/Q_j=b_j\sqrt{p_j/p_{Z,j}},\quad Z_F=I_O,\quad Z_O=I_F$ |
+:::
+
+::: {.model-cue}
+Firms pay for inputs first. Wages and rents come from **value added**, so $Y=p_F(Q_F-I_F)+(Q_O-I_O)$.
+:::
+
+
+## Consolidated model with intermediate inputs {#inputs-consolidated}
+
+::: {.model-cue}
+Run `input_allocation(35)` in [CGE-intermediate.R](R/CGE-intermediate.R). [Shaded steps]{.change-key} account for inputs.
+:::
+
+:::: {.base-steps .extended-steps}
+::: {.step .step-head}
+[Full model conditions]{.refs} [Calculation in R]{.formula} [Trial with $L_F=35$]{.trial}
+:::
+
+::: {.step .changed}
+[(1, 2) Labor and capital]{.refs} [$L_O=100-L_F,\quad V_j=V(L_j,K_j)$]{.formula} [$L_O=65,\ V_F=32.31$]{.trial}
+:::
+
+::: {.step .fragment .changed}
+[(2, 3, 9) Firms buy inputs]{.refs} [`linked_firm()` finds $Q_j,Z_j,w_j,r_j$ at each $p_F$]{.formula} [$b_F=0.25,\ b_O=0.125$]{.trial}
+:::
+
+::: {.step .fragment .changed}
+[(3, 7) Match wages]{.refs .wage-line} [`wage_gap()` tests $w_F-w_O$ as $p_F$ varies]{.formula} [$w=0.525,\ p_F=1.172$]{.trial}
+:::
+
+::: {.step .fragment}
+[(1, 3, 4) Rentals and income]{.refs} [$Y=100w+30r_F+70r_O$]{.formula} [$Y=105.65$]{.trial}
+:::
+
+::: {.step .fragment}
+[(5, 6) Household choice]{.refs} [`purchases()` gives $f=0.35Y/p_F,\ o=0.65Y$]{.formula} [$f=31.546,\ o=68.669$]{.trial}
+:::
+
+::: {.step .fragment .changed}
+[(2, 8, 9) Fish available]{.refs} [$Q_F-I_F$ is the catch less sales to Other]{.formula} [$44.173-8.790=35.383$]{.trial}
+:::
+
+::: {.step .fragment .changed}
+[(8) Test the fish market]{.refs .goods-line} [`fish_gap_with_inputs()` returns $Q_F-I_F-f$]{.formula} [$35.383-31.546=+3.837$]{.trial}
+:::
+::::
+
+::: {.model-cue .fragment}
+`uniroot()` varies $L_F$ until $Q_F-I_F=f$ **(8)**. At every guess, R solves for $p_F$ again **(7)**.
+:::
+
+::: {.model-cue .fragment}
+[**Goods clear (4, 6, 8).**]{.goods-line} Substitute value added for $Y$. Both firms respond to the price.
+
+$$p_F(Q_F-I_F)=\alpha Y \quad\Longrightarrow\quad
+p_F=\frac{\alpha}{1-\alpha}\frac{Q_O-I_O}{Q_F-I_F}.$$
+:::
+
+
+## Graphical solution with intermediate inputs {#inputs-graph}
+
+::: {.model-cue}
+Other buys fish too. At 35 workers, how much of the catch remains after both buyers place their orders?
+:::
+
+```{r}
+#| label: inputs-market-crossing
+#| output: asis
+show_equilibrium("inputs")
+```
+
+
+## Full model with taxes {#tax-full}
+
+::: {.tax-switch}
+<button type="button" data-fish-tax="A" aria-pressed="true">A. Fishing wages</button>
+<button type="button" data-fish-tax="B" aria-pressed="false">B. Household fish purchases</button>
+
+[Shaded rows]{.change-key} change from the model with inputs.
+:::
+
+::: {.ledger .base-system .extended-system}
+| Economic condition | Intermediate inputs and government purchases |
+|:-------------------------------|:--------------------------------------------------|
+| 1. Closure and price unit | $L_F+L_O=100,\quad K_F=30,\quad K_O=70,\quad p_O=1$ |
+| 2. Production | $V_j=2L_jK_j/(L_j+K_j),\quad Q_j=A_j[a_j/V_j+(1-a_j)/Z_j]^{-1}$ |
+| 3. Profit maximization | $v_j=(p_jQ_j-p_{Z,j}Z_j)/V_j,\quad w_j=v_j\mathrm{MP}_{L,j},\quad r_j=v_j\mathrm{MP}_{K,j}$ |
+| 4. Household income | $Y=w_FL_F+w_OL_O+r_FK_F+r_OK_O$ |
+| [5. Household budget]{.changed} | [$p_F f+p_O o=Y_d=Y-T$]{.case-a} [$p_F^c f+p_O o=Y,\quad p_F^c=(1+\tau_C)p_F$]{.case-b} |
+| [6. Utility maximization]{.changed} | [$f=\alpha Y_d/p_F,\quad o=(1-\alpha)Y_d/p_O$]{.case-a} [$f=\alpha Y/p_F^c,\quad o=(1-\alpha)Y/p_O$]{.case-b} |
+| [7. Labor mobility]{.wage-line .changed-a} | [$(1-\tau_L)w_F=w_O$]{.case-a} [$w_F=w_O$]{.case-b} |
+| [8. Goods markets]{.goods-line .changed} | $Q_F=I_F+f,\quad Q_O=I_O+o+G$ |
+| 9. Input demand | $Z_j/Q_j=b_j\sqrt{p_j/p_{Z,j}},\quad Z_F=I_O,\quad Z_O=I_F$ |
+| [10. Government budget]{.changed} | [$G=2,\quad T=\tau_L w_F L_F=p_O G=2$]{.case-a} [$G=2,\quad T=\tau_C p_F f=p_O G=2$]{.case-b} |
+:::
+
+::: {.model-cue}
+[Workers compare **take-home pay**. The tax rate adjusts to collect two from the fishing payroll.]{.case-a} [The household pays **$p_F^c$**. Other still buys fish at $p_F$. The tax rate adjusts to collect two.]{.case-b}
+:::
+
+
+## Consolidated model with taxes {#tax-consolidated}
+
+::: {.tax-switch}
+<button type="button" data-fish-tax="A" aria-pressed="true">A. Fishing wages</button>
+<button type="button" data-fish-tax="B" aria-pressed="false">B. Household fish purchases</button>
+
+[`fish_wage_allocation(35)` in [CGE-tax.R](R/CGE-tax.R)]{.case-a} [`consumption_allocation(35)` in [CGE-tax.R](R/CGE-tax.R)]{.case-b}
+:::
+
+:::: {.base-steps .extended-steps}
+::: {.step .step-head}
+[Full model conditions]{.refs} [Calculation in R]{.formula} [Trial with $L_F=35$]{.trial}
+:::
+
+::: {.step}
+[(1, 2, 3, 9) Both firms]{.refs} [`firm_outcomes_at_price()` gives $Q_j,Z_j,w_j,r_j$]{.formula} [$L_O=65,\ V_F=32.31$]{.trial}
+:::
+
+::: {.step .fragment .changed-a}
+[[(7, 10) Match net wages]{.case-a} [(7) Match wages]{.case-b}]{.refs .wage-line} [[`net_wage_gap()` tests $w_F-2/L_F-w_O$]{.case-a} [`wage_gap()` tests $w_F-w_O$]{.case-b}]{.formula} [[$w_O=0.519,\ p_F=1.259$]{.case-a} [$w=0.525,\ p_F=1.172$]{.case-b}]{.trial}
+:::
+
+::: {.step .fragment .changed-a}
+[(3, 4) Gross income]{.refs} [[$Y=w_FL_F+w_OL_O+30r_F+70r_O$]{.case-a} [$Y=100w+30r_F+70r_O$]{.case-b}]{.formula} [[$Y=108.77$]{.case-a} [$Y=105.65$]{.case-b}]{.trial}
+:::
+
+::: {.step .fragment .changed}
+[[(5, 10) Withhold tax]{.case-a} [(5, 6, 10) Tax fish sales]{.case-b}]{.refs} [[$\tau_L=2/(w_FL_F),\quad Y_d=Y-2$]{.case-a} [$\tau_C=2/(0.35Y-2),\quad p_F^c=(1+\tau_C)p_F$]{.case-b}]{.formula} [[$\tau_L=9.92\%,\ Y_d=106.77$]{.case-a} [$\tau_C=5.72\%,\ p_F^c=1.239$]{.case-b}]{.trial}
+:::
+
+::: {.step .fragment .changed}
+[(5, 6) Household choice]{.refs} [[`purchases()` gives $f=0.35Y_d/p_F,\ o=0.65Y_d$]{.case-a} [`purchases()` gives $f=0.35Y/p_F^c,\ o=0.65Y$]{.case-b}]{.formula} [[$f=29.67,\ o=69.40$]{.case-a} [$f=29.84,\ o=68.67$]{.case-b}]{.trial}
+:::
+
+::: {.step .fragment}
+[(8) Test the fish market]{.refs .goods-line} [[`fish_gap_wage_tax()`]{.case-a} [`consumption_gap()`]{.case-b} returns $Q_F-I_F-f$]{.formula} [[$36.21-29.67=+6.54$]{.case-a} [$35.38-29.84=+5.54$]{.case-b}]{.trial}
+:::
+::::
+
+::: {.model-cue .fragment}
+`uniroot()` varies $L_F$ until $Q_F-I_F=f$ **(8)**. Check that Other supplies $I_O+o+G$ **(8)**.
+:::
+
+::: {.model-cue .fragment}
+[**Goods clear (4, 5, 6, 8, 10).**]{.goods-line} [The household spends 35% of its take-home income on fish.]{.case-a} [The government collects two from the household’s fish budget.]{.case-b}
+
+[$$p_F(Q_F-I_F)=\alpha(Y-T)=0.35(Y-2).$$]{.case-a} [$$p_F(Q_F-I_F)=\alpha Y-T=0.35Y-2.$$]{.case-b}
+:::
+
+
+## Graphical solution with taxes {#tax-graph}
+
+::: {.tax-switch}
+<button type="button" data-fish-tax="A" aria-pressed="true">A. Fishing wages</button>
+<button type="button" data-fish-tax="B" aria-pressed="false">B. Household fish purchases</button>
+
+[Workers compare take-home pay.]{.case-a} [Households pay the tax. Firms pay $p_F$.]{.case-b}
+:::
+
+```{r}
+#| label: tax-market-crossing
+#| output: asis
+show_equilibrium("tax")
+```
 
 
 ## B. Tax household fish purchases
@@ -1378,6 +1727,76 @@ $$\mathrm{EV}_{0\to A}=e(p_0,U_A)-Y_{d,0}
 :::
 
 
+## Equivalent variation at A’s prices {#tax-ev-graph}
+
+Both taxes fund the same purchase. Hold **A’s consumer prices** fixed.
+
+::::::: {.columns}
+:::::: {.column width="58%"}
+::::: {.r-stack}
+:::: {.fragment .fade-out data-fragment-index="0"}
+
+```{r}
+#| label: tax-ev-start
+#| fig-width: 7.25
+#| fig-height: 4.8
+#| out-width: 100%
+#| fig-alt: "The fishing wage tax leaves a budget of 101.5854. The dashed budget line touches the household’s first indifference curve at A."
+draw_tax_ev("start")
+```
+
+::::
+:::: {.fragment .fade-in-then-out data-fragment-index="0"}
+
+```{r}
+#| label: tax-ev-target
+#| fig-width: 7.25
+#| fig-height: 4.8
+#| out-width: 100%
+#| fig-alt: "The higher indifference curve represents utility under the household fish tax. The original budget cannot reach it."
+draw_tax_ev("target")
+```
+
+::::
+:::: {.fragment data-fragment-index="1"}
+
+```{r}
+#| label: tax-ev-equivalent
+#| fig-width: 7.25
+#| fig-height: 4.8
+#| out-width: 100%
+#| fig-alt: "At A’s prices, the parallel budget line through H touches the higher indifference curve. The vertical gap from 101.5854 to 101.6120 is EV. The drawing enlarges the gap."
+draw_tax_ev("equivalent")
+```
+
+::::
+:::::
+
+::: {.source style="text-align: center;"}
+The diagram enlarges the gap. Both budget amounts come from R.
+:::
+
+::::::
+:::::: {.column width="39%"}
+
+[**Start at A.**]{.wage-line} With the fishing wage tax, the household spends 101.5854 to reach $U_A$.
+
+::: {.fragment data-fragment-index="0"}
+[**Switch to B.**]{.goods-line} Under the household fish tax, utility rises slightly to $U_B$.
+:::
+
+::: {.fragment data-fragment-index="1"}
+**Find H.** Shift A’s budget line outward in parallel until it just touches $U_B$.
+:::
+
+::::::
+:::::::
+
+::: {.fragment .model-cue data-fragment-index="1"}
+With $p_O=1$, the vertical gap is **EV**, a gain worth **0.0266 units of Other per period**.
+:::
+
+
 ## Equivalent variation from switching taxes
 
 Start with **A, the fishing wage tax**. How much extra income at A’s prices would give the household the same utility as **B, the household fish tax**?
@@ -1394,3 +1813,14 @@ $$\mathrm{EV}_{A\to B}=Y_{d,B}\frac{P_A}{P_B}-Y_{d,A}
 ::: {.fragment}
 **The household slightly prefers B.** The gain is worth **0.0266 units of Other per period** at A’s prices. Both taxes fund the same purchase and keep all 100 workers employed.
 :::
+
+
+## Summary
+
+CGE is a flexible tool used to model regional economies
+
+CGE can account for dynamics (over time) and uncertainty
+
+Still makes assumptions about economic agents in the model and how they interact. These assumptions may be wrong.
+
+Requires data on SAM and also elasticities of substitution

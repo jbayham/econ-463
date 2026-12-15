@@ -18,7 +18,7 @@ format:
 | Classes and venue | November 23-December 18, 2026 at Foreign Trade University, Hanoi, Vietnam. |
 | Instructor        | Jude Bayham                                                              |
 | Email             | [jbayham@colostate.edu](mailto:jbayham@colostate.edu)                    |
-| Exams             | Monday, December 7, and Thursday, December 24 (tentative)                |
+| Exams             | Exam 1 on Monday, December 7 and final exam on Friday, December 18        |
 
 ### Sections and Meeting Times
 
@@ -103,7 +103,7 @@ The course has four problem sets and two exams. Problem sets assess the ability 
 
 ### Exams
 
-You will have the full class period for exams. Exam 1 is scheduled for **Monday, December 7** and covers regional foundations, measurement, spatial equilibrium, and hedonics. The cumulative final covers **Modules 1-8** and is tentatively scheduled for **Thursday, December 24**.
+You will have the full class period for exams. Exam 1 is scheduled for **Monday, December 7** and covers regional foundations, measurement, spatial equilibrium, and hedonics. The cumulative final is scheduled for **Friday, December 18** and covers **Modules 1-8**.
 
 ## Course Topics by Module
 

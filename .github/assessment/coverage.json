@@ -52,25 +52,34 @@
     "reviewed": "2da72b75bdac6c51",
     "parts": {
       "a": {"skill": "Calculate employment shares and national-benchmark LQs and distinguish jobs from specialization.", "slides": ["What does each sector contribute?", "What can employment tell a workforce planner?", "Deriving the location quotient", "Employment specialization in the Mekong Delta", "What can a LQ tell a planner?", "Calculate the two location quotients"]},
-      "b": {"skill": "Recalculate LQs with a provincial benchmark and interpret levels and rankings.", "gap": "The slides name both benchmarks, but students practice switching benchmarks and comparing district rankings only in the companion reader (p. 3).", "slides": ["Deriving the location quotient", "What can a LQ tell a planner?"]},
+      "b": {"skill": "Recalculate LQs with a provincial benchmark and interpret levels and rankings.", "gap": "Before the PS1 deadline the companion reader (p. 3) supplied the benchmark-switching practice. The midterm review now works through both benchmarks and the rankings after that deadline.", "slides": ["Deriving the location quotient", "What can a LQ tell a planner?"]},
       "c.1": {"skill": "Apply three five-year growth rates to the district's base-year manufacturing employment.", "slides": ["Shift shares", "Shift-share decomposition", "What gain would the national benchmarks imply for Valencia?", "Decompose employment and real output growth"]},
       "c.2": {"skill": "Calculate industry mix and regional shift and distinguish initial specialization from subsequent job growth.", "slides": ["Calculate the two location quotients", "Shift-share decomposition", "Industrial growth across Spain’s provinces", "Valencia’s industrial output grew more slowly than Spain’s", "Decompose employment and real output growth", "Would you pursue a logistics training program?"]}
     }
   },
   "PS2.1": {
     "module": "04",
-    "reviewed": "590fe7c1ea3f679f",
+    "reviewed": "b992fc904c999a99",
     "parts": {
       "1": {"skill": "Compare income after rent across towns, identify the incentive to move, and predict rent pressure in the destination.", "slides": ["02/From shipping goods to moving workers", "The value of living in each region", "Why would River’s rent discount shrink?"]},
       "2": {"skill": "Evaluate worker indifference and firm losses at an offered wage and a fixed rent.", "slides": ["The household indifference curve", "The firm zero-profit curve", "What if we start to the right of equilibrium?"]},
       "3": {"skill": "Use a worker's willingness to give up monthly earnings for cleaner air and the extra monthly rent to find the wage that makes two locations equally attractive.", "slides": ["The worker’s budget and preferences", "The household indifference curve", "Better park access shifts the household curve", "Defend a regional prediction"]},
       "4": {"skill": "Use equal relative prices and land-market clearing to infer population when land endowments differ.", "slides": ["What has to hold simultaneously?", "Defend a regional prediction"]},
       "5": {"skill": "Identify an amenity and productivity combination that supports higher rent at equal wages.", "slides": ["What has to hold simultaneously?", "What if an improvement benefits both sides?"]},
-      "6": {"skill": "Calculate the monthly rent premium from a distance difference at two commuting costs per kilometer.", "gap": "The deck mentions the commute premium. Reader pp. 3–4 derive the fixed-size premium from the intercept gap and show how to compare it at two costs per kilometer. The slides do not work through the two-cost calculation.", "slides": ["05/What can each market tell us?"]},
-      "7": {"skill": "Predict rent and construction responses to the same demand increase with elastic supply and a binding cap.", "gap": "The slides mention construction. Reader p. 4 works through the rent and construction responses where builders can add housing and where a cap binds.", "slides": ["05/What can each market tell us?"]},
-      "8": {"skill": "Fit the raw and log-area-adjusted Hanoi log asking-price models on the same listings and convert a road indicator coefficient to a percentage premium.", "gap": "The slides discuss varying controls. Reader pp. 12–13 fit raw and area-adjusted log-price models on the same Ames sales, then convert the central-air coefficient to a percentage. The slide deck does not demonstrate those fits.", "slides": ["05/What should we check when working with real data?"]},
-      "9": {"skill": "Restrict the Hanoi sample to areas with both road positions, add neighborhood fixed effects, and value a road premium in VND at a specified alley asking price.", "gap": "The school slides teach group intercepts and price premiums. Reader pp. 12–13 show the R workflow for selecting mixed neighborhoods, fitting their fixed effects and applying a premium to a baseline price. The slide deck does not work through the implementation.", "slides": ["05/What does a boundary fixed effect hold constant?", "05/How large is the school premium near a boundary?"]},
+      "6": {"skill": "Calculate the monthly rent premium from a distance difference at two commuting costs per kilometer.", "gap": "Module 5 reader pp. 3–4 works the fixed-size commute premium. The review slides work through the choice of space but do not compare fixed-size premiums at two travel costs.", "slides": ["05/What can each market tell us?", "05/How much space would the household choose?"]},
+      "7": {"skill": "Predict rent and construction responses to the same demand increase with elastic supply and a binding cap.", "slides": ["05/What can each market tell us?", "05/Where would a new library branch change rents most?"]},
+      "8": {"skill": "Fit the raw and log-area-adjusted Hanoi log asking-price models on the same listings and convert a road indicator coefficient to a percentage premium.", "gap": "The slides discuss varying controls. Reader pp. 12–13 fit raw and area-adjusted log-price models on the same Ames sales, then convert the central-air coefficient to a percentage. Sections 5 and 7 of the Hanoi R starter guide students through these fits and percent conversions. The deck itself does not demonstrate them.", "slides": ["05/What should we check when working with real data?"]},
+      "9": {"skill": "Restrict the Hanoi sample to areas with both road positions, add neighborhood fixed effects, and value a road premium in VND at a specified alley asking price.", "gap": "The school slides teach group intercepts and price premiums. Reader pp. 12–13 show the R workflow for selecting mixed neighborhoods, fitting their fixed effects and applying a premium to a baseline price. Section 6 of the Hanoi R starter guides students through these steps and distinguishes the price difference from the total. The slide deck does not work through the implementation.", "slides": ["05/What does a boundary fixed effect hold constant?", "05/How large is the school premium near a boundary?"]},
       "10": {"skill": "Distinguish a conditional road–alley asking-price premium from the causal sale-price effect of widening an alley.", "slides": ["05/Two listings in Fort Collins", "05/What does a boundary fixed effect hold constant?", "05/How do cleaner air and water affect housing values?", "05/What limits the conclusions we can draw?"]}
+    }
+  },
+  "PS2.2": {
+    "module": "04",
+    "reviewed": "7dc211c0fac8f474",
+    "parts": {
+      "a": {"skill": "Identify the initial equilibrium on a supplied wage–rent diagram and explain the equal prices, worker indifference, and firm break-even at the intersection.", "slides": ["The household indifference curve", "The firm zero-profit curve", "The intersection in River and Harbor"]},
+      "b": {"skill": "Trace a negative productivity shock from firm losses at old prices to a new intersection and explain both price gaps.", "slides": ["The productivity shock shifts the firm curve", "Solving the productivity shock", "Optional practice: a change in Harbor"]},
+      "c": {"skill": "Add a household disamenity to a productivity loss and distinguish the second adjustment from the cumulative rent and wage effects.", "slides": ["Better park access shifts the household curve", "What if an improvement benefits both sides?", "What if River also improves park access?"]}
     }
   },
   "PS3.1": {
@@ -100,7 +109,7 @@
   },
   "PS4.1": {
     "module": "07",
-    "reviewed": "8d1827f7ca07a574",
+    "reviewed": "38e01f572244029d",
     "parts": {
       "1": {"skill": "Explain how competition for workers can reduce the net production gain from an event.", "slides": ["Why use a computable general equilibrium model?", "How much did Melbourne’s Grand Prix add to Victoria’s economy?"]},
       "2": {"skill": "Select a same-period counterfactual for a regional investment.", "slides": ["What could a Pacific trade agreement change for Vietnam?", "What do these studies have in common?"]},
@@ -110,18 +119,18 @@
       "6": {"skill": "Compare wage offers using the value of each industry's marginal product of labor.", "slides": ["Who can pay the next worker more?"]},
       "7": {"skill": "Determine how a wage increase changes the slope and intercept of a fixed-cost line.", "slides": ["Firm's min cost", "Why does fish use more labor per boat?"]},
       "8": {"skill": "Explain why an additional boat is more productive as employment rises with a fixed fleet.", "slides": ["Why do boat rentals rise more than wages?"]},
-      "9": {"skill": "Use the sign of a supply-minus-demand gap to bracket the market-clearing labor allocation.", "slides": ["What does one labor guess tell us?", "Where does the fish gap cross zero?"]},
+      "9": {"skill": "Use the sign of a supply-minus-demand gap to bracket the market-clearing labor allocation.", "slides": ["What does one labor guess tell us?", "Where does the fish gap cross zero?", "Find the two crossings in R"]},
       "10": {"skill": "Infer entry into employment from net hiring across two industries and identify the labor closure.", "slides": ["How does the closure change fish production?", "Which CGE results can we compare with IO?"]},
       "11": {"skill": "Use rental differences to predict the direction and stopping point of capital reallocation.", "slides": ["How does the closure change fish production?", "How can capital mobility improve welfare?"]},
       "12": {"skill": "Value an output change at the benchmark price when both price and quantity change.", "slides": ["What are benchmark prices?"]},
       "13": {"skill": "Assess purchasing power by pricing the old basket at the new prices.", "slides": ["Can the household earn less and be better off?", "Why do economists measure welfare?"]},
       "14": {"skill": "Read compensating variation from the costs of two utility levels at the new prices.", "slides": ["How much income could the household give up (CV)?", "What is the gain at short-run prices (EV)?"]},
-      "15": {"skill": "Read equivalent variation from the costs of two utility levels at the old prices.", "slides": ["How do we calculate the cost of the same utility?", "What is the gain at short-run prices (EV)?"]},
-      "16": {"skill": "Subtract purchases between firms from combined gross sales to calculate value added.", "slides": ["Which CGE results can we compare with IO?", "What do the two industries buy from each other?"]},
-      "17": {"skill": "Compare input demand at fixed output under fixed coefficients and input substitution.", "slides": ["CGE version of the technical coefficients?"]},
-      "18": {"skill": "Calculate the change in fish available to households from changes in catch and restaurant use.", "slides": ["What has to clear when firms are buyers too?", "Who gets the extra fish after the show?"]},
-      "19": {"skill": "Compare take-home pay when a stated tax applies to only one industry's wages.", "slides": ["A. Tax fishing wages", "Wage tax effects at fixed prices", "Gross wages and take-home pay"]},
-      "20": {"skill": "Calculate how many fish two buyers can afford when only household purchases face a stated tax.", "slides": ["B. Tax household fish purchases", "The fish tax and the household budget line", "The fish consumption tax in R", "The fish consumption tax in the SAM"]},
+      "15": {"skill": "Read equivalent variation from the costs of two utility levels at the old prices.", "slides": ["How do we calculate the cost of the same utility?", "What is the gain at short-run prices (EV)?", "Equivalent variation at A’s prices", "Equivalent variation from switching taxes"]},
+      "16": {"skill": "Subtract purchases between firms from combined gross sales to calculate value added.", "slides": ["Which CGE results can we compare with IO?", "What do the two industries buy from each other?", "Full model with intermediate inputs"]},
+      "17": {"skill": "Compare input demand at fixed output under fixed coefficients and input substitution.", "slides": ["CGE version of the technical coefficients?", "Full model with intermediate inputs"]},
+      "18": {"skill": "Calculate the change in fish available to households from changes in catch and restaurant use.", "slides": ["What has to clear when firms are buyers too?", "Who gets the extra fish after the show?", "Consolidated model with intermediate inputs", "Graphical solution with intermediate inputs"]},
+      "19": {"skill": "Compare take-home pay when a stated tax applies to only one industry's wages.", "slides": ["A. Tax fishing wages", "Wage tax effects at fixed prices", "Gross wages and take-home pay", "Full model with taxes", "Consolidated model with taxes", "Graphical solution with taxes"]},
+      "20": {"skill": "Calculate how many fish two buyers can afford when only household purchases face a stated tax.", "slides": ["B. Tax household fish purchases", "The fish tax and the household budget line", "The fish consumption tax in R", "The fish consumption tax in the SAM", "Full model with taxes", "Consolidated model with taxes"]},
       "21": {"skill": "Recover the change in a household's spending share across two equilibria with different prices, quantities and incomes.", "slides": ["The cooking show changes tastes first", "Further adjustments", "How does the closure change fish production?"]},
       "22": {"skill": "Distinguish mobile from industry-specific equipment by comparing rental rates across sectors.", "slides": ["How does the closure change fish production?", "How can capital mobility improve welfare?"]},
       "23": {"skill": "Explain why moving workers out of a sector with fixed equipment can raise its wage offer at a constant output price.", "slides": ["Who can pay the next worker more?", "Why do boat rentals rise more than wages?", "The market clearing price"]},
@@ -131,10 +140,10 @@
   },
   "PS4.2": {
     "module": "07",
-    "reviewed": "8692b3510a19e1d9",
+    "reviewed": "a3bda758bece2e48",
     "parts": {
       "a": {"skill": "Apply new budget shares at the original prices and income and identify the shortage and surplus.", "slides": ["The cooking show changes tastes first", "Why does the price of fish rise?", "What does R return at the root?"]},
-      "b": {"skill": "Allocate the remaining workers, calculate supply minus demand for each trial, and verify that both goods markets clear.", "slides": ["The market clearing price", "What does one labor guess tell us?", "Where does the fish gap cross zero?", "What does R return at the root?"]},
+      "b": {"skill": "Allocate the remaining workers, calculate supply minus demand for each trial, and verify that both goods markets clear.", "slides": ["The market clearing price", "What does one labor guess tell us?", "Where does the fish gap cross zero?", "What does R return at the root?", "Markets and equilibrium conditions", "Full model", "Consolidate the model conditions", "Graphical solution"]},
       "c": {"skill": "Explain how a fixed workforce shifts between industries and decompose the initial shortage into higher production and lower desired purchases.", "slides": ["Who can pay the next worker more?", "Why does the price of fish rise?", "Further adjustments", "How does the closure change fish production?"]}
     }
   }

@@ -412,20 +412,20 @@ Start with the outer guesses. Opposite signs bracket a zero of this continuous g
 
 **Read the solution.** The root, 33.2738, measures workers. Pass it to `allocation()` to recover the fish price of 1.1660, wage of 0.5242, and household income of 105.114. Both firms and household agree on 31.552 fish and 68.324 units of the other good. Use the middle column of the table on p. 13 to explain why an affordable basket can still leave a market short.
 
-**Add suppliers first.** Run [CGE-intermediate.R](R/CGE-intermediate.R). Page 19 derives `linked_firm()`. At 33 workers, `wage_gap(1, 33)` is −0.0686 and `wage_gap(2, 33)` is +0.6306. Fishing can match the other wage at a price between one and two. At each labor guess this inner price search comes before the fish balance.
+**Add suppliers first.** Run [CGE-intermediate.R](R/CGE-intermediate.R). Page 19 derives `linked_firm()`. At each trial price, `firm_outcomes_at_price()` calls it for both firms. At 33 workers, `wage_gap(1, 33)` is −0.0686 and `wage_gap(2, 33)` is +0.6306. Fishing can match the other wage at a price between one and two. At each labor guess this inner price search comes before the fish balance.
 
 ```r
-wage_equalizing_fish_price(33)  # 1.10061
-input_gap(30, alpha_before)     # 0 at the new benchmark
-input_gap(30)                   # -5 after the show
-input_gap(33)                   # +0.486
+wage_equalizing_fish_price(33)          # 1.10061
+fish_gap_with_inputs(30, alpha_before)  # 0 at the new benchmark
+fish_gap_with_inputs(30)                # -5 after the show
+fish_gap_with_inputs(33)                # +0.486
 ```
 
-`input_gap()` subtracts the other firm’s purchases and private demand from gross fish output. At 32.721 workers the post-show gap reaches zero. The price is 1.091. Read `input_comparison` in pairs. Without intermediate inputs, the price rises from 1 to 1.166. The other firm can now free up fish as the price rises.
+`fish_gap_with_inputs()` subtracts both buyers’ orders from the catch, $Q_F-I_F-f$. A positive gap means unsold fish. A negative gap means a shortage. At 32.721 workers the post-show gap reaches zero. The price is 1.091. Read `input_comparison` in pairs. Without intermediate inputs, the price rises from 1 to 1.166. The other firm can now free up fish as the price rises.
 
 **A. Tax fishing wages.** In [CGE-tax.R](R/CGE-tax.R) section 2a, `trial_basket` holds prices and hiring fixed. The tax cuts fish demand by $0.35(2)/1.0909\approx0.642$ and other demand by $0.65(2)=1.30$. Government buys two other goods. The shortage is 0.70. Fishing now offers $2/32.721\approx0.0611$ less in take-home pay per worker.
 
-Replace the six numbered `stop()` calls in sections 2a–2b with your own R expressions. Test `net_wage_gap()` at the old price and allocation. The inner search equalizes take-home pay. The outer search finds where `payroll_gap()` is zero, leaving 30.783 workers in fishing.
+Replace the six numbered `stop()` calls in sections 2a–2b with your own R expressions. Test `net_wage_gap()` at the old price and allocation. The inner search equalizes take-home pay. The outer search varies fishing employment until `fish_gap_wage_tax()` reports zero unsold fish. The solution is 30.783 workers.
 
 **B. Tax household fish purchases.** Remove the wage tax. Section 2c reuses `input_allocation()` to match gross wages. Charge the household the tax-inclusive price. At the old allocation, `consumption_gap(input_labor)` gives 1.833 surplus fish. The new root is 31.658 workers.
 
@@ -623,6 +623,116 @@ e(p_A,U_B)&=Y_{d,B}\frac{P_A}{P_B}
 \mathrm{EV}_{A\to B}&=e(p_A,U_B)-e(p_A,U_A)\approx+0.0266.
 \end{aligned}$$
 
-**Interpret the sign.** Switching to B gives the household a gain worth 0.0266 units of Other per period at A’s prices. In section 2e, `ev_from_baskets` checks the result directly using $U=f^{0.35}o^{0.65}$. The household gives up a little fish and gains enough of the other good to prefer the new basket.
+**Read the [graph on slide 69](slides.html#/tax-ev-graph).** Shift A’s budget line outward until it touches $U_B$ at H. At A’s prices, 101.6120 buys 31.8970 fish and 66.0478 units of Other. H gives the same utility as B’s basket. Since $p_O=1$, the vertical gap between the parallel lines measures the gain of 0.0266 units of Other per period. The sketch enlarges this gap. In section 2e, `ev_from_baskets` checks the result using $U=f^{0.35}o^{0.65}$.
 
 **Would this ranking always hold?** Try changing `gov_other` from two to one in [CGE-tax.R](R/CGE-tax.R). Rerun section 2 and compare employment, tax rates and EV. A different technology or different preferences could change the size or the ranking of the effects.
+
+\newpage
+
+## 22. Two conditions determine the fish price and employment {#base-equilibrium}
+
+Return to the **base model** on pp. 11–13. Firms buy no intermediate inputs. The household buys all final output and spends $\alpha=0.35$ of its budget on fish after the show. There are no taxes. Prices and earnings use units of Other, so $p_O=1$.
+
+**What does the closure fix?** Place $L_F$ workers in Fishing. Full employment leaves $L_O=100-L_F$. Equipment stays in its industry, with $K_F=30$ and $K_O=70$. At each trial, use $Q_j=2L_jK_j/(L_j+K_j)$ to calculate both outputs. Workers can switch jobs, so the two wage offers must agree in equilibrium. Equipment rentals can differ.
+
+**Which price makes workers willing to stay?** The value of one more worker’s output determines each firm’s wage offer. Set the offers equal and solve for the fish price.
+
+$$w_F=p_F\mathrm{MP}_{L,F},\qquad w_O=\mathrm{MP}_{L,O},\qquad
+p_F=\frac{\mathrm{MP}_{L,O}}{\mathrm{MP}_{L,F}}.$$
+
+At 30 fishing workers both marginal products equal 0.5, so the price is one. The household earns 100 and wants 35 fish. Fishing produces 30. Equal wages still leave a shortage of five fish.
+
+**Which price lets the firms sell both outputs?** Allow the wage offers to differ while we test the goods markets. The firms pay all their revenue in wages and rentals, so $Y=p_FQ_F+Q_O$. To sell the entire catch, set household purchases $f=Q_F$ in the spending rule $p_F f=\alpha Y$.
+
+$$p_F Q_F=\alpha(p_F Q_F+Q_O),\qquad
+(1-\alpha)p_F Q_F=\alpha Q_O,\qquad
+p_F=\frac{\alpha}{1-\alpha}\frac{Q_O}{Q_F}.$$
+
+With the same crews, the price is now $(0.35/0.65)(70/30)=1.2564$. Income rises to 107.692. The household buys 30 fish and 70 units of Other. Fishing offers $1.2564(0.5)=0.6282$ per worker while Other offers 0.5000. Workers have a reason to move into Fishing.
+
+**Draw the two curves.** Put fishing employment on the horizontal axis and the fish price on the vertical axis. More fishing workers reduce the marginal product of labor in Fishing and raise it in Other. The price that matches wages rises. Meanwhile the output ratio $Q_O/Q_F$ falls, so the price that sells the catch falls.
+
+| Workers in Fishing | Workers in Other | Price for equal wages | Price to clear goods |
+|---:|---:|---:|---:|
+| 30.000 | 70.000 | 1.000 | 1.256 |
+| 33.274 | 66.726 | 1.166 | 1.166 |
+| 35.000 | 65.000 | 1.262 | 1.123 |
+
+**Check the crossing.** [CGE-base.R](R/CGE-base.R) follows the equal-wage curve and searches for $G_F=Q_F-f=0$. At the crossing the wage is 0.524 and the household buys 31.552 fish and 68.324 units of Other. Following the other curve and searching for $w_F-w_O=0$ gives the same allocation.
+
+**Try the slider.** On [Graphical solution](slides.html#/graphical-solution), match wages at 32.5 fishing workers. If the fleet falls short by 1.104 fish at a price of 1.125, what happens to Other? Subtract household spending from output value to get $p_F G_F+G_O=0$, where $G_O=Q_O-o$. Other has about $1.125(1.104)=1.242$ units left over. When the fish gap reaches zero, both markets clear.
+
+\newpage
+
+## 23. Firms buy inputs before they pay wages and rents {#inputs-equilibrium}
+
+Keep the post-show fish share $\alpha=0.35$. The same 100 workers can move, equipment stays in place and $p_O=1$. On [slides 56–58](slides.html#/inputs-full), conditions (1)–(8) keep their numbers from the base model. The new condition (9) determines how much each firm buys from the other.
+
+**From workers to gross output (1, 2, 9).** Try 35 workers in Fishing and 65 in Other. The original CES now gives $V_F=32.308$ and $V_O=67.407$. Each firm combines its $V$ with a purchased input $Z$. Fishing buys ice, $Z_F=I_O$. Other buys fish, $Z_O=I_F$. The subscript on $I$ names the good.
+
+At a trial fish price, use the rule from [p. 19](#ces-inputs) for both firms. Fishing spends a quarter of benchmark revenue on ice. Other spends an eighth on fish.
+
+$$\frac{I_O}{Q_F}=0.25\sqrt{p_F},\qquad
+\frac{I_F}{Q_O}=0.125\sqrt{1/p_F}.$$
+
+In [CGE-intermediate.R](R/CGE-intermediate.R), `linked_firm()` uses each ratio to find gross output and purchases. As the price of fish rises, Fishing wants more ice per fish and Other wants less fish per unit of output.
+
+**Match wages (3, 7).** Deduct the input bill from revenue. Each unit of $V_j$ earns $v_j=(p_jQ_j-p_{Z,j}Z_j)/V_j$. The firm offers $v_j\mathrm{MP}_{L,j}$ to a worker and $v_j\mathrm{MP}_{K,j}$ for equipment. A higher fish price raises the fleet’s wage offer but makes fish more expensive for Other. At $p_F=1.17212$ both firms offer 0.52510. The two orders now give the following quantities.
+
+| Good | Gross output | Purchased by the other firm | Available to households |
+|:---|---:|---:|---:|
+| Fish | 44.1730 | 8.7895 | 35.3835 |
+| Other | 76.1275 | 11.9559 | 64.1716 |
+
+**Test the fish market (4–6, 8).** Income equals the value of the last column. The household earns $Y=1.17212(35.3835)+64.1716\approx105.645$. It wants $0.35Y/p_F=31.546$ fish. The fleet has about $35.3835-31.5461=3.8374$ fish left. At 30 workers the shortage is five. Each time `uniroot()` tries another crew size, R repeats the price search before it tests fish sales.
+
+**Clear goods first.** On the [graph](slides.html#/inputs-graph), keep 35 workers and select **Clear goods**. To sell every fish, use $p_F(Q_F-I_F)=\alpha Y$. Substitute income from (4) and collect terms.
+
+$$p_F(Q_F-I_F)=\alpha[p_F(Q_F-I_F)+Q_O-I_O]
+\quad\Longrightarrow\quad
+p_F=\frac{\alpha}{1-\alpha}\frac{Q_O-I_O}{Q_F-I_F}.$$
+
+Both quantities on the right depend on price. Recalculate the firms’ orders as the price changes. At $p_F=1.042$, both goods sell but Other offers 0.535 per worker against 0.450 in Fishing. Workers prefer Other.
+
+**At the crossing**, 32.721 workers fish and the price is 1.091. Other buys 9.325 of the fleet’s 42.328 fish. The household buys the remaining 33.003. Compare the base model on p. 22. Fishing now employs fewer workers and supplies more fish to the household.
+
+\newpage
+
+## 24. Two taxes pay for the same government purchase {#tax-equilibrium}
+
+Start with the firms and households on p. 23. The government buys $G=2$ units of Other. Its budget **(10)** requires $T=p_O G=2$. The rate adjusts to collect exactly two. On [slides 59–61](slides.html#/tax-full), select one tax at a time. Keep $L_F=35$ to see what changes before any worker moves.
+
+**A. Tax fishing wages.** Only fishing workers pay the tax. Divide the government budget by fishing employment to find the payment per worker. Use that payment to match take-home wages **(7)**.
+
+$$\tau_L w_F L_F=2
+\quad\Longrightarrow\quad
+\tau_L w_F=\frac{2}{L_F}
+\quad\Longrightarrow\quad
+w_F-\frac{2}{L_F}=w_O.$$
+
+In [CGE-tax.R](R/CGE-tax.R), `net_wage_gap()` tests this condition. At $p_F=1.25945$ the fleet offers 0.57625. A worker keeps $0.57625-2/35\approx0.51910$, the wage in Other. The rate is $2/[35(0.57625)]\approx9.92\%$.
+
+Add the two gross payrolls and rents **(4)** to get $Y=108.77$. The household can spend $Y_d=106.77$ **(5)**. It wants $0.35Y_d/p_F=29.67$ fish **(6)**. After selling to Other, the fleet still has 36.21 fish. The surplus is 6.54 **(8)**.
+
+**B. Tax household fish purchases.** Remove the wage tax. Workers again compare gross wages. With 35 workers in Fishing, the price that matches wages returns to 1.17212 and income returns to 105.645. Other buys fish for 1.17212 each. The household pays $p_F^c=(1+\tau_C)p_F$.
+
+The household spends $0.35Y$ on fish, including tax **(5, 6)**. The government gets two **(10)**. Divide the tax by the amount producers receive from household sales to get the rate.
+
+$$p_F f=0.35Y-2,\qquad
+\tau_C=\frac{2}{0.35Y-2}\approx5.72\%,\qquad p_F^c\approx1.239.$$
+
+At that price the household buys 29.84 fish. About $35.38-29.84=5.54$ fish remain unsold. The household pays the tax in the price, so it still budgets the full $Y$.
+
+**Compare the curves.** At a fixed income, A reduces household payments to the fleet by $0.35(2)=0.70$. B reduces them by two. The dashed curve sets the value of fish available to households equal to what the fleet receives. Income and input purchases respond to each trial producer price.
+
+$$\text{A:}\quad p_F(Q_F-I_F)=0.35(Y-2)
+\qquad\qquad
+\text{B:}\quad p_F(Q_F-I_F)=0.35Y-2.$$
+
+| Case | Price for equal pay at 35 | Price to clear goods at 35 | Workers at crossing | Price at crossing |
+|:---|---:|---:|---:|---:|
+| No tax | 1.172 | 1.042 | 32.721 | 1.091 |
+| A | 1.259 | 1.022 | 30.783 | 1.115 |
+| B | 1.172 | 0.984 | 31.658 | 1.055 |
+
+**Check the result.** All prices in the table are producer prices. On the [tax graph](slides.html#/tax-graph), choose **Equilibrium** and switch from A to B. The fleet receives 1.055 while the household pays 1.117. Both budgets balance, so $p_F(Q_F-I_F-f)+(Q_O-I_O-o-G)=0$. When the fish gap vanishes, Other supplies exactly what firms, households and government buy.

@@ -23,7 +23,7 @@ This schedule is tentative. Additional handouts will accompany the relevant modu
 | Tue Dec 1  | **[Problem set review (PS 1)]({{ site.baseurl }}/problem-sets/#problem-set-1).** **[M4]** continues with housing supply and land-use constraints. | Brueckner §§2.5–2.8. | |
 | Wed Dec 2  | **[M5]:** Hedonic regressions and amenity capitalization. Use rent differences to interpret what households pay for quiet. | Brueckner §6.2 and Hall, Lawson, and Shia, ch. 5. | |
 | Thu Dec 3  | **[M4]** and **[M5]** practice. Compare the regional wage–rent prediction with the housing estimates and discuss how household sorting affects interpretation. | [M4]–[M5] notes. | |
-| Fri Dec 4  | **Full-session review for Exam 1 ([M1]–[M5]).**                                                                                                  | Review [M1]–[M5].                                  |                                                                     |
+| Fri Dec 4  | **Full-session review for Exam 1 ([M1]–[M5]).**                                                                                                  | [Review slides]({{ site.baseurl }}/modules/05-midterm-review/slides.html). |                                                                     |
 | Mon Dec 7  | **Exam 1: Regional foundations, spatial equilibrium, and hedonics ([M1]–[M5]).**                                                                 |                                                    | **[Problem Set 2]({{ site.baseurl }}/problem-sets/#problem-set-2)**                                                   |
 | Tue Dec 8  | **[Problem set review (PS 2)]({{ site.baseurl }}/problem-sets/#problem-set-2).** **[M6]:** Input-output accounting, the Leontief model, and regional multipliers.                                  | Schaffer ch. 4–5.                                  |                                                                     |
 | Wed Dec 9  | **[M6]**                                                                                                                                         | Schaffer ch. 6; supplied IO exercise.              |                                                                     |
@@ -32,9 +32,8 @@ This schedule is tentative. Additional handouts will accompany the relevant modu
 | Mon Dec 14 | **[M7]**: Regional CGE                                                                                                                           |                                                    | **Problem Set 3**                                                   |
 | Tue Dec 15 | **Problem set review (PS 3).** **[M7]**                                                                                                          |                                                    |                                                                     |
 | Wed Dec 16 | **[M7]**; **[M8]:** Regional policy evaluation, counterfactuals, opportunity costs, externalities, and distribution.                             | Hoover–Giarratani §12.2                            |                                                                     |
-| Thu Dec 17 | **[M8]**. Final-exam review. **[Problem Set 4]({{ site.baseurl }}/problem-sets/#problem-set-4)** is for practice only. No submission is required. | | |
-| Fri Dec 18 | **[M8] policy application.** Compare input-output and CGE results for a regional policy and discuss who gains, who bears the costs, and what evidence would change the recommendation. | [M7]–[M8] notes. | |
-| Thu Dec 24 | **Final exam: [M1]–[M8] (Cumulative).** Tentative date. | | |
+| Thu Dec 17 | **[M8] policy application and final-exam review.** Compare input-output and CGE results for a regional policy and discuss who gains, who bears the costs, and what evidence would change the recommendation. **[Problem Set 4]({{ site.baseurl }}/problem-sets/#problem-set-4)** is for practice only. No submission is required. | [M7]–[M8] notes. | |
+| Fri Dec 18 | **Final exam covering [M1]–[M8] (cumulative).** | | |
 
 </div>
 

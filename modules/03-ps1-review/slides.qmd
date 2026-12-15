@@ -1,0 +1,172 @@
+---
+title: "Problem Set 1 walkthrough"
+subtitle: "Location and Regional Structure"
+author: "ECON 463 · Regional Economics"
+format:
+  revealjs:
+    theme: [simple, ../02-growth/assets/slides.scss]
+    width: 1280
+    height: 720
+    margin: 0.08
+    center: false
+    slide-number: c/t
+    transition: none
+    navigation-mode: linear
+    controls: false
+    progress: true
+    embed-resources: true
+    slide-level: 2
+    include-in-header:
+      text: |
+        <style>
+        .reveal .slide > .worked { border-left: 4px solid #176b87; padding-left: .65em; margin-top: .5em; }
+        .reveal .worked p { margin: .24em 0; }
+        .reveal .slide table { margin: .4em 0; }
+        .reveal .slide td, .reveal .slide th { padding: .17em .65em; }
+        .reveal .payment-map { display: block; width: 100%; max-height: 365px; }
+        #payments .both-districts { display: none; }
+        </style>
+        <script>
+        // Project worked steps from the classroom notes as ordinary Reveal fragments.
+        document.addEventListener("DOMContentLoaded", function () {
+          for (const notes of document.querySelectorAll(".slides section > aside.notes")) {
+            for (const worked of notes.querySelectorAll(".worked")) {
+              const step = worked.cloneNode(true);
+              step.classList.add("fragment");
+              notes.before(step);
+            }
+          }
+          if (window.Reveal && Reveal.isReady()) Reveal.sync();
+        });
+        </script>
+---
+
+## Site choice, resident income, and manufacturing jobs
+
+1. **Where should the factory locate?** Compare the cost of filling the same order at two sites in northern Vietnam.
+2. **Who earns income from an outside order?** Follow the payments across district boundaries.
+3. **Which district specializes in manufacturing?** Compare job shares, then ask where manufacturing employment grew faster.
+
+
+## 1(a) Which site is more profitable?
+
+At either site, the factory sells 1,000 units a month at the same price. How much more profit could it earn at its preferred site?
+
+| Monthly cost (CU) | Site A · cluster | Site B · junction |
+|:--|--:|--:|
+| Production | 40,000 | 44,000 |
+| Land and premises | 8,000 | 4,000 |
+| Inbound freight | 2,000 | 4,000 |
+| Outbound freight | 6,000 | 7,000 |
+
+
+## 1(b) Why might a cluster lower production costs?
+
+The World Bank describes industrial parks near Hanoi and Hai Phong. How could a factory in that setting produce the same 1,000 units more cheaply?
+
+
+## 1(c) What does a 40% freight cut change?
+
+The road cuts both freight bills at B. A's costs stay fixed. Which part of B's monthly bill should receive the 40% reduction?
+
+
+## 1(c) What freight saving makes the sites equally attractive?
+
+Let **r** be the fraction of B's original freight bill that the road saves. How large must the saving be to make the two sites equally profitable?
+
+
+## 1(d) Would an expressway create a cluster?
+
+The report finds industrial parks near transport corridors and near other parks. A policymaker treats that pattern as proof that a new road will create a productive cluster. What else could explain the pattern?
+
+
+## 2(a) Who pays whom? {#payments}
+
+The factory opens. A buyer in another province places an extra order. Sketch each payment from payer to recipient. Who belongs inside the factory district?
+
+
+## 2(b) How can the repair shop gain from exports?
+
+The repair shop sells only to customers in its own district. Which transaction brings new demand into the district? Why does the shop get more business?
+
+
+## 2(c) What changes with a wider boundary? {#boundaries}
+
+Draw a dashed line around the factory district and the commuters' home district together. Which payment now stays inside? Which still leaves?
+
+
+## 2(d.1) How much of each order becomes resident income?
+
+Return to the **factory district**. Its shop can supply 30 repair hours. The 9,000 CU order needs 30 hours. The 12,000 CU order needs 40.
+
+| Factory payment (CU) | 9,000 CU order | 12,000 CU order |
+|:--|--:|--:|
+| District residents' wages | 1,800 | 2,400 |
+| Commuters' wages | 1,200 | 1,600 |
+| Imported components | 3,600 | 4,800 |
+| District repair shop | 2,400 | 2,400 |
+| Outside repair crew | 0 | 800 |
+
+The district shop spends 25% of its fee on outside parts. Which payments become district household income before households spend anything?
+
+
+## 2(d.1) How much of the repair fee stays?
+
+Under either order the district shop earns **2,400 CU**. What does it mean, in CU, for the shop to spend one quarter on outside parts?
+
+
+## 2(d.2) How much of 100 CU comes back as income?
+
+Households spend **75%** of new income at district businesses. For each **3 CU** those businesses receive, **1 CU** buys outside inputs and **2 CU** pays district residents.
+
+
+## 2(d.2) Which order generates more district income?
+
+Apply the multiplier to **first-round resident income**. Then put the orders on equal footing by expressing total district income per 100 CU of sales.
+
+
+## 3(a) Where does manufacturing play the larger role?
+
+Jobs are counted at the workplace. For each place, divide manufacturing jobs by all jobs. For each district's location quotient (LQ), divide its share by the country's share.
+
+| Area | Manufacturing jobs | All jobs |
+|:--|--:|--:|
+| Port | 9,000 | 50,000 |
+| Hill | 4,500 | 15,000 |
+| Country | 2,000,000 | 10,000,000 |
+
+
+## 3(b) Can Hill be above one benchmark and below another?
+
+The province has **72,000 manufacturing jobs out of 200,000 jobs**. Keep both district shares fixed. What changes when the province replaces the country in the denominator?
+
+
+## 3(c.1) How fast did employment grow?
+
+Compute each five-year growth rate as **(later jobs − starting jobs) / starting jobs**.
+
+| Employment series | Base year | Five years later |
+|:--|--:|--:|
+| Country, all industries | 10,000,000 | 10,500,000 |
+| Country, manufacturing | 2,000,000 | 2,160,000 |
+| Port, manufacturing | 9,000 | 9,900 |
+| Hill, manufacturing | 4,500 | 4,770 |
+
+
+## 3(c.1) How many jobs does each rate imply?
+
+Use the **same base-year manufacturing employment** for every row. Port starts with 9,000 jobs and Hill with 4,500. How many jobs would each gain under each benchmark?
+
+
+## 3(c.2) Did the more specialized district grow faster?
+
+**Industry mix** compares the two national benchmarks. **Regional shift** compares observed job growth with the national manufacturing benchmark.
+
+
+## One more comparison
+
+How do the answers change under these assumptions?
+
+1. **Site choice.** Suppose B's road saves only 20% of its freight bill. Where does the factory locate?
+2. **Resident income.** Suppose the district shop can now supply all 40 hours at the same hourly fee. Its 25% imported-parts share still applies. How much more total district income does the larger order generate than it did before?
+3. **Specialization.** Suppose the benchmark manufacturing share is 25%. Where do Hill and Port rank relative to it?
