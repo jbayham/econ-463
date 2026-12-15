@@ -17,10 +17,10 @@ gov_other <- 2
 # 2a. Case A: tax only wages earned in fishing ----
 # At the old prices, hold the two firms' gross payments fixed for a moment.
 # Which part of household income is taxed? How does the private basket change?
-old_payroll <- with_inputs[["wage"]] * input_labor
-trial_rate <- gov_other / old_payroll
-trial_budget <- with_inputs[["income"]] - trial_rate * old_payroll
-trial_basket <- purchases(alpha_after, trial_budget, with_inputs[["fish_price"]])
+old_payroll <- with_inputs[["wage"]] * input_labor #fish sector
+trial_rate <- gov_other / old_payroll #the tax rate needed to cover gov expenditures
+trial_budget <- with_inputs[["income"]] - trial_rate * old_payroll #disposable income
+trial_basket <- purchases(alpha_after, trial_budget, with_inputs[["fish_price"]]) #consumption given disposable income
 print(round(c(fishing_payroll = old_payroll,
               rate = trial_rate,
               disposable = trial_budget,
