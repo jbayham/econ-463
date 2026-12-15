@@ -46,7 +46,14 @@ format:
         .reveal .teaching-sam tr > :last-child { border-left:2px solid #254657; }
         .reveal .teaching-sam td:has(.input-payment) { background:#fbe9d9; color:#8a3912; }
         .reveal .teaching-sam td:has(.new-payment) { background:#d9efee; color:#005853; }
-        .reveal .expanded-sam table { font-size:.73em; }
+        .reveal .sam-pair .column > p { margin:.3em 0; font-size:.87em; color:#123d51; }
+        .reveal .sam-pair table { font-size:.58em; table-layout:fixed; }
+        .reveal .sam-pair :is(th,td) { box-sizing:border-box; padding:.36em .18em; white-space:nowrap; }
+        .reveal .sam-pair tr > :first-child { width:14.4%; }
+        .reveal .sam-pair tr > :is(:nth-child(2),:nth-child(5)) { width:12.6%; }
+        .reveal .sam-pair tr > :nth-child(7) { width:9.8%; }
+        .reveal .sam-pair tr > :is(:nth-child(6),:last-child) { width:13.9%; }
+        .reveal .sam-pair tbody tr:nth-child(-n+2) td:last-child { background:#deedf7; color:#123d51; }
         .reveal .trade-sam table { font-size:.69em; }
         .reveal .cell figure { margin:0; }
         .reveal .cell figure img { margin:0; }
@@ -1094,16 +1101,32 @@ The outer search still clears fish.
 
 ## The fishing wage tax in the SAM
 
-The **Labor** account collects both payrolls. Only the **17.317** paid by Fishing is taxable.
+Both SAMs use the post-show preferences and include intermediate inputs. The **blue totals** show gross sales in units of Other at each scenario’s prices.
 
-::: {.teaching-sam .expanded-sam}
+:::::: {.columns .teaching-sam .sam-pair}
+::::: {.column width="50%"}
+
+**No tax**
+
+```{r}
+#| label: wage-tax-starting-sam
+show_teaching_sam(inputs_sam, compare = TRUE)
+```
+
+:::::
+::::: {.column width="50%"}
+
+**A. Tax on fishing wages**
+
 ```{r}
 #| label: fishing-wage-tax-sam
-show_teaching_sam(fish_wage_sam)
+show_teaching_sam(fish_wage_sam, compare = TRUE)
 ```
-:::
 
-Labor sends **2** to Government and **49.759** to the household. Government spends the two on Other.
+:::::
+::::::
+
+Fish output falls from **42.328 to 41.231**. A higher price limits the revenue loss to **0.205**. Labor pays **2** in tax, which the government spends on Other.
 
 
 ## B. Tax household fish purchases
@@ -1254,16 +1277,32 @@ The household pays **1.117** per fish. The producer keeps **1.055**. The tax rat
 
 ## The fish consumption tax in the SAM
 
-Read down **Household**. Its fish spending splits into **33.592** for Fishing and **2** for Government.
+Both SAMs use the post-show preferences and include intermediate inputs. The **blue totals** show gross sales in units of Other at each scenario’s prices.
 
-::: {.teaching-sam .expanded-sam}
+:::::: {.columns .teaching-sam .sam-pair}
+::::: {.column width="50%"}
+
+**No tax**
+
+```{r}
+#| label: consumption-tax-starting-sam
+show_teaching_sam(inputs_sam, compare = TRUE)
+```
+
+:::::
+::::: {.column width="50%"}
+
+**B. Tax on household fish purchases**
+
 ```{r}
 #| label: household-fish-tax-sam
-show_teaching_sam(consumption_sam)
+show_teaching_sam(consumption_sam, compare = TRUE)
 ```
-:::
 
-Fishing also sells **10.107** to the other firm. Why is that sale outside the tax base?
+:::::
+::::::
+
+Fish output falls from **42.328 to 41.435**. The producer price also falls, so revenue drops by **2.477**. The household pays **33.592** to Fishing and **2** in tax.
 
 
 ## Fishing employment under each tax

@@ -17,7 +17,12 @@ micro_axes <- function(xlim, ylim, xlab, ylab, xticks, yticks) {
 
 # Display the solved SAM in the same account order at each stage. The first
 # two rows and columns are industries. Keep their diagonal zeros visible.
-show_teaching_sam <- function(payments, digits = 3) {
+show_teaching_sam <- function(payments, digits = 3, compare = FALSE) {
+  # Keep the government account in the same position on both sides of the
+  # comparison. The no-tax economy has no government receipts or purchases.
+  if (compare && !("Government" %in% rownames(payments))) {
+    payments <- rbind(cbind(payments, Government = 0), Government = 0)
+  }
   totals <- sam_totals(payments)
   cells <- matrix(sprintf("%.*f", digits, totals), nrow(totals), dimnames = dimnames(totals))
   cells[is.na(totals) | totals == 0] <- ""
@@ -37,8 +42,20 @@ show_teaching_sam <- function(payments, digits = 3) {
       cells[i, j] <- paste0('<span class="new-payment"><strong>', cells[i, j], '</strong></span>')
     }
   }
+  corner <- "Recipient ↓<br>Payer →"
+  if (compare) {
+    if (totals["Government", "Total"] == 0) {
+      cells["Government", "Total"] <- cells["Total", "Government"] <- "0"
+    }
+    # Match the compact account labels in the reader, p. 20.
+    labels <- rownames(cells)
+    labels[labels == "Household"] <- "HH"
+    labels[labels == "Government"] <- "Gov."
+    dimnames(cells) <- list(labels, labels)
+    corner <- "Account"
+  }
   knitr::kable(cbind(rownames(cells), cells), row.names = FALSE, format = "html",
-               col.names = c("Recipient ↓<br>Payer →", colnames(cells)),
+               col.names = c(corner, colnames(cells)),
                align = c("l", rep("r", ncol(cells))), escape = FALSE)
 }
 

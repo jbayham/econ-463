@@ -1257,7 +1257,14 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 .reveal .teaching-sam tr > :last-child { border-left:2px solid #254657; }
 .reveal .teaching-sam td:has(.input-payment) { background:#fbe9d9; color:#8a3912; }
 .reveal .teaching-sam td:has(.new-payment) { background:#d9efee; color:#005853; }
-.reveal .expanded-sam table { font-size:.73em; }
+.reveal .sam-pair .column > p { margin:.3em 0; font-size:.87em; color:#123d51; }
+.reveal .sam-pair table { font-size:.58em; table-layout:fixed; }
+.reveal .sam-pair :is(th,td) { box-sizing:border-box; padding:.36em .18em; white-space:nowrap; }
+.reveal .sam-pair tr > :first-child { width:14.4%; }
+.reveal .sam-pair tr > :is(:nth-child(2),:nth-child(5)) { width:12.6%; }
+.reveal .sam-pair tr > :nth-child(7) { width:9.8%; }
+.reveal .sam-pair tr > :is(:nth-child(6),:last-child) { width:13.9%; }
+.reveal .sam-pair tbody tr:nth-child(-n+2) td:last-child { background:#deedf7; color:#123d51; }
 .reveal .trade-sam table { font-size:.69em; }
 .reveal .cell figure { margin:0; }
 .reveal .cell figure img { margin:0; }
@@ -2460,31 +2467,116 @@ Q(V,Z)=A\left[\frac{a}{V}+\frac{1-a}{Z}\right]^{-1}.\]</span></p>
 </section>
 <section id="the-fishing-wage-tax-in-the-sam" class="slide level2">
 <h2>The fishing wage tax in the SAM</h2>
-<p>The <strong>Labor</strong> account collects both payrolls. Only the <strong>17.317</strong> paid by Fishing is taxable.</p>
-<div class="teaching-sam expanded-sam">
+<p>Both SAMs use the post-show preferences and include intermediate inputs. The <strong>blue totals</strong> show gross sales in units of Other at each scenario’s prices.</p>
+<div class="columns teaching-sam sam-pair">
+<div class="column" style="width:50%;">
+<p><strong>No tax</strong></p>
 <div class="cell">
 <div class="cell-output-display">
 <table data-quarto-postprocess="true">
-<colgroup>
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Recipient ↓<br>
-Payer →</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Account</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Fishing</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Other</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Labor</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Capital</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Household</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Government</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">HH</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Gov.</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fishing</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="input-payment"><strong>10.173</strong></span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">36.004</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">46.176</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: right;"><span class="input-payment"><strong>11.053</strong></span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">66.864</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">77.916</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Labor</td>
+<td style="text-align: right;">16.800</td>
+<td style="text-align: right;">34.543</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">51.343</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Capital</td>
+<td style="text-align: right;">18.324</td>
+<td style="text-align: right;">33.200</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">51.524</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HH</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">51.343</td>
+<td style="text-align: right;">51.524</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">102.867</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gov.</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">46.176</td>
+<td style="text-align: right;">77.916</td>
+<td style="text-align: right;">51.343</td>
+<td style="text-align: right;">51.524</td>
+<td style="text-align: right;">102.867</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p><strong>A. Tax on fishing wages</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<table data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Account</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Fishing</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Other</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Labor</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Capital</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">HH</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Gov.</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Total</th>
 </tr>
 </thead>
@@ -2530,7 +2622,7 @@ Payer →</th>
 <td style="text-align: right;">51.826</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Household</td>
+<td style="text-align: left;">HH</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;">49.759</td>
@@ -2540,7 +2632,7 @@ Payer →</th>
 <td style="text-align: right;">101.585</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Government</td>
+<td style="text-align: left;">Gov.</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"><span class="new-payment"><strong>2.000</strong></span></td>
@@ -2566,7 +2658,8 @@ Payer →</th>
 </div>
 </div>
 </div>
-<p>Labor sends <strong>2</strong> to Government and <strong>49.759</strong> to the household. Government spends the two on Other.</p>
+</div>
+<p>Fish output falls from <strong>42.328 to 41.231</strong>. A higher price limits the revenue loss to <strong>0.205</strong>. Labor pays <strong>2</strong> in tax, which the government spends on Other.</p>
 
 </section>
 <section id="b.-tax-household-fish-purchases" class="slide level2">
@@ -2669,31 +2762,116 @@ B    1.05464        1.11743          0.05954</code></pre>
 </section>
 <section id="the-fish-consumption-tax-in-the-sam" class="slide level2">
 <h2>The fish consumption tax in the SAM</h2>
-<p>Read down <strong>Household</strong>. Its fish spending splits into <strong>33.592</strong> for Fishing and <strong>2</strong> for Government.</p>
-<div class="teaching-sam expanded-sam">
+<p>Both SAMs use the post-show preferences and include intermediate inputs. The <strong>blue totals</strong> show gross sales in units of Other at each scenario’s prices.</p>
+<div class="columns teaching-sam sam-pair">
+<div class="column" style="width:50%;">
+<p><strong>No tax</strong></p>
 <div class="cell">
 <div class="cell-output-display">
 <table data-quarto-postprocess="true">
-<colgroup>
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-<col style="width: 12%">
-</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Recipient ↓<br>
-Payer →</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Account</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Fishing</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Other</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Labor</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Capital</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Household</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Government</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">HH</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Gov.</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fishing</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><span class="input-payment"><strong>10.173</strong></span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">36.004</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">46.176</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: right;"><span class="input-payment"><strong>11.053</strong></span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">66.864</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">77.916</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Labor</td>
+<td style="text-align: right;">16.800</td>
+<td style="text-align: right;">34.543</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">51.343</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Capital</td>
+<td style="text-align: right;">18.324</td>
+<td style="text-align: right;">33.200</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">51.524</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HH</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">51.343</td>
+<td style="text-align: right;">51.524</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">102.867</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gov.</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">46.176</td>
+<td style="text-align: right;">77.916</td>
+<td style="text-align: right;">51.343</td>
+<td style="text-align: right;">51.524</td>
+<td style="text-align: right;">102.867</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+
+
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p><strong>B. Tax on household fish purchases</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<table data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Account</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Fishing</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Other</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Labor</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Capital</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">HH</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Gov.</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Total</th>
 </tr>
 </thead>
@@ -2739,7 +2917,7 @@ Payer →</th>
 <td style="text-align: right;">50.879</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Household</td>
+<td style="text-align: left;">HH</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;">50.812</td>
@@ -2749,7 +2927,7 @@ Payer →</th>
 <td style="text-align: right;">101.691</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Government</td>
+<td style="text-align: left;">Gov.</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
@@ -2775,7 +2953,8 @@ Payer →</th>
 </div>
 </div>
 </div>
-<p>Fishing also sells <strong>10.107</strong> to the other firm. Why is that sale outside the tax base?</p>
+</div>
+<p>Fish output falls from <strong>42.328 to 41.435</strong>. The producer price also falls, so revenue drops by <strong>2.477</strong>. The household pays <strong>33.592</strong> to Fishing and <strong>2</strong> in tax.</p>
 
 </section>
 <section id="fishing-employment-under-each-tax" class="slide level2">
