@@ -1251,9 +1251,8 @@ Object.defineProperty(e,"__esModule",{value:!0}),e.mhchemParser=void 0;var r=fun
 .reveal .ledger table tr > :first-child { font-weight:600; }
 .reveal :is(#the-big-picture,#agenda) table :is(th,td) { padding:.35em .35em; }
 .reveal .base-system table :is(th,td) { padding:.29em .4em; }
-.reveal .base-steps { font-size:.74em; font-variant-numeric:tabular-nums; }
-.reveal .base-steps .step > p { display:grid; grid-template-columns:29% 46% 25%; align-items:center; margin:0; padding:.38em 0; border-bottom:1px solid #94adb6; }
-.reveal .base-steps .trial { text-align:right; }
+.reveal .base-steps { font-size:.78em; font-variant-numeric:tabular-nums; }
+.reveal .base-steps .step > p { display:grid; grid-template-columns:37% 63%; align-items:center; margin:0; padding:.34em 0; border-bottom:1px solid #94adb6; }
 .reveal .base-steps .step-head > p { color:#123d51; font-weight:bold; border-bottom:2px solid #254657; }
 .reveal .base-steps .refs { font-weight:bold; }
 .reveal .wage-line { color:#176b87; }
@@ -2790,30 +2789,30 @@ Q(V,Z)=A\left[\frac{a}{V}+\frac{1-a}{Z}\right]^{-1}.\]</span></p>
 </tbody>
 </table>
 </div>
-<p>With constant returns and competition, firms earn zero profit. All revenue goes to the household as wages and rentals, so <span class="math inline">\(Y=p_FQ_F+Q_O\)</span>.</p>
+<p>With constant returns and competition, firms earn zero profit. All revenue goes to the household as wages and rentals.</p>
 
 </section>
 <section id="consolidated-model" class="slide level2">
 <h2>Consolidate the model conditions</h2>
-<p>In <a href="R/CGE-base.R">CGE-base.R</a>, follow <code>allocation(35, alpha_after)</code> through one trial.</p>
+<p>For each guess of <span class="math inline">\(L_F\)</span>, follow <code>allocation()</code> in <a href="R/CGE-base.R">CGE-base.R</a>.</p>
 <div class="base-steps">
 <div class="step step-head">
-<p><span class="refs">Full model conditions</span> <span class="formula">Calculation in R</span> <span class="trial">Trial with <span class="math inline">\(L_F=35\)</span></span></p>
+<p><span class="refs">Full model conditions</span> <span class="formula">Calculation in R</span></p>
 </div>
 <div class="step">
-<p><span class="refs">(1, 2) Closure and output</span> <span class="formula"><span class="math inline">\(L_O=100-L_F,\quad Q_j=V(L_j,K_j)\)</span></span> <span class="trial"><span class="math inline">\(L_O=65,\ Q_F=32.31\)</span></span></p>
+<p><span class="refs">(1, 2) Closure and output</span> <span class="formula"><span class="math inline">\(L_O=100-L_F,\quad Q_j=V(L_j,K_j)\)</span></span></p>
 </div>
 <div class="step fragment">
-<p><span class="refs wage-line">(1, 3, 7) Match wages</span> <span class="formula"><span class="math inline">\(w=\mathrm{MP}_{L,O},\quad p_F=w/\mathrm{MP}_{L,F}\)</span></span> <span class="trial"><span class="math inline">\(w=0.538,\ p_F=1.262\)</span></span></p>
+<p><span class="refs wage-line">(1, 3, 7) Match wages</span> <span class="formula"><span class="math inline">\(w=\mathrm{MP}_{L,O},\quad p_F=w/\mathrm{MP}_{L,F}\)</span></span></p>
 </div>
 <div class="step fragment">
-<p><span class="refs">(1, 3, 4) Rentals and income</span> <span class="formula"><span class="math inline">\(r_j=p_j\mathrm{MP}_{K,j},\quad Y=100w+30r_F+70r_O\)</span></span> <span class="trial"><span class="math inline">\(Y=108.18\)</span></span></p>
+<p><span class="refs">(1, 3, 4) Rentals and income</span> <span class="formula"><span class="math inline">\(r_j=p_j\mathrm{MP}_{K,j},\quad Y=100w+30r_F+70r_O\)</span></span></p>
 </div>
 <div class="step fragment">
-<p><span class="refs">(5, 6) Household choice</span> <span class="formula"><code>purchases()</code> gives <span class="math inline">\(f=0.35Y/p_F,\ o=0.65Y\)</span></span> <span class="trial"><span class="math inline">\(f=30.00,\ o=70.32\)</span></span></p>
+<p><span class="refs">(5, 6) Household choice</span> <span class="formula"><code>purchases()</code> gives <span class="math inline">\(f=0.35Y/p_F,\ o=0.65Y\)</span></span></p>
 </div>
 <div class="step fragment">
-<p><span class="refs goods-line">(8) Test the fish market</span> <span class="formula"><code>fish_gap()</code> returns <span class="math inline">\(Q_F-f\)</span></span> <span class="trial"><span class="math inline">\(32.31-30.00=+2.31\)</span></span></p>
+<p><span class="refs goods-line">(8) Test the fish market</span> <span class="formula"><code>fish_gap()</code> returns <span class="math inline">\(Q_F-f\)</span></span></p>
 </div>
 </div>
 <div class="fragment">
@@ -3123,32 +3122,32 @@ background:#fff;border:2px solid #78909c;color:#123d51;border-radius:5px}
 <section id="inputs-consolidated" class="slide level2">
 <h2>Consolidated model with intermediate inputs</h2>
 <div class="model-cue">
-<p>Run <code>input_allocation(35)</code> in <a href="R/CGE-intermediate.R">CGE-intermediate.R</a>. <span class="change-key">Shaded steps</span> account for inputs.</p>
+<p>Follow <code>input_allocation()</code> in <a href="R/CGE-intermediate.R">CGE-intermediate.R</a>. <span class="change-key">Shaded steps</span> account for inputs.</p>
 </div>
 <div class="base-steps extended-steps">
 <div class="step step-head">
-<p><span class="refs">Full model conditions</span> <span class="formula">Calculation in R</span> <span class="trial">Trial with <span class="math inline">\(L_F=35\)</span></span></p>
+<p><span class="refs">Full model conditions</span> <span class="formula">Calculation in R</span></p>
 </div>
 <div class="step changed">
-<p><span class="refs">(1, 2) Labor and capital</span> <span class="formula"><span class="math inline">\(L_O=100-L_F,\quad V_j=V(L_j,K_j)\)</span></span> <span class="trial"><span class="math inline">\(L_O=65,\ V_F=32.31\)</span></span></p>
+<p><span class="refs">(1, 2) Labor and capital</span> <span class="formula"><span class="math inline">\(L_O=100-L_F,\quad V_j=V(L_j,K_j)\)</span></span></p>
 </div>
 <div class="step fragment changed">
-<p><span class="refs">(2, 3, 9) Firms buy inputs</span> <span class="formula"><code>linked_firm()</code> finds <span class="math inline">\(Q_j,Z_j,w_j,r_j\)</span> at each <span class="math inline">\(p_F\)</span></span> <span class="trial"><span class="math inline">\(b_F=0.25,\ b_O=0.125\)</span></span></p>
+<p><span class="refs">(2, 3, 9) Firms buy inputs</span> <span class="formula"><code>linked_firm()</code> finds <span class="math inline">\(Q_j,Z_j,w_j,r_j\)</span> using <span class="math inline">\(b_F=0.25,\ b_O=0.125\)</span></span></p>
 </div>
 <div class="step fragment changed">
-<p><span class="refs wage-line">(3, 7) Match wages</span> <span class="formula"><code>wage_gap()</code> tests <span class="math inline">\(w_F-w_O\)</span> as <span class="math inline">\(p_F\)</span> varies</span> <span class="trial"><span class="math inline">\(w=0.525,\ p_F=1.172\)</span></span></p>
+<p><span class="refs wage-line">(3, 7) Match wages</span> <span class="formula"><code>wage_gap()</code> tests <span class="math inline">\(w_F-w_O\)</span> as <span class="math inline">\(p_F\)</span> varies</span></p>
 </div>
 <div class="step fragment">
-<p><span class="refs">(1, 3, 4) Rentals and income</span> <span class="formula"><span class="math inline">\(Y=100w+30r_F+70r_O\)</span></span> <span class="trial"><span class="math inline">\(Y=105.65\)</span></span></p>
+<p><span class="refs">(1, 3, 4) Rentals and income</span> <span class="formula"><span class="math inline">\(Y=100w+30r_F+70r_O\)</span></span></p>
 </div>
 <div class="step fragment">
-<p><span class="refs">(5, 6) Household choice</span> <span class="formula"><code>purchases()</code> gives <span class="math inline">\(f=0.35Y/p_F,\ o=0.65Y\)</span></span> <span class="trial"><span class="math inline">\(f=31.546,\ o=68.669\)</span></span></p>
+<p><span class="refs">(5, 6) Household choice</span> <span class="formula"><code>purchases()</code> gives <span class="math inline">\(f=0.35Y/p_F,\ o=0.65Y\)</span></span></p>
 </div>
 <div class="step fragment changed">
-<p><span class="refs">(2, 8, 9) Fish available</span> <span class="formula"><span class="math inline">\(Q_F-I_F\)</span> is the catch less sales to Other</span> <span class="trial"><span class="math inline">\(44.173-8.790=35.383\)</span></span></p>
+<p><span class="refs">(2, 8, 9) Fish available</span> <span class="formula"><span class="math inline">\(Q_F-I_F\)</span> is the catch less sales to Other</span></p>
 </div>
 <div class="step fragment changed">
-<p><span class="refs goods-line">(8) Test the fish market</span> <span class="formula"><code>fish_gap_with_inputs()</code> returns <span class="math inline">\(Q_F-I_F-f\)</span></span> <span class="trial"><span class="math inline">\(35.383-31.546=+3.837\)</span></span></p>
+<p><span class="refs goods-line">(8) Test the fish market</span> <span class="formula"><code>fish_gap_with_inputs()</code> returns <span class="math inline">\(Q_F-I_F-f\)</span></span></p>
 </div>
 </div>
 <div class="model-cue fragment">
@@ -3476,29 +3475,29 @@ A. Fishing wages
 <button type="button" data-fish-tax="B" aria-pressed="false">
 B. Household fish purchases
 </button>
-<p><span class="case-a"><code>fish_wage_allocation(35)</code> in <a href="R/CGE-tax.R">CGE-tax.R</a></span> <span class="case-b"><code>consumption_allocation(35)</code> in <a href="R/CGE-tax.R">CGE-tax.R</a></span></p>
+<p><span class="case-a"><code>fish_wage_allocation()</code> in <a href="R/CGE-tax.R">CGE-tax.R</a></span> <span class="case-b"><code>consumption_allocation()</code> in <a href="R/CGE-tax.R">CGE-tax.R</a></span></p>
 </div>
 <div class="base-steps extended-steps">
 <div class="step step-head">
-<p><span class="refs">Full model conditions</span> <span class="formula">Calculation in R</span> <span class="trial">Trial with <span class="math inline">\(L_F=35\)</span></span></p>
+<p><span class="refs">Full model conditions</span> <span class="formula">Calculation in R</span></p>
 </div>
 <div class="step">
-<p><span class="refs">(1, 2, 3, 9) Both firms</span> <span class="formula"><code>firm_outcomes_at_price()</code> gives <span class="math inline">\(Q_j,Z_j,w_j,r_j\)</span></span> <span class="trial"><span class="math inline">\(L_O=65,\ V_F=32.31\)</span></span></p>
+<p><span class="refs">(1, 2, 3, 9) Both firms</span> <span class="formula"><code>firm_outcomes_at_price()</code> gives <span class="math inline">\(Q_j,Z_j,w_j,r_j\)</span></span></p>
 </div>
 <div class="step fragment changed-a">
-<p><span class="refs wage-line"><span class="case-a">(7, 10) Match net wages</span> <span class="case-b">(7) Match wages</span></span> <span class="formula"><span class="case-a"><code>net_wage_gap()</code> tests <span class="math inline">\(w_F-2/L_F-w_O\)</span></span> <span class="case-b"><code>wage_gap()</code> tests <span class="math inline">\(w_F-w_O\)</span></span></span> <span class="trial"><span class="case-a"><span class="math inline">\(w_O=0.519,\ p_F=1.259\)</span></span> <span class="case-b"><span class="math inline">\(w=0.525,\ p_F=1.172\)</span></span></span></p>
+<p><span class="refs wage-line"><span class="case-a">(7, 10) Match net wages</span> <span class="case-b">(7) Match wages</span></span> <span class="formula"><span class="case-a"><code>net_wage_gap()</code> tests <span class="math inline">\(w_F-2/L_F-w_O\)</span></span> <span class="case-b"><code>wage_gap()</code> tests <span class="math inline">\(w_F-w_O\)</span></span></span></p>
 </div>
 <div class="step fragment changed-a">
-<p><span class="refs">(3, 4) Gross income</span> <span class="formula"><span class="case-a"><span class="math inline">\(Y=w_FL_F+w_OL_O+30r_F+70r_O\)</span></span> <span class="case-b"><span class="math inline">\(Y=100w+30r_F+70r_O\)</span></span></span> <span class="trial"><span class="case-a"><span class="math inline">\(Y=108.77\)</span></span> <span class="case-b"><span class="math inline">\(Y=105.65\)</span></span></span></p>
+<p><span class="refs">(3, 4) Gross income</span> <span class="formula"><span class="case-a"><span class="math inline">\(Y=w_FL_F+w_OL_O+30r_F+70r_O\)</span></span> <span class="case-b"><span class="math inline">\(Y=100w+30r_F+70r_O\)</span></span></span></p>
 </div>
 <div class="step fragment changed">
-<p><span class="refs"><span class="case-a">(5, 10) Withhold tax</span> <span class="case-b">(5, 6, 10) Tax fish sales</span></span> <span class="formula"><span class="case-a"><span class="math inline">\(\tau_L=2/(w_FL_F),\quad Y_d=Y-2\)</span></span> <span class="case-b"><span class="math inline">\(\tau_C=2/(0.35Y-2),\quad p_F^c=(1+\tau_C)p_F\)</span></span></span> <span class="trial"><span class="case-a"><span class="math inline">\(\tau_L=9.92\%,\ Y_d=106.77\)</span></span> <span class="case-b"><span class="math inline">\(\tau_C=5.72\%,\ p_F^c=1.239\)</span></span></span></p>
+<p><span class="refs"><span class="case-a">(5, 10) Withhold tax</span> <span class="case-b">(5, 6, 10) Tax fish sales</span></span> <span class="formula"><span class="case-a"><span class="math inline">\(\tau_L=2/(w_FL_F),\quad Y_d=Y-2\)</span></span> <span class="case-b"><span class="math inline">\(\tau_C=2/(0.35Y-2),\quad p_F^c=(1+\tau_C)p_F\)</span></span></span></p>
 </div>
 <div class="step fragment changed">
-<p><span class="refs">(5, 6) Household choice</span> <span class="formula"><span class="case-a"><code>purchases()</code> gives <span class="math inline">\(f=0.35Y_d/p_F,\ o=0.65Y_d\)</span></span> <span class="case-b"><code>purchases()</code> gives <span class="math inline">\(f=0.35Y/p_F^c,\ o=0.65Y\)</span></span></span> <span class="trial"><span class="case-a"><span class="math inline">\(f=29.67,\ o=69.40\)</span></span> <span class="case-b"><span class="math inline">\(f=29.84,\ o=68.67\)</span></span></span></p>
+<p><span class="refs">(5, 6) Household choice</span> <span class="formula"><span class="case-a"><code>purchases()</code> gives <span class="math inline">\(f=0.35Y_d/p_F,\ o=0.65Y_d\)</span></span> <span class="case-b"><code>purchases()</code> gives <span class="math inline">\(f=0.35Y/p_F^c,\ o=0.65Y\)</span></span></span></p>
 </div>
 <div class="step fragment">
-<p><span class="refs goods-line">(8) Test the fish market</span> <span class="formula"><span class="case-a"><code>fish_gap_wage_tax()</code></span> <span class="case-b"><code>consumption_gap()</code></span> returns <span class="math inline">\(Q_F-I_F-f\)</span></span> <span class="trial"><span class="case-a"><span class="math inline">\(36.21-29.67=+6.54\)</span></span> <span class="case-b"><span class="math inline">\(35.38-29.84=+5.54\)</span></span></span></p>
+<p><span class="refs goods-line">(8) Test the fish market</span> <span class="formula"><span class="case-a"><code>fish_gap_wage_tax()</code></span> <span class="case-b"><code>consumption_gap()</code></span> returns <span class="math inline">\(Q_F-I_F-f\)</span></span></p>
 </div>
 </div>
 <div class="model-cue fragment">

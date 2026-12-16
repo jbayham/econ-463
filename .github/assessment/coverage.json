@@ -109,7 +109,7 @@
   },
   "PS4.1": {
     "module": "07",
-    "reviewed": "38e01f572244029d",
+    "reviewed": "664f2ab08e928020",
     "parts": {
       "1": {"skill": "Explain how competition for workers can reduce the net production gain from an event.", "slides": ["Why use a computable general equilibrium model?", "How much did Melbourne’s Grand Prix add to Victoria’s economy?"]},
       "2": {"skill": "Select a same-period counterfactual for a regional investment.", "slides": ["What could a Pacific trade agreement change for Vietnam?", "What do these studies have in common?"]},
@@ -140,7 +140,7 @@
   },
   "PS4.2": {
     "module": "07",
-    "reviewed": "a3bda758bece2e48",
+    "reviewed": "5124c55ba065dbca",
     "parts": {
       "a": {"skill": "Apply new budget shares at the original prices and income and identify the shortage and surplus.", "slides": ["The cooking show changes tastes first", "Why does the price of fish rise?", "What does R return at the root?"]},
       "b": {"skill": "Allocate the remaining workers, calculate supply minus demand for each trial, and verify that both goods markets clear.", "slides": ["The market clearing price", "What does one labor guess tell us?", "Where does the fish gap cross zero?", "What does R return at the root?", "Markets and equilibrium conditions", "Full model", "Consolidate the model conditions", "Graphical solution"]},

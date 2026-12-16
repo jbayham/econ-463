@@ -40,9 +40,8 @@ format:
         .reveal .ledger table tr > :first-child { font-weight:600; }
         .reveal :is(#the-big-picture,#agenda) table :is(th,td) { padding:.35em .35em; }
         .reveal .base-system table :is(th,td) { padding:.29em .4em; }
-        .reveal .base-steps { font-size:.74em; font-variant-numeric:tabular-nums; }
-        .reveal .base-steps .step > p { display:grid; grid-template-columns:29% 46% 25%; align-items:center; margin:0; padding:.38em 0; border-bottom:1px solid #94adb6; }
-        .reveal .base-steps .trial { text-align:right; }
+        .reveal .base-steps { font-size:.78em; font-variant-numeric:tabular-nums; }
+        .reveal .base-steps .step > p { display:grid; grid-template-columns:37% 63%; align-items:center; margin:0; padding:.34em 0; border-bottom:1px solid #94adb6; }
         .reveal .base-steps .step-head > p { color:#123d51; font-weight:bold; border-bottom:2px solid #254657; }
         .reveal .base-steps .refs { font-weight:bold; }
         .reveal .wage-line { color:#176b87; }
@@ -1237,36 +1236,36 @@ Let $j$ stand for Fishing or Other. After the show, $\alpha=0.35$.
 | [8. Goods markets]{.goods-line} | $Q_F=f,\quad Q_O=o$ |
 :::
 
-With constant returns and competition, firms earn zero profit. All revenue goes to the household as wages and rentals, so $Y=p_FQ_F+Q_O$.
+With constant returns and competition, firms earn zero profit. All revenue goes to the household as wages and rentals.
 
 
 ## Consolidate the model conditions {#consolidated-model}
 
-In [CGE-base.R](R/CGE-base.R), follow `allocation(35, alpha_after)` through one trial.
+For each guess of $L_F$, follow `allocation()` in [CGE-base.R](R/CGE-base.R).
 
 :::: {.base-steps}
 ::: {.step .step-head}
-[Full model conditions]{.refs} [Calculation in R]{.formula} [Trial with $L_F=35$]{.trial}
+[Full model conditions]{.refs} [Calculation in R]{.formula}
 :::
 
 ::: {.step}
-[(1, 2) Closure and output]{.refs} [$L_O=100-L_F,\quad Q_j=V(L_j,K_j)$]{.formula} [$L_O=65,\ Q_F=32.31$]{.trial}
+[(1, 2) Closure and output]{.refs} [$L_O=100-L_F,\quad Q_j=V(L_j,K_j)$]{.formula}
 :::
 
 ::: {.step .fragment}
-[(1, 3, 7) Match wages]{.refs .wage-line} [$w=\mathrm{MP}_{L,O},\quad p_F=w/\mathrm{MP}_{L,F}$]{.formula} [$w=0.538,\ p_F=1.262$]{.trial}
+[(1, 3, 7) Match wages]{.refs .wage-line} [$w=\mathrm{MP}_{L,O},\quad p_F=w/\mathrm{MP}_{L,F}$]{.formula}
 :::
 
 ::: {.step .fragment}
-[(1, 3, 4) Rentals and income]{.refs} [$r_j=p_j\mathrm{MP}_{K,j},\quad Y=100w+30r_F+70r_O$]{.formula} [$Y=108.18$]{.trial}
+[(1, 3, 4) Rentals and income]{.refs} [$r_j=p_j\mathrm{MP}_{K,j},\quad Y=100w+30r_F+70r_O$]{.formula}
 :::
 
 ::: {.step .fragment}
-[(5, 6) Household choice]{.refs} [`purchases()` gives $f=0.35Y/p_F,\ o=0.65Y$]{.formula} [$f=30.00,\ o=70.32$]{.trial}
+[(5, 6) Household choice]{.refs} [`purchases()` gives $f=0.35Y/p_F,\ o=0.65Y$]{.formula}
 :::
 
 ::: {.step .fragment}
-[(8) Test the fish market]{.refs .goods-line} [`fish_gap()` returns $Q_F-f$]{.formula} [$32.31-30.00=+2.31$]{.trial}
+[(8) Test the fish market]{.refs .goods-line} [`fish_gap()` returns $Q_F-f$]{.formula}
 :::
 ::::
 
@@ -1321,40 +1320,40 @@ Firms pay for inputs first. Wages and rents come from **value added**, so $Y=p_F
 ## Consolidated model with intermediate inputs {#inputs-consolidated}
 
 ::: {.model-cue}
-Run `input_allocation(35)` in [CGE-intermediate.R](R/CGE-intermediate.R). [Shaded steps]{.change-key} account for inputs.
+Follow `input_allocation()` in [CGE-intermediate.R](R/CGE-intermediate.R). [Shaded steps]{.change-key} account for inputs.
 :::
 
 :::: {.base-steps .extended-steps}
 ::: {.step .step-head}
-[Full model conditions]{.refs} [Calculation in R]{.formula} [Trial with $L_F=35$]{.trial}
+[Full model conditions]{.refs} [Calculation in R]{.formula}
 :::
 
 ::: {.step .changed}
-[(1, 2) Labor and capital]{.refs} [$L_O=100-L_F,\quad V_j=V(L_j,K_j)$]{.formula} [$L_O=65,\ V_F=32.31$]{.trial}
+[(1, 2) Labor and capital]{.refs} [$L_O=100-L_F,\quad V_j=V(L_j,K_j)$]{.formula}
 :::
 
 ::: {.step .fragment .changed}
-[(2, 3, 9) Firms buy inputs]{.refs} [`linked_firm()` finds $Q_j,Z_j,w_j,r_j$ at each $p_F$]{.formula} [$b_F=0.25,\ b_O=0.125$]{.trial}
+[(2, 3, 9) Firms buy inputs]{.refs} [`linked_firm()` finds $Q_j,Z_j,w_j,r_j$ using $b_F=0.25,\ b_O=0.125$]{.formula}
 :::
 
 ::: {.step .fragment .changed}
-[(3, 7) Match wages]{.refs .wage-line} [`wage_gap()` tests $w_F-w_O$ as $p_F$ varies]{.formula} [$w=0.525,\ p_F=1.172$]{.trial}
+[(3, 7) Match wages]{.refs .wage-line} [`wage_gap()` tests $w_F-w_O$ as $p_F$ varies]{.formula}
 :::
 
 ::: {.step .fragment}
-[(1, 3, 4) Rentals and income]{.refs} [$Y=100w+30r_F+70r_O$]{.formula} [$Y=105.65$]{.trial}
+[(1, 3, 4) Rentals and income]{.refs} [$Y=100w+30r_F+70r_O$]{.formula}
 :::
 
 ::: {.step .fragment}
-[(5, 6) Household choice]{.refs} [`purchases()` gives $f=0.35Y/p_F,\ o=0.65Y$]{.formula} [$f=31.546,\ o=68.669$]{.trial}
+[(5, 6) Household choice]{.refs} [`purchases()` gives $f=0.35Y/p_F,\ o=0.65Y$]{.formula}
 :::
 
 ::: {.step .fragment .changed}
-[(2, 8, 9) Fish available]{.refs} [$Q_F-I_F$ is the catch less sales to Other]{.formula} [$44.173-8.790=35.383$]{.trial}
+[(2, 8, 9) Fish available]{.refs} [$Q_F-I_F$ is the catch less sales to Other]{.formula}
 :::
 
 ::: {.step .fragment .changed}
-[(8) Test the fish market]{.refs .goods-line} [`fish_gap_with_inputs()` returns $Q_F-I_F-f$]{.formula} [$35.383-31.546=+3.837$]{.trial}
+[(8) Test the fish market]{.refs .goods-line} [`fish_gap_with_inputs()` returns $Q_F-I_F-f$]{.formula}
 :::
 ::::
 
@@ -1418,36 +1417,36 @@ show_equilibrium("inputs")
 <button type="button" data-fish-tax="A" aria-pressed="true">A. Fishing wages</button>
 <button type="button" data-fish-tax="B" aria-pressed="false">B. Household fish purchases</button>
 
-[`fish_wage_allocation(35)` in [CGE-tax.R](R/CGE-tax.R)]{.case-a} [`consumption_allocation(35)` in [CGE-tax.R](R/CGE-tax.R)]{.case-b}
+[`fish_wage_allocation()` in [CGE-tax.R](R/CGE-tax.R)]{.case-a} [`consumption_allocation()` in [CGE-tax.R](R/CGE-tax.R)]{.case-b}
 :::
 
 :::: {.base-steps .extended-steps}
 ::: {.step .step-head}
-[Full model conditions]{.refs} [Calculation in R]{.formula} [Trial with $L_F=35$]{.trial}
+[Full model conditions]{.refs} [Calculation in R]{.formula}
 :::
 
 ::: {.step}
-[(1, 2, 3, 9) Both firms]{.refs} [`firm_outcomes_at_price()` gives $Q_j,Z_j,w_j,r_j$]{.formula} [$L_O=65,\ V_F=32.31$]{.trial}
+[(1, 2, 3, 9) Both firms]{.refs} [`firm_outcomes_at_price()` gives $Q_j,Z_j,w_j,r_j$]{.formula}
 :::
 
 ::: {.step .fragment .changed-a}
-[[(7, 10) Match net wages]{.case-a} [(7) Match wages]{.case-b}]{.refs .wage-line} [[`net_wage_gap()` tests $w_F-2/L_F-w_O$]{.case-a} [`wage_gap()` tests $w_F-w_O$]{.case-b}]{.formula} [[$w_O=0.519,\ p_F=1.259$]{.case-a} [$w=0.525,\ p_F=1.172$]{.case-b}]{.trial}
+[[(7, 10) Match net wages]{.case-a} [(7) Match wages]{.case-b}]{.refs .wage-line} [[`net_wage_gap()` tests $w_F-2/L_F-w_O$]{.case-a} [`wage_gap()` tests $w_F-w_O$]{.case-b}]{.formula}
 :::
 
 ::: {.step .fragment .changed-a}
-[(3, 4) Gross income]{.refs} [[$Y=w_FL_F+w_OL_O+30r_F+70r_O$]{.case-a} [$Y=100w+30r_F+70r_O$]{.case-b}]{.formula} [[$Y=108.77$]{.case-a} [$Y=105.65$]{.case-b}]{.trial}
+[(3, 4) Gross income]{.refs} [[$Y=w_FL_F+w_OL_O+30r_F+70r_O$]{.case-a} [$Y=100w+30r_F+70r_O$]{.case-b}]{.formula}
 :::
 
 ::: {.step .fragment .changed}
-[[(5, 10) Withhold tax]{.case-a} [(5, 6, 10) Tax fish sales]{.case-b}]{.refs} [[$\tau_L=2/(w_FL_F),\quad Y_d=Y-2$]{.case-a} [$\tau_C=2/(0.35Y-2),\quad p_F^c=(1+\tau_C)p_F$]{.case-b}]{.formula} [[$\tau_L=9.92\%,\ Y_d=106.77$]{.case-a} [$\tau_C=5.72\%,\ p_F^c=1.239$]{.case-b}]{.trial}
+[[(5, 10) Withhold tax]{.case-a} [(5, 6, 10) Tax fish sales]{.case-b}]{.refs} [[$\tau_L=2/(w_FL_F),\quad Y_d=Y-2$]{.case-a} [$\tau_C=2/(0.35Y-2),\quad p_F^c=(1+\tau_C)p_F$]{.case-b}]{.formula}
 :::
 
 ::: {.step .fragment .changed}
-[(5, 6) Household choice]{.refs} [[`purchases()` gives $f=0.35Y_d/p_F,\ o=0.65Y_d$]{.case-a} [`purchases()` gives $f=0.35Y/p_F^c,\ o=0.65Y$]{.case-b}]{.formula} [[$f=29.67,\ o=69.40$]{.case-a} [$f=29.84,\ o=68.67$]{.case-b}]{.trial}
+[(5, 6) Household choice]{.refs} [[`purchases()` gives $f=0.35Y_d/p_F,\ o=0.65Y_d$]{.case-a} [`purchases()` gives $f=0.35Y/p_F^c,\ o=0.65Y$]{.case-b}]{.formula}
 :::
 
 ::: {.step .fragment}
-[(8) Test the fish market]{.refs .goods-line} [[`fish_gap_wage_tax()`]{.case-a} [`consumption_gap()`]{.case-b} returns $Q_F-I_F-f$]{.formula} [[$36.21-29.67=+6.54$]{.case-a} [$35.38-29.84=+5.54$]{.case-b}]{.trial}
+[(8) Test the fish market]{.refs .goods-line} [[`fish_gap_wage_tax()`]{.case-a} [`consumption_gap()`]{.case-b} returns $Q_F-I_F-f$]{.formula}
 :::
 ::::
 
