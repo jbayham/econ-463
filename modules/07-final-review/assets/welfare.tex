@@ -1,0 +1,72 @@
+% From this directory, run the following commands to regenerate the figures.
+% pdflatex -halt-on-error welfare.tex
+% pdftoppm -png -scale-to 1900 welfare.pdf welfare
+\documentclass[tikz,border=4pt,multi=tikzpicture,12pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{123D51}
+\definecolor{before}{HTML}{176B87}
+\definecolor{after}{HTML}{AF4817}
+\pgfplotsset{
+  welfare/.style={
+    scale only axis,width=10cm,height=6.2cm,
+    xmin=0,xmax=250,ymin=0,ymax=250,
+    axis lines=left,axis line style={-,ink,line width=.9pt},
+    ticks=none,clip=false,
+    label style={font=\sffamily\bfseries\Large,text=ink},
+    xlabel={A},ylabel={B},
+    xlabel style={at={(axis description cs:1,0)},anchor=west,xshift=2pt},
+    ylabel style={at={(axis description cs:0,1)},rotate=-90,anchor=south,yshift=1pt},
+    legend style={at={(.985,.98)},anchor=north east,draw=none,fill=none,
+      cells={anchor=west},font=\sffamily\Large,text=ink,row sep=5pt,
+      /tikz/every even column/.append style={column sep=4pt}},
+    every axis plot/.append style={no marks,line width=1.9pt}
+  },
+  actual/.style={ink,line width=1.55pt,forget plot},
+  hypothetical/.style={ink,dash pattern=on 5pt off 3pt,line width=1.55pt,forget plot},
+  low/.style={only marks,mark=*,mark size=5pt,mark options={solid,fill=before,draw=white,line width=1.1pt},forget plot},
+  high/.style={only marks,mark=*,mark size=5pt,mark options={solid,fill=after,draw=white,line width=1.1pt},forget plot}
+}
+% Preferences are fixed at equal shares. Both panels use the same axes
+% and the same two indifference curves. Use 1-unit sampling near tangencies.
+\newcommand{\utilitycurves}{%
+  \addplot[before,domain=8:245,samples=238] {1800/x};
+  \addlegendentry{Old utility}
+  \addplot[after,domain=30:245,samples=216] {7200/x};
+  \addlegendentry{New utility}
+}
+% With p_B = 1, the vertical gap measures the income change in units of B.
+\newcommand{\changeinbudget}[3]{%
+  \draw[ink,thin] (axis cs:-17,#1) -- (axis cs:0,#1);
+  \draw[ink,thin] (axis cs:-17,#2) -- (axis cs:0,#2);
+  \draw[ink,line width=1.6pt,-{Stealth[length=7pt,width=7pt]}]
+    (axis cs:-12,#1) -- node[left,ink,font=\sffamily\bfseries\Large]{#3} (axis cs:-12,#2);
+}
+\begin{document}
+% EV: at the original prices, add enough income to reach new utility.
+\begin{tikzpicture}
+\begin{axis}[welfare]
+  \addplot[actual] coordinates {(0,120) (60,0)};
+  \addplot[hypothetical] coordinates {(0,240) (120,0)};
+  \utilitycurves
+  \addplot[low] coordinates {(30,60)};
+  \addplot[high] coordinates {(60,120)};
+  \changeinbudget{120}{240}{EV}
+\end{axis}
+\end{tikzpicture}
+% CV: at the new prices, take away income until utility returns to its old level.
+\begin{tikzpicture}
+\begin{axis}[welfare]
+  \addplot[actual] coordinates {(0,120) (240,0)};
+  \addplot[hypothetical] coordinates {(0,60) (120,0)};
+  \utilitycurves
+  \addplot[low] coordinates {(60,30)};
+  \addplot[high] coordinates {(120,60)};
+  \changeinbudget{120}{60}{CV}
+\end{axis}
+\end{tikzpicture}
+\end{document}

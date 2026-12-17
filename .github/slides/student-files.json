@@ -38,5 +38,9 @@
   "07-cge": {
     "slides.html": "f1529c42ebb99eeeb5b4d07991256061a5fd0c4ac43549786a692a66450ee60d",
     "slides.qmd": "7227cc465aa586bb62e2473e48440b1f603ae09d773898e22842adea8b630e05"
+  },
+  "07-final-review": {
+    "slides.html": "c41dc4378349dafff14e581580143f75c2f607d2a53f3f20caed3988a7ee34b4",
+    "slides.qmd": "22f015bd036340060bafb04e9ab30c4d17feeda5d778586fdbddecb2fea7a75a"
   }
 }

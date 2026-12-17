@@ -1,0 +1,79 @@
+% From this directory, run the following commands to regenerate the figures.
+% pdflatex -halt-on-error tastes.tex
+% pdftoppm -png -scale-to 1900 tastes.pdf tastes
+\documentclass[tikz,border=4pt,multi=tikzpicture,12pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}\sansmath
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{123D51}
+\definecolor{before}{HTML}{176B87}
+\definecolor{after}{HTML}{AF4817}
+\definecolor{guide}{HTML}{788E99}
+\pgfplotsset{
+  review/.style={
+    scale only axis,width=10.1cm,height=6.6cm,
+    axis lines=left,axis line style={-,ink,line width=.8pt},
+    tick align=outside,tick style={ink},major tick length=2.5pt,
+    ticklabel style={font=\sffamily\large,text=ink},
+    label style={font=\sffamily\large\bfseries,text=ink},
+    xlabel style={at={(axis description cs:.5,0)},anchor=north,yshift=-21pt},
+    ylabel style={at={(axis description cs:0,.5)},anchor=south,yshift=32pt},
+    every axis plot/.append style={no marks,line width=1.9pt},
+    clip=false
+  },
+  guides/.style={color=guide,line width=.8pt,dash pattern=on 2.5pt off 2pt},
+  first/.style={only marks,mark=*,mark size=4.8pt,mark options={solid,fill=before,draw=white,line width=1.1pt}},
+  second/.style={only marks,mark=square*,mark size=4.5pt,mark options={solid,fill=after,draw=white,line width=1.1pt}}
+}
+\tikzset{direct/.style={font=\sffamily\bfseries\large,inner sep=0pt}}
+\begin{document}
+% The two demands satisfy 2 c_A + c_B = 120. A's budget share changes
+% from 1/2 to 2/3. Prices, income and the set of affordable bundles stay fixed.
+% Old indifference curve: c_A c_B = 1800. New curve: c_A^2 c_B = 64000.
+% Each slope equals -2 at the optimum for its own preferences.
+\begin{tikzpicture}
+\begin{axis}[review,xmin=0,xmax=62,ymin=0,ymax=125,
+  xlabel={Units of A per day},ylabel={Units of B per day},
+  xtick={0,30,40,60},ytick={40,60,120},
+  legend style={at={(.99,.995)},anchor=north east,draw=none,fill=none,
+    cells={anchor=west},font=\sffamily\large,text=ink,row sep=3pt,
+    /tikz/every even column/.append style={column sep=4pt}}]
+  \addplot[guides,forget plot] coordinates {(0,60) (30,60) (30,0)};
+  \addplot[guides,forget plot] coordinates {(0,40) (40,40) (40,0)};
+  \addplot[ink,domain=0:60,samples=2,line width=1.35pt] {120-2*x};
+  \addlegendentry{Budget line}
+  \addplot[before,dash pattern=on 5pt off 2.7pt,domain=15:62,samples=189] {1800/x};
+  \addlegendentry{Old tastes}
+  \addplot[after,domain=23:62,samples=157] {64000/(x*x)};
+  \addlegendentry{New tastes}
+  \addplot[first,forget plot] coordinates {(30,60)};
+  \addplot[second,forget plot] coordinates {(40,40)};
+\end{axis}
+\end{tikzpicture}
+% When L_A = x and L_B = 60 - x, Q_A = x and Q_B = 2(60 - x).
+% Clearing both goods requires p_A = [alpha/(1-alpha)] Q_B/Q_A.
+% Full mobility and constant marginal products imply p_A = 2 for equal wages.
+\begin{tikzpicture}
+\begin{axis}[review,xmin=10,xmax=55,ymin=0,ymax=6,
+  xlabel={Labor hours in A per day},ylabel={Price of A in units of B},
+  xtick={10,20,30,40,50},ytick={0,2,4,6}]
+  \addplot[guides] coordinates {(30,0) (30,2)};
+  \addplot[guides] coordinates {(40,0) (40,2)};
+  \addplot[before,dash pattern=on 6pt off 3pt,domain=15:55,samples=150] {2*(60-x)/x};
+  \addplot[after,domain=24:55,samples=150] {4*(60-x)/x};
+  \addplot[ink,domain=10:55,samples=2] {2};
+  % At the same relative price, demand now requires more hours in A.
+  \draw[ink,line width=1.35pt,-{Stealth[length=7pt,width=6pt]}]
+      (axis cs:24.75,3) -- (axis cs:33.55,3);
+  \addplot[first] coordinates {(30,2)};
+  \addplot[second] coordinates {(40,2)};
+  \node[direct,before,anchor=west] at (axis cs:17.85,5.25) {Before};
+  \node[direct,after,anchor=west] at (axis cs:27.5,5.25) {After};
+  \node[direct,ink,anchor=west] at (axis cs:11,2.43) {Equal wages};
+\end{axis}
+\end{tikzpicture}
+\end{document}

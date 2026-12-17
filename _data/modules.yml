@@ -200,6 +200,12 @@
     - title: "Cooking show: lecture graphs (optional R script)"
       url: R/lecture-figures.R
 
+- title: "Final Exam Review"
+  dirname: modules/07-final-review
+  materials:
+    - title: "Review slides (Modules 6–7)"
+      url: slides.html
+
 - title: "Module 8: Integrated Regional Application and Policy Evaluation"
   dirname: modules/08-policy
   readings:

@@ -1,0 +1,660 @@
+---
+title: "Final Exam review"
+format:
+  revealjs:
+    theme: [simple, ../02-growth/assets/slides.scss]
+    width: 1280
+    height: 720
+    margin: 0.07
+    center: false
+    slide-number: c/t
+    footer: "Modules 6–7 · Final exam review"
+    transition: none
+    navigation-mode: linear
+    controls: true
+    progress: true
+    embed-resources: true
+    html-math-method: mathml
+    slide-level: 2
+    toc: false
+    number-sections: false
+    include-in-header:
+      text: |
+        <style>
+        .reveal .slide table {margin: .5em 0; font-variant-numeric: tabular-nums;}
+        .reveal .slide th, .reveal .slide td {padding: .19em .54em;}
+        .reveal .slide th {color: #123d51;}
+        .reveal .slide :is(th,td) {line-height: 1.20;}
+        .reveal #io-problem-an-export-order-for-a :is(th,td) {padding: .10em .48em;}
+        .reveal #io-problem-an-export-order-for-a tbody tr:last-child {border-top: 2px solid #176b87; color: #125a71;}
+        .reveal .slide p {line-height: 1.25;}
+        .reveal .slide math[display="block"] {margin: .38em auto;}
+        .reveal .slide li {margin-bottom: .34em;}
+        .reveal .answer {border-left: 5px solid #176b87; padding-left: .7em; margin-top: .65em;}
+        .reveal .answer p {margin: .32em 0;}
+        .reveal .answer strong {color: #125a71;}
+        .reveal .taste-graph .column:first-child p {margin: 0;}
+        .reveal .taste-graph img {display: block; width: 100%; margin: 0;}
+        .reveal .taste-graph .column:last-child > p:first-child {margin-top: 0;}
+        .reveal .welfare .column p {margin: .15em 0;}
+        .reveal .welfare .column p:first-child {color: #123d51;}
+        .reveal .welfare .column img {display: block; width: 100%; margin: .2em 0 .35em 0;}
+        .reveal .concepts .answer {margin: .15em 0 .60em;}
+        .reveal .concepts p {margin: .18em 0;}
+        .reveal > .footer {box-sizing: border-box; left: 4rem; right: 4rem; width: auto; line-height: 1.25; color: #405563;}
+        </style>
+---
+
+## Modules in the final exam review
+
+- **Module 6 · Input–output analysis (IO)**\
+  Follow an export order through sectors A and B. Calculate gross output, value added, jobs and wages.
+
+- **Module 7 · Computable general equilibrium (CGE)**\
+  Solve for the initial price and labor hours. Read the graphs to see how a change in tastes affects both markets. Compare it with a productivity gain.
+
+**Friday, December 18** · In person. Calculators allowed. No notes. Show your work on the analytical problem.
+
+::: {.footer}
+Modules 6–7 · Final exam review
+:::
+
+
+## Module 6 · Input–output analysis {.center data-background-color="#eaf2f3"}
+
+- **Final demand** starts the calculation. Local suppliers receive orders as firms expand production.
+- **Technical coefficients** give the inputs needed per unit of output. We assume fixed prices and spare capacity.
+- **Gross output** counts every sale. **Value added** measures what each producer contributes after paying for inputs.
+- **Household spending** creates induced production when workers spend extra earnings locally.
+
+::: {.footer}
+Module 6 · Input–output analysis
+:::
+
+
+## Producer prices and final demand
+
+A customer pays **150,000 VND** for a unit of A. The local shop pays an outside producer 95,000 VND and a local carrier 15,000 VND.
+
+Calculate the shop’s retail margin and the total value of local services.
+
+::: {.fragment .answer}
+The retail margin is $150{,}000-95{,}000-15{,}000=$ **40,000 VND**.
+
+Local retail and delivery services total **55,000 VND**.
+:::
+
+::: {.fragment}
+If the producer’s coefficients already include delivery, enter the final order once. The model generates the freight purchase.
+:::
+
+::: {.footer}
+Module 6 · Input–output analysis
+:::
+
+
+## IO problem · An export order for A
+
+A receives a **new export order for 40 billion VND** at producer prices.
+
+| Billion VND | Sector A | Sector B | Final demand | Gross output |
+|:--|--:|--:|--:|--:|
+| Sector A | 0 | 36 | 164 | 200 |
+| Sector B | 100 | 18 | 62 | 180 |
+| Other inputs (imported) | 20 | 36 | | |
+| Labor compensation | 40 | 50.4 | | |
+| Other value added | 40 | 39.6 | | |
+| *Value added (subtotal)* | *80* | *90* | | |
+| **Total cost** | **200** | **180** | | |
+| Wage share of gross output | 20% | 28% | | |
+
+**Open IO.** Prices, technical coefficients and other final demand stay fixed.
+
+::: {.footer}
+Module 6 · Input–output analysis
+:::
+
+
+## IO problem · Technical coefficients
+
+Rows identify suppliers and columns identify buyers. To build matrix $A$, divide each input purchase by the **buying sector’s gross output**.
+
+| Supplier | A | B |
+|:--|--:|--:|
+| Sector A | 0 | 36 |
+| Sector B | 100 | 18 |
+| Buyer’s output | 200 | 180 |
+
+::: {.fragment .answer}
+$$
+A=\begin{bmatrix}0/200&36/180\\100/200&18/180\end{bmatrix}
+=\begin{bmatrix}0&0.20\\0.50&0.10\end{bmatrix}.
+$$
+
+Row B, column A gives $a_{BA}=100/200=0.50$. A needs **0.50 VND of B** per VND of A output.
+:::
+
+::: {.footer}
+Module 6 · Input–output analysis
+:::
+
+
+## IO problem · The first two supplier rounds
+
+Calculate two supplier rounds for A’s 40 billion VND order. Use A, B order.
+
+$$
+A=\begin{bmatrix}0&0.20\\0.50&0.10\end{bmatrix},
+\qquad \Delta f=\begin{bmatrix}40\\0\end{bmatrix}.
+$$
+
+::: {.fragment .answer}
+**Round 1.** A buys inputs from B.
+
+$$
+A\Delta f
+=\begin{bmatrix}0(40)+0.20(0)\\0.50(40)+0.10(0)\end{bmatrix}
+=\begin{bmatrix}0\\20\end{bmatrix}.
+$$
+:::
+
+::: {.fragment .answer}
+**Round 2.** B buys inputs from both sectors.
+
+$$
+A\begin{bmatrix}0\\20\end{bmatrix}
+=\begin{bmatrix}0(0)+0.20(20)\\0.50(0)+0.10(20)\end{bmatrix}
+=\begin{bmatrix}4\\2\end{bmatrix}.
+$$
+:::
+
+::: {.footer}
+Module 6 · Input–output analysis
+:::
+
+
+## IO problem · Gross output in all rounds
+
+Use the supplied Leontief inverse. Its columns identify the sector receiving the final order. Its rows give each sector’s total output response.
+
+$$
+(I-A)^{-1}=\begin{bmatrix}9/8&1/4\\5/8&5/4\end{bmatrix},
+\qquad \Delta f=\begin{bmatrix}40\\0\end{bmatrix}.
+$$
+
+::: {.fragment .answer}
+$$
+\Delta x=(I-A)^{-1}\Delta f
+=\begin{bmatrix}(9/8)40+(1/4)0\\(5/8)40+(5/4)0\end{bmatrix}
+=\begin{bmatrix}45\\25\end{bmatrix}.
+$$
+
+Gross output rises by **70 billion VND**. This includes the original 40 and **30 billion VND** of supplier sales.
+:::
+
+::: {.footer}
+Module 6 · Input–output analysis
+:::
+
+
+## IO problem · Regional value added
+
+Apply each sector’s original value-added share to its output gain. Calculate value-added gain.
+
+| Sector | Original value added | Original output | Output gain |
+|:--|--:|--:|--:|
+| A | 80 | 200 | 45 |
+| B | 90 | 180 | 25 |
+
+::: {.fragment .answer}
+A adds $(80/200)45=18$. B adds $(90/180)25=12.5$.
+
+**Regional value added rises by 30.5 billion VND.**
+:::
+
+::: {.footer}
+Module 6 · Input–output analysis
+:::
+
+
+## Jobs and wages from the order
+
+Wage share equals labor compensation divided by gross output. Amounts are in billions of VND.
+
+| Sector | Output gain | Jobs per billion VND | Wage share |
+|:--|--:|--:|--:|
+| A | 45 | 2 | $40/200=20\%$ |
+| B | 25 | 4 | $50.4/180=28\%$ |
+
+::: {.fragment .answer}
+**Jobs supported** $=2(45)+4(25)=190$ full-year jobs.
+
+**Labor income** $=0.20(45)+0.28(25)=16$ billion VND.
+:::
+
+::: {.fragment}
+Direct wages are $0.20(40)=8$. Suppliers pay the other 8.
+:::
+
+::: {.fragment}
+Households spend **50%** of extra wages on B. Each VND spent on B generates **0.25 of A** and **1.25 of B** in output (column B of the open inverse).
+:::
+
+::: {.footer}
+Module 6 · Input–output analysis
+:::
+
+
+## Household spending and induced output
+
+Households spend **50% of extra wages on B** and the rest outside the region. Use column B of the open Leontief inverse to trace **1 VND spent on B**.
+
+| Sector | Output per VND spent on B | Wage share |
+|:--|--:|--:|
+| A | $1/4=0.25$ | 20% |
+| B | $5/4=1.25$ | 28% |
+
+::: {.fragment .answer}
+**Wages earned** $=0.20(0.25)+0.28(1.25)=0.05+0.35=0.40$ VND.
+:::
+
+::: {.fragment .answer}
+**Next purchase of B** $=0.50(0.40)=0.20$ VND.
+
+Each round of household spending is **20% of the previous round**.
+:::
+
+::: {.fragment}
+Remove these purchases from fixed final demand to avoid counting them twice.
+:::
+
+::: {.footer}
+Module 6 · Input–output analysis
+:::
+
+
+## Induced output across all rounds
+
+Workers earn 16 billion VND in the open model and spend half on B. Each new round of spending equals 20% of the previous round.
+
+::: {.fragment .answer}
+**First purchases of B.** Direct wages finance 4 and supplier wages finance another 4. Start with $0.50(16)=$ **8 billion VND**.
+:::
+
+::: {.fragment .answer}
+**All purchases of B.** $8+1.6+0.32+\cdots=\dfrac{8}{1-0.20}=10$ billion VND.
+:::
+
+::: {.fragment .answer}
+**Induced output.** A adds $0.25(10)=2.5$ and B adds $1.25(10)=12.5$.
+
+Total output rises by **85 billion VND** (40 direct + 30 indirect + 15 induced).
+:::
+
+::: {.footer}
+Module 6 · Input–output analysis
+:::
+
+
+## Type I and Type II income multipliers
+
+| Labor income from the order | Billion VND |
+|:--|--:|
+| Direct wages | 8 |
+| Open model | 16 |
+| Model with household spending | $16+0.40(10)=20$ |
+
+Calculate both income multipliers. Use the same denominator.
+
+::: {.fragment .answer}
+**Type I** $=16/8=2.00$   **Type II** $=20/8=2.50$
+
+With household spending, each VND of direct wages generates **2.50 VND of total labor income**, including the original VND.
+:::
+
+::: {.footer}
+Module 6 · Input–output analysis
+:::
+
+
+## A shift in the same budget
+
+Start again from the original economy. An agency shifts **8 billion VND from B to A**. The open output multipliers are **1.75 for A** and **1.50 for B**.
+
+Compute the change in total gross output.
+
+::: {.fragment .answer}
+More orders for A add $8(1.75)=14$ billion VND. Fewer orders for B reduce output by $8(1.50)=12$ billion VND.
+
+The net increase is **2 billion VND**.
+:::
+
+::: {.fragment}
+If A must turn away an existing customer, the lost sale reduces the gain. The calculation assumes firms can fill every order at current prices.
+:::
+
+::: {.footer}
+Module 6 · Input–output analysis
+:::
+
+
+## Module 7 · Computable general equilibrium {.center data-background-color="#eaf2f3"}
+
+- **Closure** specifies what stays fixed. With 60 labor hours per day, an extra hour in A leaves one fewer in B.
+- **Firms** maximize profit. Their hourly wage offers depend on the value of what one more hour produces.
+- **Households** choose the best bundle they can afford. Their purchases depend on prices, income and tastes.
+- **Equilibrium** requires equal take-home pay per hour across sectors when labor is mobile and supply equal to demand in every market.
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## CGE problem · Two goods and 60 labor hours
+
+**Closure.** The household supplies 60 labor hours per day. Firms can use each hour in either sector. Firms use labor alone. Both sectors operate. There are no taxes or trade.
+
+| Sector | Output per labor hour | Price per unit |
+|:--|--:|--:|
+| A | 1 unit of A | $p_A$ |
+| B | 2 units of B | $p_B=1$ |
+
+B is the **numeraire**. We measure prices and income in units of B.
+
+The household spends half its wage income on each good. Find the hourly wage, the price of A and the hours each sector uses.
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## The conditions for equilibrium
+
+Let $L$ denote labor hours, $w$ the hourly wage, $Q$ output and $c$ household purchases. The household earns $Y$ each day and spends a share $\alpha$ on A.
+
+| Condition | In this economy |
+|:--|:--|
+| Total labor hours | $L_A+L_B=60$ |
+| Production | $Q_A=L_A,\quad Q_B=2L_B$ |
+| Competitive wage offers | $w_A=p_A(1),\quad w_B=1(2)$ |
+| Labor mobility | $w_A=w_B=w$ |
+| Household income | $Y=60w$ |
+| Household demand | $c_A=\alpha Y/p_A,\quad c_B=(1-\alpha)Y$ |
+| Goods markets | $Q_A=c_A,\quad Q_B=c_B$ |
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## CGE problem · Wages and the price of A
+
+One hour of labor produces **1 unit of A** or **2 units of B**. B sells for 1. Match the hourly wage offers using the value of each hour’s output.
+
+::: {.fragment .answer}
+Sector B can pay $w_B=1(2)=2$. Sector A can pay $w_A=p_A(1)$.
+
+Equal pay requires **$p_A=2$**. One unit of A costs two units of B.
+:::
+
+::: {.fragment .answer}
+The hourly wage is **2**. Daily household income is **$Y=60(2)=120$**.
+
+The household budget is $2c_A+c_B=120$.
+:::
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## CGE problem · The benchmark allocation
+
+The household spends **half of 120** on each good. A costs 2 and B costs 1. Calculate purchases, then find the hours needed to produce each quantity.
+
+::: {.fragment .answer}
+| Good | Spending | Units purchased | Hours needed |
+|:--|--:|--:|--:|
+| A | 60 | $60/2=30$ | $30/1=30$ |
+| B | 60 | $60/1=60$ | $60/2=30$ |
+:::
+
+::: {.fragment}
+**Check both markets.** A makes 30 units and B makes 60. The household buys exactly those quantities. The two sectors use all $30+30=60$ hours.
+:::
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## CGE problem · A shift in tastes {.taste-graph}
+
+:::::: {.columns}
+::::: {.column width="56%"}
+
+![](assets/tastes-1.png){fig-alt="The dashed indifference curve for the original tastes is tangent to the budget line at 30 A and 60 B. The new, solid curve touches the same line at 40 A and 40 B." width="100%"}
+
+:::::
+::::: {.column width="41%"}
+
+The household’s spending share on A rises from **½ to ⅔**.
+
+Both **indifference curves** are tangent to the same budget line. The choice shifts from **30 A and 60 B** to **40 A and 40 B**.
+
+::: {.fragment .answer}
+At the old output levels, there is a **shortage of A** and a **surplus of B**.
+:::
+
+:::::
+::::::
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## CGE problem · Clearing both markets {.taste-graph}
+
+:::::: {.columns}
+::::: {.column width="56%"}
+
+![](assets/tastes-2.png){fig-alt="The arrow points right from the old goods market curve to the new one. At any given relative price, clearing both markets now takes more hours in A. At the equal-wage price of 2, hours in A rise from 30 to 40." width="100%"}
+
+:::::
+::::: {.column width="41%"}
+
+At any given price of A, the household wants more A and less B than before.
+
+Clearing both markets now takes more hours in A. The **market-clearing curve shifts right**.
+
+::: {.fragment .answer}
+Wages still match at $p_A=2$. **10 hours shift to A**, leaving 40 in A and 20 in B.
+:::
+
+:::::
+::::::
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## CGE discussion · A change in tastes {.concepts}
+
+**If only A’s price rose, how would the budget line change?**
+
+::: {.fragment .answer}
+The A intercept would move inward. The B intercept would stay fixed.
+:::
+
+**Can wages match while the goods markets are out of equilibrium?**
+
+::: {.fragment .answer}
+Yes. At the old allocation, wages match but buyers want more A and less B than firms produce.
+:::
+
+**Why can A expand without raising its price in this example?**
+
+::: {.fragment .answer}
+An hour still produces one A or two B. At a price of 2 for A, the two sectors can still pay the same wage.
+:::
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## CGE problem · Higher productivity in A
+
+Return to the **original equal spending shares**. A now produces **4 units per hour**. B still produces 2 units per hour and sells for 1.
+
+Find the new price of A, household purchases and hours in each sector.
+
+::: {.fragment .answer}
+**Match wages.** $4p_A=2$, so $p_A=0.50$. Income stays at 120.
+:::
+
+::: {.fragment .answer}
+**Clear goods markets.** The household buys $60/0.50=120$ units of A and $60/1=60$ units of B.
+
+A needs $120/4=30$ hours and B needs $60/2=30$ hours. A quadruples output with **no change in hours**.
+:::
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## Tastes, productivity and output value
+
+B costs 1. Income is 120. Does more A imply a change in tastes?
+
+| Per day | Benchmark | New tastes | Higher productivity |
+|:--|--:|--:|--:|
+| Units of A | 30 | 40 | 120 |
+| Units of B | 60 | 40 | 60 |
+| Price of A | 2 | 2 | 0.50 |
+| Share spent on A, $p_A Q_A/Y$ | ½ | ⅔ | ½ |
+
+::: {.fragment .answer}
+No. Higher productivity makes A cheaper. Only the taste change raises **A’s spending share**. Value the productivity gain at **benchmark prices**.
+:::
+
+::: {.fragment}
+Output value rises by $2(120-30)+1(60-60)=$ **180**. Sales at current prices stay at 120.
+:::
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## The welfare gain from higher productivity {.welfare}
+
+:::::: {.columns}
+::::: {.column width="48%"}
+
+**Equivalent variation (EV)**
+
+![](assets/welfare-1.png){fig-alt="With A on the horizontal axis and B on the vertical axis, the original budget line shifts outward in parallel to a dashed line tangent to the new indifference curve. The upward arrow measures EV at old prices." width="100%"}
+
+At **old prices**, add enough income to reach the new utility level.
+
+:::::
+::::: {.column width="48%"}
+
+**Compensating variation (CV)**
+
+![](assets/welfare-2.png){fig-alt="With A on the horizontal axis and B on the vertical axis, the new budget line shifts inward in parallel to a dashed line tangent to the old indifference curve. The downward arrow measures CV at new prices." width="100%"}
+
+At **new prices**, take away income until utility falls to its old level.
+
+:::::
+::::::
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## CGE practice · Equivalent variation
+
+The table gives the minimum expenditure needed to reach the old utility level $U_0$ and the new level $U_1$. All amounts are in units of B.
+
+| Price set | Price of A | Price of B | Expenditure at $U_0$ | Expenditure at $U_1$ |
+|:---------------|---------------:|---------------:|-------------------------:|-------------------------:|
+| Original | 2.00 | 1.00 | 120 | 240 |
+| New | 0.50 | 1.00 | 60 | 120 |
+
+**What is the equivalent variation of the productivity gain?**
+
+::: {.fragment .answer}
+At the **original prices** $(2,1)$, compare the two expenditures.
+
+$\mathrm{EV}=240-120=$ **120 units of B** in extra income.
+:::
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## CGE discussion · Taxes {.concepts}
+
+**Only A’s wages face a tax. Which sector must offer higher gross pay?**
+
+::: {.fragment .answer}
+A must pay more per hour before tax. With mobile labor, the two sectors must offer the same **take-home pay**.
+:::
+
+**Suppose instead that households pay a tax on A. Which price guides purchases?**
+
+::: {.fragment .answer}
+Households use the **price including tax**. The seller keeps the price before tax.
+:::
+
+**Should we also subtract the purchase tax from household income?**
+
+::: {.fragment .answer}
+No. The price already includes the tax. Subtracting it from income would count it twice.
+:::
+
+::: {.footer}
+Module 7 · Computable general equilibrium
+:::
+
+
+## Modules 6–7 in review
+
+| | Open IO | CGE example |
+|:---------------|:------------------------------|:-----------------------------|
+| Shock | New order | New tastes or productivity |
+| Prices | Fixed | Adjust to clear markets |
+| Production | Firms fill every order. | Firms share 60 labor hours per day. |
+| Labor | Count jobs needed for the order. | Each extra hour in A costs B one hour. |
+
+**To compare models**, use the same shock, region, period and outcome. Value output changes at the same benchmark prices.
+
+::: {.footer}
+Modules 6–7 · Final exam review
+:::
+
+
+## Optional practice · Output and labor hours
+
+**IO.** A new order for B is worth 12 billion VND. Column B of the open inverse is $(1/4,\,5/4)$ in A, B order. Calculate gross output and the indirect effect.
+
+::: {.fragment .answer}
+A adds **3** and B adds **15**. Of the **18 billion VND** total, $18-12=6$ comes from suppliers.
+:::
+
+**CGE.** Start at the benchmark. Suppose tastes shift toward B instead. Which way does the household move on the budget line? Which sector gains hours?
+
+::: {.fragment .answer}
+The household moves **up and to the left**. It buys more B and less A. Hours shift **from A to B**.
+:::
+
+::: {.footer}
+Modules 6–7 · Final exam review
+:::
